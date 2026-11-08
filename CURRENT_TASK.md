@@ -214,3 +214,10 @@ Transfers (tax/txa/tay/tya/tsx/txs/dey/dec-mem) + eor-imm + asl/lsr-a;
 runtime RD serves real PRG bytes (fixed + switchable window). Fixtures
 LC7C7 + CA14 (ROM tables). make test 17/17 PASS. Commits: recomp@0d21c5c.
 Next: shifts-mem/ror + adc + ldy/sty + cpx/cpy group.
+## Update 2026-11-08 (lifter round 4 group 2 DONE)
+Arithmetic + mem shifts + bit: clc/adc/sbc/cmp mem, ror/asl/lsr mem,
+bit. Fixtures D136 + D151/D161 + full 73-line D02D divide. py65 oracle
+(pip-installed, runs real ROM bytes) caught ADC-V bug + fallthrough
+break; both fixed (tail-call rule). make test 21/21 PASS, py65-agreeing.
+Commits: recomp@9cf5581. Next: ldy/sty/cpx/cpy + jmp-goto, then
+whole-function lift + parity harness.

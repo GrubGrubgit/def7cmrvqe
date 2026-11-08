@@ -11,3 +11,4 @@
 ## 2026-11-08 -- Lifter round 3 (jsr-as-call, 6502 stack, sbc flags, 14/14 pass) -- recomp@40bab61.
 ## 2026-11-08 -- Whole-bank op survey + round-4 order -- recomp@d3de744.
 ## 2026-11-08 -- Lifter r4g1 (transfers, ROM-backed RD, 17/17) -- recomp@0d21c5c.
+## 2026-11-08 -- Lifter r4g2 (arithmetic, py65 oracle, 2 bugs fixed, 21/21) -- recomp@9cf5581.
