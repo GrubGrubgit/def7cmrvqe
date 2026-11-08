@@ -69,3 +69,33 @@ Survey: 0 JMP-indirect + 10 MMC1-area writes in all decoded code (the 10
 are two 5x CHR serial sequences at $9FFF/$BFFF). Everything else hides in
 unreached regions. Next: build the headless tracer per recomp/TRACER.md,
 feed traces back as entries, grow coverage. Tracer scaffold not started.
+## Update 2026-11-07 (tracer BUILT + first feed -- parity holds)
+Tracer at recomp/tools/trace/trace.c (gcc -O2 -Wall -Wextra, one benign
+vram warning): own minimal 6502 (documented + full undoc ALU incl ISB FF
+hit in real init code), MMC1 (shift reg, PRG mode, bank switch + reset),
+PPU stub (2002 vblank/sprite0 on cycle counter, NMI at vblank edge when
+2000.7 set, 4014 DMA, 2KB VRAM stub), APU/controller stubs, scripted
+input tape (FRAME MASK-hex lines), watchpoints (-w), edge-log mode -e (8B
+records type/src/dst/bank/frame, ~60x smaller than full 3B/insn log),
+shadow-stack RTS/RTI mismatch detection, STALL + UNDOC halt reporting.
+CRITICAL BUG fixed: JSR pushes PC-1 (hw pushes PC+2, RTS adds 1); before,
+every return landed one byte too far. tracecheck.py validates with the hw
+convention: only legit manual-RTS trampolines. 600f no-input run: 5.8M
+insns, 596 NMIs, 17882 MMC writes, ends in real code (EC70), no
+HALT/STALL/BRK-slide. Start at frame 300 verified: 25 new JSR/JMP targets
+post-320 incl live JSR BFE8 from DEF5 while bank5 mapped (proves BFE8 is
+bank5 code; dropped from bank0). ATTRIBUTION BUG fixed: log bank byte is
+ALWAYS prg_bank; earlier code wrote 7 whenever src >= C000, misattributing
+8xxx targets to bank7. 06A9 RAM trampoline proven never-written
+(full-RAM watch) -- fallout of the JSR bug, closed. tracefeed.py feeds
+full and/or edge logs (auto-detect by record size), attributes Cxxx to
+bank7 and 8xxx to the mapped bank, collects JMP-ind resolutions +
+jump-table sites + mismatched-RTS returns, writes per-bank .tentries.
+rebuild.sh consumes tentries (bank loop + bank7 union incl fixed refs).
+Merged feed (trace0+edge0+trace1): 24 new entries (bank5: 8013 821D BFE5
+BFE8 BFF1; bank7: 19). Parity holds everywhere; bank7 75.7 pct, bank5
+8.3 pct. Da65 quirks banked in README: undoc opcodes emit as .byte
+(parity-safe but listing lies); analyzer LEN extended (abx RMW xF, idy xB
+exc RRA 73). Next: long edge-mode playthrough (tape2, about 36000f),
+feed, rebuild, grow coverage toward dungeon entry; then recompiled-C
+lifter per TRACER.md.
