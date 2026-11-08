@@ -260,3 +260,8 @@ RTI/BRK verdict: dead vectors + data table stay excluded. LC3AA live via
 jsr L0000 RAM alias (no new lift code; trap stub). TU 5 excludes: 950 fns,
 10384 lines, 7 stubs, RC=0. make test 28/28 + 9/9. Commits: recomp@44a9312.
 Next: minimal entries, parity harness, banks 6/4, stub bodies only if reached.
+## Update 2026-11-08 (whole-bank bank6 DONE)
+Bank-prefix parameterized (bank7 regen identical). xbank TARGET by address
+(77 refs to bank7). gen data-drop (bank7 regen identical). Bank6 survey all
+clean; TU 0 excludes: 875 fns, RC=0, 0 b6 stubs. make test 30/30 + 9/9.
+Commits: recomp@063fe20. Next: bank5, combined-TU link, parity harness, bank4.

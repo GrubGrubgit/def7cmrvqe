@@ -18,3 +18,4 @@
 ## 2026-11-08 -- RAM-vector switch (vec007A 112 targets, bank7 TU 912 fns, 28/28+4/4) -- recomp@eafca14.
 ## 2026-11-08 -- Cross-bank calls + MMC runtime (bank7 TU 949 fns, 28/28+8/8) -- recomp@d633ff6.
 ## 2026-11-08 -- Bank7 complete (LC3AA live, RTI/BRK verdict, 28/28+9/9) -- recomp@44a9312.
+## 2026-11-08 -- Whole-bank bank6 (875 fns, 30/30+9/9) -- recomp@063fe20.
