@@ -203,3 +203,9 @@ via TU order, numeric targets fail fast). Fixture jsr_snip.s: real
 E974 countdown loop through jsr-E996 + jsr-LE9A2 (PPU write dropped).
 make test 14/14 PASS with exact-flags check (A=0 P=0x27 S balanced).
 Commits: recomp@40bab61. Next: parity harness, whole-function lift.
+## Update 2026-11-08 (op survey for whole-bank lift)
+Decoded-op census per bank (prg7: 5764 ops) sets round-4 order:
+transfers, shifts, adc/eor/clc, compares, bit/branches, ldy/sty,
+jmp-goto (indirect stays trace-fed). Commits: recomp@d3de744.
+Next: round 4 group-by-group with fixtures; then whole-function lift
+across info Code ranges + parity harness vs tracer watches.

@@ -9,3 +9,4 @@
 ## 2026-11-08 -- Edge7-9 feed (bank6/7 gaps merged, parity holds) + lifter prototype DONE (LE914 lifted, 9-vector pad test passes, -w CLI fix) -- disasm@9c3312f + recomp@237ce7b.
 ## 2026-11-08 -- Lifter round 2 (multi-entry, indirect-indexed, 13/13 pass) + edge census (banks 0-3 are data) -- recomp@4af8d30.
 ## 2026-11-08 -- Lifter round 3 (jsr-as-call, 6502 stack, sbc flags, 14/14 pass) -- recomp@40bab61.
+## 2026-11-08 -- Whole-bank op survey + round-4 order -- recomp@d3de744.
