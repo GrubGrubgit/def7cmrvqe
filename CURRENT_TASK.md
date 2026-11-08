@@ -270,3 +270,20 @@ Music engine + JAM-guarded data (0 execs in 17.4M insns) excluded x4. BFE5/8/F1
 trampolines; xbank TARGETs; bank7 regen calls b5_entry_* (RC=0). Bank5 TU:
 91 fns, RC=0, 0 b5 stubs. make test 32/32 + 9/9. Commits: recomp@2071bd4.
 Next: combined-TU link, parity harness, bank4.
+## Update 2026-11-08 (combined-TU link + parity sweep DONE)
+ADDARMAP auto-resolution + PROV trap-skip replace xbank specs (retired,
+fail-fast): lift resolves label-form cross-bank refs by address (unique or
+assert), vec targets use real kept names (bank4 falls back to L-form traps),
+C labels are bank-namespaced. Committed: gen_addr.py, ADDRMAP.txt (1916),
+PROV_ALL.txt, fixtures/addrmap_mini.txt; deleted xbank_*.txt + xbank_mini.
+make test 32/32 + 9/9 with zero test-main changes. Combined TU work/combined.c
+(7t+6+5 prov-flavored, 1962 fns) compiles RC=0 with zero warnings under
+plain -Wall -Wextra. Closure analysis: 33/76 bank6 vec targets trap-free.
+Parity sweep work/parity.py: 33/33 agree with py65 on real ROM bytes (regs +
+RAM exact modulo guarded stack-residue mask; oracle logs $01xx reads + MMC).
+Model bug found by the sweep and fixed: stk[] was split from ram[] (broke
+bank7 absolute stack-page traffic like LCACA); now #define stk (ram + 0x100).
+Remaining gap G1 (jsr leaves no residue) is mask-guarded, not assumed.
+Next: bank4 whole-bank lift (extend gen_addr inputs, regen maps + TUs), then
+wider parity (tracer-snapshot inits, game-loop routines), then stub bodies only
+if reached.

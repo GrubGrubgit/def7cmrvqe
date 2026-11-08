@@ -20,3 +20,6 @@
 ## 2026-11-08 -- Bank7 complete (LC3AA live, RTI/BRK verdict, 28/28+9/9) -- recomp@44a9312.
 ## 2026-11-08 -- Whole-bank bank6 (875 fns, 30/30+9/9) -- recomp@063fe20.
 ## 2026-11-08 -- Whole-bank bank5 (91 fns, JAM-data verdict, 32/32+9/9) -- recomp@2071bd4.
+## 2026-11-08 -- Whole-bank bank6 (875 fns, bank-var + xbank TARGET + data-drop, 30/30+9/9) -- recomp@063fe20.
+## 2026-11-08 -- Whole-bank bank5 (music engine, JAM-data verdict, 91 fns, 32/32+9/9) -- recomp@2071bd4.
+## 2026-11-08 -- Combined-TU link (ADDRMAP+PROV retire xbank, vec real names, C-label namespacing) + stack-alias fix + parity sweep 33/33 oracle-agreeing (1962-fn combined TU, zero warnings) -- recomp (pending commit).
