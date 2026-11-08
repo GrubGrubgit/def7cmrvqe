@@ -16,3 +16,4 @@
 ## 2026-11-08 -- Bank7 liftability survey (122/130 clean, path clear) -- recomp@0ab6880.
 ## 2026-11-08 -- Whole-bank bank7 TU (910 fns, compiles clean) -- recomp@591d0dc.
 ## 2026-11-08 -- RAM-vector switch (vec007A 112 targets, bank7 TU 912 fns, 28/28+4/4) -- recomp@eafca14.
+## 2026-11-08 -- Cross-bank calls + MMC runtime (bank7 TU 949 fns, 28/28+8/8) -- recomp@d633ff6.

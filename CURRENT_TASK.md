@@ -248,3 +248,10 @@ hits, 112 distinct targets bank6 (76) + bank4 (36), no overlap.
 gen_bank.py forwards VEC:path; TU regen with 7 excludes (C9D2-C9D4 kept):
 912 fns, 10045 lines, 9 stubs, RC=0 zero warnings. make test 28/28 +
 4/4 vec (same-bank probe executes; unknown + cross-bank trap).
+## Update 2026-11-08 (cross-bank calls + MMC runtime DONE)
+Tagged spec args (VEC:/XBANK:). xbank_b5.txt maps LBFE5/8/F1 to bank5.
+runtime.h WR emulates MMC1 (shift/commit, reg3 selects swbank, bit7 reset).
+gen_bank col-0 := alias fix (LDFFF, LBFE5/8/F1 aliases no longer groups).
+Bank7 TU regen 6 excludes: 949 fns, 10364 lines, 7 stubs, RC=0 clean.
+make test 28/28 + 8/8 (xbank trap + 3 MMC). Commits: recomp@d633ff6.
+Next: stub bodies (RTI/BRK/RAM-call), minimal entries, parity harness, banks 6/4.
