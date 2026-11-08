@@ -196,3 +196,10 @@ both paths. Census over all 9 edge logs: banks 0-3 NEVER execute
 bank5 8.3pct holds a hot loop (779k-959k xsrc, fully covered).
 Commits: recomp@4af8d30. Next: jsr-as-call (LE8A9-head target), then
 parity harness; dungeon boss/new-mode hunting for any bank0-3 code.
+## Update 2026-11-08 (lifter round 3 DONE)
+jsr-as-C-call + 6502 stack (stk+S in runtime.h): pha/pla, sec, sbc-imm
+with full N/Z/C/V, label-target jsr (same-file fwd decls, cross-file
+via TU order, numeric targets fail fast). Fixture jsr_snip.s: real
+E974 countdown loop through jsr-E996 + jsr-LE9A2 (PPU write dropped).
+make test 14/14 PASS with exact-flags check (A=0 P=0x27 S balanced).
+Commits: recomp@40bab61. Next: parity harness, whole-function lift.
