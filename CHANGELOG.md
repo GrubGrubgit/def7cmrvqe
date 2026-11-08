@@ -1,3 +1,4 @@
 ## 2026-11-07 — Project setup: folders, ROM, toolchain, three repos — verified clean trees + da65/gcc smoke tests.
 ## 2026-11-07 -- Full static parity: all 8 banks + 262160B ROM rebuild byte-identical; survey quantifies tracer targets -- verified by clean rebuild.sh run (ROM-PARITY-OK).
 ## 2026-11-07 -- Tracer built + first trace feed: JSR/attribution bugs fixed, 24 new entries, parity holds (bank7 75.7 pct, bank5 8.3 pct) -- disasm@c883645 + recomp@90dec33.
+## 2026-11-08 -- Feed2 from 10-min playthrough: bank6 50.1pct, RAM-vector dispatch C9D2->6 targets found, edge-src off-by-one fixed -- recomp@cd3e26d + disasm@0b03bc9.

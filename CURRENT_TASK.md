@@ -99,3 +99,21 @@ BFE8 BFF1; bank7: 19). Parity holds everywhere; bank7 75.7 pct, bank5
 exc RRA 73). Next: long edge-mode playthrough (tape2, about 36000f),
 feed, rebuild, grow coverage toward dungeon entry; then recompiled-C
 lifter per TRACER.md.
+## Update 2026-11-08 (10-min playthrough feed2 + edge-src fix)
+tape2.txt: 208-entry blind playthrough (Start@300, 4s B+dir holds cycling
+R/D/L/U, A on odd blocks, Start taps every 5th block; 36000f). Fixed tracer:
+346,225,922 insns, 35,948 NMIs, 2.4M MMC writes, final EC6F. Feed of all 4
+logs: 56 new entries (bank5:8 bank6:11 bank6:37); bank6 47.7->50.1 pct
+(+382B); bank5/bank7 labels only (new entries inside known runs). Parity
+holds everywhere + ROM. Bank mapping census: gameplay maps 0/2/3/4/5/6;
+bank3 switches 16k times but only for data reads (its $8xxx code entered via
+already-known JMPs -- 0 new entries; no JSR-into-8xxx with b=3... actually
+440k JSRs with b=3 all target fixed bank). BUGFIX: edge src for
+JSR/JMP/JMP-ind was insn+1 (opcode fetch advanced PC); now PC-1 = true insn
+addr; old logs regenerated. Consequence found by the fix: the single
+indirect site is NOT a ROM table but fixed-bank JMP (007A) at C9D2 -- a
+zero-page RAM vector dispatching (bank6 mapped) to 6 routines
+(8124/8127/815C/815F/92DB/92DE from ~fr1501). tracefeed now reports
+RAM@addr sites and attributes ROM-table sites by mapped bank. Commits:
+recomp@cd3e26d, disasm@0b03bc9. Next: tapes toward dungeon entry / other
+game states to light banks 0-3; then recompiled-C lifter.
