@@ -186,3 +186,13 @@ on sL tape: same 02 written from E929 under Left. Found + fixed tracer
 parse). Docs: TRACER.md -w lesson, tools/lift/LIFTER.md arch sketch.
 Commits: recomp@237ce7b. Next: wider op coverage + parity harness;
 more dungeon rooms/runs for banks 0/2/3/5.
+## Update 2026-11-08 (lifter round 2 DONE)
+lift.py v2: multi-entry files with forward decls, Lxxxx operands,
+(zp),y with page-wrap, indexed lda/sta, lda/ora imm, iny, inc zp,
+branch family emission; runtime.h include guard. Fixture misc_snip.s
+(real LE895/LE89F/LE996); make test 13/13 PASS incl. E996 indirect
+both paths. Census over all 9 edge logs: banks 0-3 NEVER execute
+(0 xsrc edges everywhere; they map for data reads only) => data banks.
+bank5 8.3pct holds a hot loop (779k-959k xsrc, fully covered).
+Commits: recomp@4af8d30. Next: jsr-as-call (LE8A9-head target), then
+parity harness; dungeon boss/new-mode hunting for any bank0-3 code.
