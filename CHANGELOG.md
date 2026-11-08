@@ -23,3 +23,4 @@
 ## 2026-11-08 -- Whole-bank bank6 (875 fns, bank-var + xbank TARGET + data-drop, 30/30+9/9) -- recomp@063fe20.
 ## 2026-11-08 -- Whole-bank bank5 (music engine, JAM-data verdict, 91 fns, 32/32+9/9) -- recomp@2071bd4.
 ## 2026-11-08 -- Combined-TU link (ADDRMAP+PROV retire xbank, vec real names, C-label namespacing) + stack-alias fix + parity sweep 33/33 oracle-agreeing (1962-fn combined TU, zero warnings) -- recomp (pending commit).
+## 2026-11-08 -- Whole-bank bank4 (613 fns, PLP/PHP + jsr S-move + JMPTAB slots, 34/34+9/9, byte-reproducible regen, combined zero warnings) + parity sweep (bank6 33/33 re-verified, bank4 26/28 PASS with 9A8E/8FC3 zero-state crash-family SKIPs, gap G2 stack-unwind documented) -- recomp@a023633.

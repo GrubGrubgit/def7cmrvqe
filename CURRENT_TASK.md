@@ -287,3 +287,33 @@ Remaining gap G1 (jsr leaves no residue) is mask-guarded, not assumed.
 Next: bank4 whole-bank lift (extend gen_addr inputs, regen maps + TUs), then
 wider parity (tracer-snapshot inits, game-loop routines), then stub bodies only
 if reached.
+## Update 2026-11-08 (whole-bank bank4 TU + parity sweep DONE)
+Bank4 survey: 102 ranges / 4224 insns, single exclude 80C9-80DE (proven
+DATA: 0 execs over 82M+ edge recs + 17.4M full-trace insns). New lift
+features: PLP+PHP py65-exact (bits forced stk[S]|0x30), jsr S-move
+(S-=2/+2 around every C call), JMPTAB slot map (C015/C024/C0C0 ->
+D37D/D324/D7B6, each verified JMP-to-kept; gen_bank forwards JMPTAB:).
+Census: only those 3 C-window refs lack bank7 kept names; all 76 stubs
+C-window (no SW-window hazard). Fixture fixtures/b4_snip.s (real B1F9
+php/plp block, 2 oracle-locked tests); xbank fixture renamed addrmap.
+make test 34/34 + 9/9. Regen byte-reproduced from committed sources
+(gen_bank rerun -> snip + C identical). Maps 1916->2529; all 4 TUs
+RC=0 (613 kept groups); combined -Wall -Wextra zero warnings; traps
+down to 6 (b7_L0000/LCE02/LCEB1/LEB91 honest + deferred b6_L9B98/L9BDB
+vec-into-gap, 625 cold hits). Closure: bank6 33/41, bank4 28/10
+(path-insensitive; analysis pitfall documented in LIFTER.md -- trap
+regex must use a capture group, else a bogus 'void' trap yields 38).
+Open targets confirmed live: 9B67/970F trap-hit b7_LCEB1 at runtime.
+Sweep (shadow-stack oracle, current build): bank6 33/33 PASS re-verified
+(3 exact + 30 masked, max 10 residue, 0 MMC). Bank4 28: 26 PASS
+(7 exact + 19 masked-sound, max 4, 0 MMC) + 2 zero-state artifacts of
+one crash family, both proven in hardware semantics, both SKIP: 9A8E
+(cap, depth 1 -- unbalanced return wanders into BRK vector, spins in
+EB97 handler) and 8FC3 (gap G2 -- entry_9007 with $46==0 does pla/pla
+eating the live 8FD3 return, rts pulls outer frame; zero-state pulls
+$0000 -> PC=$0001 -> BRK; lifter clean-returns to 8FD4 instead).
+G2 (new, gameplay-relevant, deferred): pla-n-plus-rts stack-unwind
+abort is not modeled; needs explicit return-stack/longjmp design.
+Commits: recomp@a023633. Next: wider parity
+(tracer-snapshot inits, game-loop routines), boss/dungeon-mode hunting
+for bank0-3 code, stub bodies only if reached.
