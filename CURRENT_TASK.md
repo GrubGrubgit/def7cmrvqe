@@ -117,3 +117,21 @@ zero-page RAM vector dispatching (bank6 mapped) to 6 routines
 RAM@addr sites and attributes ROM-table sites by mapped bank. Commits:
 recomp@cd3e26d, disasm@0b03bc9. Next: tapes toward dungeon entry / other
 game states to light banks 0-3; then recompiled-C lifter.
+## Update 2026-11-08 (exploration tapes + clean-attribution refeed)
+Four new blind tapes (A wide-wander 180f, B slow-sweep 360f, C straight
+3000f legs, D twitchy 60f; all Start@300): C hit new territory -- 29
+distinct RAM-vector targets (9770-B2EF range) vs 6-15 in others. Still no
+bank1 anywhere (all runs map only 0/2/3/4/5/6): dungeon/side mode unreached.
+Feed of 8 logs: bank6 50.1->56.3 pct (+1018B). TAINT FOUND + FIXED: old
+full logs trace0/trace1 carried fake bank byte 7 (98 pct of records, from
+pre-fix tracer) -- their $8xxx targets all misfiled to new[7] (ignored by
+analyze, so missed seeds not wrong decode). Regenerated both with fixed
+tracer (identical insn counts: 5815190 / 11612116 -- deterministic). Added
+to tracefeed: covered-range exclusion (seeds inside current Code ranges no
+longer reported) + b==7 $8xxx translation (+0x4000 into bank7-load space;
+dead in practice, prg_bank never 7). PROOF: deleted all tentries, rebuilt
+static-only (bank5 7.6 / bank6 47.7 / bank7 74.6), re-fed clean logs only:
+104 true seeds restore bank5 8.3 / bank6 56.3 / bank7 75.8 EXACTLY. Chain is
+provably clean. Commits: disasm@0bbd69b. Next: reach dungeon (bank1) --
+needs directed navigation (blind wandering maps only overworld banks);
+consider PPU-frame or RAM-position feedback; then recompiled-C lifter.
