@@ -3,3 +3,4 @@
 ## 2026-11-07 -- Tracer built + first trace feed: JSR/attribution bugs fixed, 24 new entries, parity holds (bank7 75.7 pct, bank5 8.3 pct) -- disasm@c883645 + recomp@90dec33.
 ## 2026-11-08 -- Feed2 from 10-min playthrough: bank6 50.1pct, RAM-vector dispatch C9D2->6 targets found, edge-src off-by-one fixed -- recomp@cd3e26d + disasm@0b03bc9.
 ## 2026-11-08 -- Exploration tapes A-D (bank6 56.3pct, 29-vector states in tape C); full-log taint fixed, clean refeed proves 104 true seeds -- disasm@0bbd69b.
+## 2026-11-08 -- Pad-register fix + first dungeon: bank1 maps (data), bank4 51.7pct, bank6 55.5pct, visual proof -- recomp@3b2f5c7 + disasm@f660a4d.

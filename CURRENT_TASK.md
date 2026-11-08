@@ -135,3 +135,21 @@ static-only (bank5 7.6 / bank6 47.7 / bank7 74.6), re-fed clean logs only:
 provably clean. Commits: disasm@0bbd69b. Next: reach dungeon (bank1) --
 needs directed navigation (blind wandering maps only overworld banks);
 consider PPU-frame or RAM-position feedback; then recompiled-C lifter.
+## Update 2026-11-08 (pad fix verified + DUNGEON REACHED)
+Pad bug fixed (separate shift registers per port) + committed (recomp@3b2f5c7
+with PPU regs/CHR/snapshot-footer + snap2png renderer + TRACER.md lessons).
+Eyes confirm: Start@500 begins game, tank drives, scroll live, every frame
+differs. Old logs dropped as stale (inputs meant different buttons); swept
+work/ of stale bins. Regenerated trace0/trace1 with fixed tracer (identical
+insn counts: deterministic) + rebuilt static baseline, re-fed clean: 11 true
+seeds (bank5 8.3, bank6 49.1). NEW wander tape3 (Start@500, B-movement,
+A-blocks, Up taps, Start taps; 230 entries/35785f): 10-min edge run (345M
+insns, 11.2M edges, 89MB) maps bank1 first time (10k switches from fr4163).
+Analysis: ZERO control edges originate in bank1 window (169k b=1 edges all
+from fixed bank) => bank1 is DATA for the dungeon. Rendered frames prove
+side-view dungeon gameplay (transition fr4100-4800, settled rooms after).
+Feed: 209 new (bank4:85 bank6:97 bank7:27); bank4 44.7->51.7pct, bank6
+49.1->55.5, bank7 74.6->76.1; 72 RAM-vector targets; parity holds + ROM.
+Commits: disasm@f660a4d. Old edgeA-D bins deleted (will re-run equivalents
+with working pad). Next: more dungeon rooms/runs for banks 0/2/3 + deeper
+dungeon code; then recompiled-C lifter.
