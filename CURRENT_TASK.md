@@ -233,3 +233,11 @@ cross-bank calls to bank5, RAM-vector switch with known targets,
 RTI/BRK stubs, CLD added). Whole-bank path is clear. Commits:
 recomp@0ab6880. Next: whole-function lift (bank-switch calls, vector
 switch, stubs) + parity harness.
+## Update 2026-11-08 (whole-bank bank7 TU milestone DONE)
+gen_bank.py slices bank7 .s into Code groups, lifts one 910-function TU
+(9673 lines) incl. 10 loud trap stubs for excluded refs. Compiles RC=0
+zero warnings, 517KB object. New ops: bvs/bvc, rol/ror-a, mem logic,
++/- addr exprs, entry_/bare-hex operands. 28/28 still pass. Excluded:
+data x3, RAM-vector site, RAM-call, system, cross-bank region (each has
+a next step). Commits: recomp@591d0dc. Next: bank-switch calls, vector
+switch with trace targets, stub bodies, parity harness, banks 6/4.

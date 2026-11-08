@@ -14,3 +14,4 @@
 ## 2026-11-08 -- Lifter r4g2 (arithmetic, py65 oracle, 2 bugs fixed, 21/21) -- recomp@9cf5581.
 ## 2026-11-08 -- Lifter r4g3 (compares, jumps, control rules, 28/28) -- recomp@3b0e507.
 ## 2026-11-08 -- Bank7 liftability survey (122/130 clean, path clear) -- recomp@0ab6880.
+## 2026-11-08 -- Whole-bank bank7 TU (910 fns, compiles clean) -- recomp@591d0dc.
