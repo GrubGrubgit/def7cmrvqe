@@ -265,3 +265,8 @@ Bank-prefix parameterized (bank7 regen identical). xbank TARGET by address
 (77 refs to bank7). gen data-drop (bank7 regen identical). Bank6 survey all
 clean; TU 0 excludes: 875 fns, RC=0, 0 b6 stubs. make test 30/30 + 9/9.
 Commits: recomp@063fe20. Next: bank5, combined-TU link, parity harness, bank4.
+## Update 2026-11-08 (whole-bank bank5 DONE)
+Music engine + JAM-guarded data (0 execs in 17.4M insns) excluded x4. BFE5/8/F1
+trampolines; xbank TARGETs; bank7 regen calls b5_entry_* (RC=0). Bank5 TU:
+91 fns, RC=0, 0 b5 stubs. make test 32/32 + 9/9. Commits: recomp@2071bd4.
+Next: combined-TU link, parity harness, bank4.

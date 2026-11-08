@@ -19,3 +19,4 @@
 ## 2026-11-08 -- Cross-bank calls + MMC runtime (bank7 TU 949 fns, 28/28+8/8) -- recomp@d633ff6.
 ## 2026-11-08 -- Bank7 complete (LC3AA live, RTI/BRK verdict, 28/28+9/9) -- recomp@44a9312.
 ## 2026-11-08 -- Whole-bank bank6 (875 fns, 30/30+9/9) -- recomp@063fe20.
+## 2026-11-08 -- Whole-bank bank5 (91 fns, JAM-data verdict, 32/32+9/9) -- recomp@2071bd4.
