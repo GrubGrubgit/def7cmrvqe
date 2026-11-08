@@ -241,3 +241,10 @@ zero warnings, 517KB object. New ops: bvs/bvc, rol/ror-a, mem logic,
 data x3, RAM-vector site, RAM-call, system, cross-bank region (each has
 a next step). Commits: recomp@591d0dc. Next: bank-switch calls, vector
 switch with trace targets, stub bodies, parity harness, banks 6/4.
+## Update 2026-11-08 (RAM-vector switch DONE)
+jmp (L007A) at bank7 C9D3 lifts to b7_vec_007A() switch (6th lift argv:
+spec file lines VECADDR BANK TGT...). Edge census: 1 site, 735770
+hits, 112 distinct targets bank6 (76) + bank4 (36), no overlap.
+gen_bank.py forwards VEC:path; TU regen with 7 excludes (C9D2-C9D4 kept):
+912 fns, 10045 lines, 9 stubs, RC=0 zero warnings. make test 28/28 +
+4/4 vec (same-bank probe executes; unknown + cross-bank trap).
