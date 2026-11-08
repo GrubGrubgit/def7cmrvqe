@@ -226,3 +226,10 @@ ldy/sty/cpx/cpy/jmp + complete control rules (fall-through tail-call,
 branch/jmp-to-entry call+return, self top-labels, unref labels skipped).
 Fixtures D7C0/D7CF/D804+D81C/LE2AB. make test 28/28 PASS, oracle-clean.
 Commits: recomp@3b0e507. Next: whole-function lift + parity harness.
+## Update 2026-11-08 (whole-bank liftability survey DONE)
+py65 linear-sweep of all 130 bank7 Code ranges (6268 insns): 122 lift
+today, 8 blocked and categorized (data-with-label x3, RAM-call stub,
+cross-bank calls to bank5, RAM-vector switch with known targets,
+RTI/BRK stubs, CLD added). Whole-bank path is clear. Commits:
+recomp@0ab6880. Next: whole-function lift (bank-switch calls, vector
+switch, stubs) + parity harness.

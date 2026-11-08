@@ -13,3 +13,4 @@
 ## 2026-11-08 -- Lifter r4g1 (transfers, ROM-backed RD, 17/17) -- recomp@0d21c5c.
 ## 2026-11-08 -- Lifter r4g2 (arithmetic, py65 oracle, 2 bugs fixed, 21/21) -- recomp@9cf5581.
 ## 2026-11-08 -- Lifter r4g3 (compares, jumps, control rules, 28/28) -- recomp@3b0e507.
+## 2026-11-08 -- Bank7 liftability survey (122/130 clean, path clear) -- recomp@0ab6880.
