@@ -1,0 +1,10 @@
+# Device-local only: never commit ROMs or archives
+*.nes
+*.fds
+*.zip
+*.o
+*.bin
+work/
+# Nested independent repos (each has its own .git)
+disasm/
+recomp/
