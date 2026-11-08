@@ -162,3 +162,11 @@ existing file (accumulate). Re-feed recovered everything and more: bank4
 51.7->52.5pct, bank6 55.5->60.9 (+885B), bank7 76.1->76.2; 229 fresh;
 parity holds + ROM. Lesson: feed outputs must be cumulative; covered-exclusion
 only governs reporting, never storage. Commits: disasm (this).
+## Update 2026-11-08 (pause + game-over states, color renderer)
+Pause (Start during gameplay: new screen state, +3 bank6) and game-over
+paths covered: death run (enter dungeon, stand still) died 6x back to
+title; feed +20 (bank6:19 bank7:1) => bank6 60.9->63.2pct. Parity holds.
+Renderer upgraded to color (embedded NES palette) + CHR-bank aware (tracer
+now logs chr0/chr1/mmc_ctrl in snapshot footer; verified Area 1 in full
+color, correct tiles). Fixed a self-inflicted PNG bug (dropped chunk data).
+snap2png.py synced to recomp (17bf3c3). Commits: disasm (this).
