@@ -221,3 +221,8 @@ bit. Fixtures D136 + D151/D161 + full 73-line D02D divide. py65 oracle
 break; both fixed (tail-call rule). make test 21/21 PASS, py65-agreeing.
 Commits: recomp@9cf5581. Next: ldy/sty/cpx/cpy + jmp-goto, then
 whole-function lift + parity harness.
+## Update 2026-11-08 (lifter round 4 group 3 DONE)
+ldy/sty/cpx/cpy/jmp + complete control rules (fall-through tail-call,
+branch/jmp-to-entry call+return, self top-labels, unref labels skipped).
+Fixtures D7C0/D7CF/D804+D81C/LE2AB. make test 28/28 PASS, oracle-clean.
+Commits: recomp@3b0e507. Next: whole-function lift + parity harness.
