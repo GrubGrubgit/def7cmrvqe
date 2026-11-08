@@ -339,3 +339,35 @@ Mechanism: lift.py UNWIND:off/log/enforce at jsr sites (S snapshot, first mismat
 Phased verification: log build reproduces baseline verdicts exactly with UNWIND only on the 4 known targets and silence on all 61 PASS; txs owners proven unreached by every closed closure. Enforce build: zero-state 65/65 PASS (10 exact + 55 masked; 8FC3 FAIL->PASS maskA1P1, 9A8E/970C/9B64 SKIP->PASS maskP1) and snapshot 716/716 PASS (106 exact + 610 masked; all 20 SKIP + 10 FAIL convert), zero regressions, C-oracle escapes agree 1:1 with no one-sided escapes. Parity now means agreement up to the first stack escape; escape logs carry exact resume PCs for future game-loop target-resume work.
 Bank0-3 verdict on full corpus: zero exec/xsrc/dst. Islands catalogued but unreached (bank0 111 ops, bank1 one jmp, bank2 $BF53-$BF8A with jsr into carved JAM duplicated in bank3, bank3 slides). Not lifted, no blind tapes; next hunt is a directed boss/deep-dungeon tape with position feedback. Stub verdict: no bodies (traps silent across both esc sweeps; L0000/LEB91 harness-unreached by design, 9B98/9BDB noexec).
 Commits: recomp@9a5e697 top@55af466 (closed). Next: any follow-ups the user wants (game-loop driver, asset identification, deeper dungeon coverage).
+
+## Update 2026-11-08 (G4 game-loop pilot DONE -- title parity 28/28 parks)
+
+Cooperative frame-boundary driver (work-local g4_loop2.c + hook_g4.py):
+G4_dump() first in b7_entry_E936 (tracer-exact dump point, zero masking),
+stores, G4_advance() (pad, nested-guard, HANG check, NMI fire, frame++),
+then the normal LE93A spin which exits at once (NMI took the palette
+branch, $12 released). No alarm/longjmp/dispatch; deterministic. The
+earlier pop-and-dispatch design died at first park release (STUCK 7 C978):
+lifted jsr leaves no stk[] residue, so the popped resume is garbage;
+hw-accurate pushes were rejected (no per-jsr addresses in lift.py).
+
+Tracer bug fixed (recomp/tools/trace/trace.c): do_bit mask 0x3A->0x3D
+(BIT must preserve I/D/C). Found via park1 P divergence (I-bit).
+
+Results, no-input title: 28/28 parks EXACT-mod-stack vs the
+no-pre-park-NMI reference (work trace_park_nonmi.c; frames 3..30; only
+$0100-$01FF masked -- C stack cannot mirror 6502 pushes, S exact). Vs the
+standard reference the only diffs are the one pre-park NMI's effects:
+$EA-$ED=FF (sound tick), $10 counter lagging by exactly 1. All-parked
+NMIs measured 1 park/frame + 1 NMI/park, nested-guard 0.
+
+Gameplay probe (tape3 600f): title parity holds to ~park 402 (2-frame
+nominal/HW slip from NMI-disabled loader frames); driver stops at nominal
+frame ~500 (Start) on a G2 unwind in game-start code (LE3DC->E4AB,
+S=FD vs F7). Gameplay continuation needs G2 target-resume + cycle timing
+(next unit, not chased here).
+
+Re-verify on canonical build: make test ALL PASS, esc zero 65/65 PASS,
+esc snap 716/716 PASS. disasm: rebuild.sh +76 bank7/+4 bank5 dispatch
+seeds (ADDRMAP 2560->2643 pure-add, ROM-PARITY-OK). LIFTER.md has the full
+G4 section. Commits: disasm (this), recomp (this).
