@@ -153,3 +153,12 @@ Feed: 209 new (bank4:85 bank6:97 bank7:27); bank4 44.7->51.7pct, bank6
 Commits: disasm@f660a4d. Old edgeA-D bins deleted (will re-run equivalents
 with working pad). Next: more dungeon rooms/runs for banks 0/2/3 + deeper
 dungeon code; then recompiled-C lifter.
+## Update 2026-11-08 (3-run dungeon feed + tentries fix)
+tape4/5/6 (Start@500 variants, working pad): all reach dungeon (bank1 maps
+in each; 88-89 RAM-vector targets each). Feed of trace0/1+edge3/4/5/6 exposed
+a tracefeed bug: tentries files were OVERWRITTEN per feed (only fresh), so
+edge3-only seeds were LOST (bank4/6/7 coverage REGRESSED). Fixed: union with
+existing file (accumulate). Re-feed recovered everything and more: bank4
+51.7->52.5pct, bank6 55.5->60.9 (+885B), bank7 76.1->76.2; 229 fresh;
+parity holds + ROM. Lesson: feed outputs must be cumulative; covered-exclusion
+only governs reporting, never storage. Commits: disasm (this).
