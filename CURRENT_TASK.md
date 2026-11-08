@@ -209,3 +209,8 @@ transfers, shifts, adc/eor/clc, compares, bit/branches, ldy/sty,
 jmp-goto (indirect stays trace-fed). Commits: recomp@d3de744.
 Next: round 4 group-by-group with fixtures; then whole-function lift
 across info Code ranges + parity harness vs tracer watches.
+## Update 2026-11-08 (lifter round 4 group 1 DONE)
+Transfers (tax/txa/tay/tya/tsx/txs/dey/dec-mem) + eor-imm + asl/lsr-a;
+runtime RD serves real PRG bytes (fixed + switchable window). Fixtures
+LC7C7 + CA14 (ROM tables). make test 17/17 PASS. Commits: recomp@0d21c5c.
+Next: shifts-mem/ror + adc + ldy/sty + cpx/cpy group.

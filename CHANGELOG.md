@@ -10,3 +10,4 @@
 ## 2026-11-08 -- Lifter round 2 (multi-entry, indirect-indexed, 13/13 pass) + edge census (banks 0-3 are data) -- recomp@4af8d30.
 ## 2026-11-08 -- Lifter round 3 (jsr-as-call, 6502 stack, sbc flags, 14/14 pass) -- recomp@40bab61.
 ## 2026-11-08 -- Whole-bank op survey + round-4 order -- recomp@d3de744.
+## 2026-11-08 -- Lifter r4g1 (transfers, ROM-backed RD, 17/17) -- recomp@0d21c5c.
