@@ -255,3 +255,8 @@ gen_bank col-0 := alias fix (LDFFF, LBFE5/8/F1 aliases no longer groups).
 Bank7 TU regen 6 excludes: 949 fns, 10364 lines, 7 stubs, RC=0 clean.
 make test 28/28 + 8/8 (xbank trap + 3 MMC). Commits: recomp@d633ff6.
 Next: stub bodies (RTI/BRK/RAM-call), minimal entries, parity harness, banks 6/4.
+## Update 2026-11-08 (bank7 complete except data/dead/traps)
+RTI/BRK verdict: dead vectors + data table stay excluded. LC3AA live via
+jsr L0000 RAM alias (no new lift code; trap stub). TU 5 excludes: 950 fns,
+10384 lines, 7 stubs, RC=0. make test 28/28 + 9/9. Commits: recomp@44a9312.
+Next: minimal entries, parity harness, banks 6/4, stub bodies only if reached.
