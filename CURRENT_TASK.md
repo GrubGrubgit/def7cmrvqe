@@ -170,3 +170,19 @@ Renderer upgraded to color (embedded NES palette) + CHR-bank aware (tracer
 now logs chr0/chr1/mmc_ctrl in snapshot footer; verified Area 1 in full
 color, correct tiles). Fixed a self-inflicted PNG bug (dropped chunk data).
 snap2png.py synced to recomp (17bf3c3). Commits: disasm (this).
+## Update 2026-11-08 (edge7-9 feed + lifter prototype DONE)
+Background runs finished (ALLDONE): edge7/8/9 edge-mode 36000f tapes.
+Feed of the 3 logs: 5 new entries (bank6:4 bank7:1) + new RAM-vector
+targets 89E8/8A12/8A1D/8A20; rebuild merges small gaps (8867-8A2D,
+9C1F-9D0B, A7CE-A86C), parity holds + ROM. Coverage steady: bank6
+63.2pct, bank7 76.2pct, bank4 52.5pct. Commits: disasm@9c3312f.
+Lifter prototype COMPLETE: lift.py fixed for label+insn on one line
+(da65 emits LE914 with code on same line) + wrap-safe inx/dex/and;
+runtime.h CPU state + split-port pad MMIO; fixtures/input_snip.s is the
+real bank7 input-strobe routine LE914; make test lifts + runs 9 pad
+vectors, ALL PASS (Left gives F7=F8=02). Cross-checked vs tracer -w F7
+on sL tape: same 02 written from E929 under Left. Found + fixed tracer
+-w CLI footgun (single -w LO ate tape path as HI; now HI needs full hex
+parse). Docs: TRACER.md -w lesson, tools/lift/LIFTER.md arch sketch.
+Commits: recomp@237ce7b. Next: wider op coverage + parity harness;
+more dungeon rooms/runs for banks 0/2/3/5.

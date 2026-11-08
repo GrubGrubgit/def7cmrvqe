@@ -6,3 +6,4 @@
 ## 2026-11-08 -- Pad-register fix + first dungeon: bank1 maps (data), bank4 51.7pct, bank6 55.5pct, visual proof -- recomp@3b2f5c7 + disasm@f660a4d.
 ## 2026-11-08 -- Tentries accumulation fix + 3-run dungeon feed: bank6 60.9pct, bank4 52.5pct -- disasm (pending commit).
 ## 2026-11-08 -- Pause + game-over coverage (bank6 63.2pct), color renderer with CHR banks -- recomp@17bf3c3 + disasm@340b6c0.
+## 2026-11-08 -- Edge7-9 feed (bank6/7 gaps merged, parity holds) + lifter prototype DONE (LE914 lifted, 9-vector pad test passes, -w CLI fix) -- disasm@9c3312f + recomp@237ce7b.
