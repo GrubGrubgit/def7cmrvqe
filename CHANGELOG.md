@@ -35,3 +35,4 @@
 
 ## 2026-11-09 -- In-function resume generalized into lift.py (uw_local_fn + next-call backpatch; work-local A30A catch deleted; first version passed site pair not escape pair, run DONEd at 1002 -- fixed; esc zero 67/67 + snap 740/740, gameplay bit-exact) -- recomp (this).
 ## 2026-11-09 -- Boss/bank0-3 coverage (bank0 family lifted + verified: BD99 seed ROM-PARITY-OK, xresolve window soundness fix, esc zero 68/68 + esc snap 744/744, gameplay bit-exact) -- disasm (this) + recomp (this).
+## 2026-11-09 -- snaps.bin regen (73 inits, I-bit correct, tape2 edge run; esc snap 559/559) -- work-local, top docs only.
