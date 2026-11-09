@@ -28,3 +28,5 @@
 ## 2026-11-08 -- G2 stack-unwind safety net (lift UNWIND:off/log/enforce + uw_abort, oracle escape-stop + residue-taint, sweep_esc masking): zero-state 65/65 PASS (8FC3 FAIL + 9A8E/970C/9B64 SKIP all convert), snapshot 716/716 PASS (20 SKIP + 10 FAIL all convert), no regressions, counts unchanged 972/875/91/622, bank0-3 zero-exec verdict + no stub bodies -- recomp@9a5e697.
 ## 2026-11-08 -- G4 game-loop pilot (title 28/28 parks EXACT-mod-stack via cooperative E936 hook; tracer do_bit I/C-clobber fix; pop-dispatch abandoned as unworkable; zero 65/65 + snap 716/716 re-verified; gameplay blocked on G2 target-resume at Start) -- disasm (this) + recomp (this).
 ## 2026-11-09 -- G2 target-resume gameplay (2000-park tape3 run, trajectory parity; disasm A314 seed ROM-PARITY-OK, maps 2643->2644, canonical make test + esc zero 65/65 + esc snap 716/716 PASS) -- disasm (this) + recomp (this).
+
+## 2026-11-09 -- Cycle-timed mid-compute NMIs (bit-exact 2000-park gameplay: title 28/28 EXACT, zones all real=0 no drift, NMI histogram bit-identical incl 11-NMI park 898; canonical make test + esc zero 65/65 + esc snap 716/716 PASS) -- recomp (this).

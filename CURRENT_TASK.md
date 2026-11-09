@@ -394,3 +394,34 @@ Canonical re-verify: make test ALL PASS, esc zero 65/65 PASS, esc snap
 716/716 PASS. Next: commit disasm (rebuild.sh, prg6_auto.info), recomp
 (lift.py, runtime.h, ADDRMAP.txt, PROV_ALL.txt, LIFTER.md), top (this file
 + CHANGELOG). Cycle-timed mid-compute NMIs deferred.
+
+
+## Update 2026-11-09 (cycle-timed mid-compute NMIs DONE -- bit-exact 2000-park gameplay)
+
+NMI census on traceT3b.bin (20M recs, 1984 parks): 1904x1, 79x2, 1x11.
+Singles all fire from the E93A/E93C boundary spin; only ~80 parks take
+scattered mid-compute NMIs. Committed fix: lifted cycle counting (per-op
+`cycles`, verified vs tracer: jsr/rts/rti 6, jmp 3/5, NMI entry 7, DMA
++512, branches 2+1+pagecross; `; gap N` markers keep addresses exact) +
+poll points (entries, jsr pre/post, branch-taken gotos, jmp sites) firing
+nested EB7E at vblank edges via runtime nmi_poll/nmi_next_edge. RD($2002)
+= 0xC0-in-vblank and live per-cycle pad sampling mirror the tracer (fixed
+a 1-frame title lag and a 1-frame Start transient).
+
+Driver work/g4_loop4.c (work-local): frame/pad from cycles, per-fire
+(park, frame, cycles, site) log, same escape table. Results (tape3):
+parks=2000 nmis=2089 nested=0, no ESC-UNKNOWN/traps. Title 28/28
+EXACT-mod-stack vs standard reference. All six alignment zones real=0
+with equal frames, no drift (off=+1 is the rec0 frame-0 snap artifact).
+NMI histogram {1:1920, 2:79, 11:1} with bit-identical multi indices
+(incl 11-NMI park 898). Phase vs tracer at E936 within ~30 cycles/15M.
+
+Stale-build lesson: a `-nt` poll reported BUILT from the old binary while
+the real build still ran; the bad 2000-run (extra Start frame) was
+replaced after rebuild; reruns deterministic (510-park byte-identical).
+
+Regen enforce+resume (1050/876/96/622, clean); work-local A30A/vec/E936
+patches re-applied. Canonical re-verify: make test ALL PASS, esc zero
+65/65 PASS, esc snap 716/716 PASS. Next: hygiene/generalization (real
+9B98/9BDB seeds, in-function resume into lift.py), boss/bank0-3 coverage,
+snaps.bin regen.
