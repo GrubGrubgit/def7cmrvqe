@@ -1,3 +1,4 @@
+## 2026-11-09 -- GitHub backup live: disasm pushed to GrubGrubgit/bm-disasm, recomp pushed to GrubGrubgit/bm-recomp; rule: push every commit to GitHub as well.
 ## 2026-11-09 -- Lifter store-cost fix (STA/LDA abs,Y small-base): bit-exact 11400-park gameplay + D711 resume row, canonical esc 68/68 + 744/744 green.
 ## 2026-11-09 -- Lifter decimal/hex parse bug fixed (num_of_term): bit-exact 6000-park gameplay, canonical esc 68/68 + 559/559 green.
 ## 2026-11-07 — Project setup: folders, ROM, toolchain, three repos — verified clean trees + da65/gcc smoke tests.

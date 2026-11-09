@@ -514,3 +514,5 @@ Verify ALL GREEN to park 11400 (tape3, T5 ref 11393): cmp6 11392 common 0 differ
 Canonical: lift fixtures make test ALL PASS; regen enf (diff same 13 lines); esc zero 68/68 PASS (same expected ESCs); esc snap 744/744 PASS (superset of old 716); recomp make test OK.
 End state: park 11400, no pending escapes. Next: extend past frame 12000 (new tape beyond 35785 hold / boss-hunt input), then HW trace + run + dissect.
 Commits: recomp (lift.py store-cost fix), top (this file + CHANGELOG).
+## Update 2026-11-09 (GitHub backup: bm-disasm + bm-recomp live)
+User created two GitHub repos (GrubGrubgit/bm-disasm, GrubGrubgit/bm-recomp). Token copied from main HOME gh hosts to sandbox gh hosts; sandbox gh auth status OK. Local disasm pushed to bm-disasm master, local recomp pushed to bm-recomp master; both set to track origin/master. Rule from now on: every disasm/recomp commit gets pushed to its GitHub repo as well (git push after commit). Top-level tracking repo stays local-only (no GitHub repo for it).
