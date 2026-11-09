@@ -43,3 +43,15 @@
 ## 2026-11-09 -- Branch page-cross (PC+2) fix (XXFF over/undercharge, 17 sites; full T6 22800-park bit-exact: cmp6 0 differing, E936 +-100, NMI 0 missing; canonical make test + esc zero 68/68 + esc snap 559/559 re-verified) -- recomp@81ec65a (pushed GitHub bm-recomp master) + top (this).
 
 ## 2026-11-09 -- T7 28788 fork verdict: TRUE KNIFE-EDGE (lockstep holds thru park 28787 / frame 30382; gated proftrace window proved G took BVS short path LEB8D vs T fallthrough EB98 dispatch, 36/36 pre-fork pairs exact, one-time -879, no lifter fix, phase-lock still banned) -- work-local + top (this).
+
+## 2026-11-09 (boss-hunt): input mystery solved; live recipe + first live lockstep
+- Proven: tapeE-family never started the game (short Start@500 eaten) ->
+attract loop (ignores input; Start exits it). Working Start = held from
+boot (tmU) or 250f+ hold (L3). Demo-exit traps G (unlifted code; HW ref
+parksNref.bin 4629 kept; lifting pending).
+- Live0/Live1 (working Start + Right + A/B taps): real gameplay (drive,
+B-fire, death LEFT 1, respawn). cmp6 Live1 G vs HW: 3000/0. V3 re-run:
+RAM diff frame 3000, first VID diff park 3606 (story branch).
+- New files (work/): tapeO/N/Z/V3?/L2/L3/L4/Live0/Live1.txt, gTapeO/Z/N?/
+L2/L3/L4/Live0/Live1/V3.bin, edgeN.bin, parksNref.bin, edgeLive1.bin,
+parksLive1ref.bin, microO/N(.log/.err), cmpE/cmpN.bin, sb sheets.

@@ -606,3 +606,56 @@ pre-fork region clean, one-time step (post-fork runs grow). Treated as
 same-class NMI-landing race; full pairing reserved for forks with a
 DIFFERENT signature. Next: smarter Area-3 inputs (survive lava) to push
 verified new content further; keep full-boot tapes, record ceilings.
+
+## Status 2026-11-09 (LATEST — input mystery SOLVED; E-tapes were ATTRACT, live play recipe found + verified)
+
+The post-arena "input-dead" finding is fully explained: NO tapeE-family
+tape ever started the game. Start@500-515 (15f) is MISSED (most likely
+NMI-strobe poll corruption eats short presses); the run then plays the
+ATTRACT loop (title/demo-overworld/textboxes/death/title/story/Area-3),
+which ignores all pad input except Start (demo-exit). Evidence:
+- tmU/tmL/tmR (Start held 0-315 + direction from 400): vid DIVERGES per
+direction by park 700; controllable Jason/tank gameplay (mU/mL renders).
+- L2 (Start@500 + Right from 515, zero idle): vid IDENTICAL to E thru
+2500 (demo). L4 (Start@500 + Up@400): vid==E thru 900 (demo). So neither
+post-Start input nor zero-idle prevents demo: Start TIMING (0-315 vs 500)
+decides. L3 (LONG Start 500-750): third path — tunnel (Area-1 start) at
+600-700, side-view cliff at 900 = REAL GAME. So long holds register;
+short presses are eaten. F7!=F8 observations confirm polls are routinely
+NMI-corrupted, consistent with short-press loss.
+- N (Start tap at frame 4600 inside demo): HW (edgeN/parksNref to 4800f)
+vid-diverges from E EXACTLY at park 4433/frame 4600 (title at 4450, new
+game tunnel at 4500 via still-held Start). Start EXITS attract. G traps
+at the demo-exit (__builtin_trap at park 4433): demo-exit executes code
+no prior tape ever reached (unlifted). Lifting it is PENDING (needed to
+verify attract-exit paths in G; HW ref parksNref.bin 4629 exists).
+- V3 re-run (Left from 3000, G to 5000): RAM diff from frame 3000 (pad
+mirrors), first VID diff at park 3606 (story-branch effect: no A/B
+edges -> different text/room branch), confirming demo ignores directions
+but story branches on button history. Old V3b file gone; claim that
+V3b==V3 stale (not re-verified).
+- T5/T6/T7/T8 lockstep results STAND as determinism verification (attract
+paths execute the same engine/NMI/sprite code), but are ATTRACT, not
+gameplay. The 8529 fork stays same-signature NMI-landing class.
+
+LIVE recipe (proven): Start held from boot (0 8 / 300 8 / 315 0) +
+direction from 400. Live0 (Right held): tank drives Area-1 side-view
+rightward across top ledge, falls down right side (v-storyboard). Live1
+(Right + alternating A/B taps every 60f): B FIRES (projectiles w664+),
+vid-diverges from Live0 at park 664; death ~1000-1300 (LEFT 1), respawn
+at checkpoint, continues. Live1 G (3000 parks) vs HW (parksLive1ref
+3019): cmp6 3000 common / 0 differing — live gameplay (shoot, death,
+respawn, drive) is BIT-EXACT. A-tap effect (jump?) not yet isolated
+from B (interleaved); next: A-only / B-only probes + dungeon route.
+
+## Next steps (device)
+1. Isolate A (jump?) vs B (fire): LiveA (Right + A-taps only), LiveB
+(Right + B-taps only), short runs + renders.
+2. Scout the death at Live1 ~1000-1300 (dense renders) to learn the
+hazard; then script route: Right-drive + jumps + fire, find dungeon
+entrance, enter (Up at door?), fight crab WITH control (dodge + aim).
+3. Lift the demo-exit trap (identify PC via HW HIT gate
+[136980997,137100000] all-PCs + map to lifted fn; add escape/resume or
+lift the missing site) so G can verify attract-exit paths (parksNref).
+4. Extension tapes must ALL use working Start (held from boot or 250f+
+hold) + zero long idles; never trust short Start presses.
