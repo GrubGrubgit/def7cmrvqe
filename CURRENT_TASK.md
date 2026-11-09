@@ -371,3 +371,26 @@ Re-verify on canonical build: make test ALL PASS, esc zero 65/65 PASS,
 esc snap 716/716 PASS. disasm: rebuild.sh +76 bank7/+4 bank5 dispatch
 seeds (ADDRMAP 2560->2643 pure-add, ROM-PARITY-OK). LIFTER.md has the full
 G4 section. Commits: disasm (this), recomp (this).
+## Update 2026-11-09 (G2 target-resume gameplay DONE -- 2000-park tape3 run)
+
+Resume mode (lift.py UNWIND:resume + runtime.h uw_caller/uw_callee) drives
+gameplay past Start: row1 LE3DC/E4AB -> C2AC S=FF (txs entry, root resume
+exact); row2 D697/LD6CD -> A314 S=F9 needed in-function resume because
+A314 is A30A's fall-through tail (root re-entry DONEs at 1004 parks).
+Work-local catch at the A30A->D697 site (clear abort, fall through S+=2
+to F9, run A314 in-frame; outer mismatch chains outward). Vec-gap stubs
+9B98/9BDB inlined work-locally (tails of L9B95/L9BD8 minus 3 nops).
+
+Driver: g4 done parks=2000 nmis=1999 nested=0, no ESC-UNKNOWN/traps.
+Alignment vs parksT3b.bin: title exact off=+1 ($10 lag), overworld +2-frame
+phase offset ($10+frame footer), game-start transient reconverges, dungeon
+stable off=-1 with NMI-timing residuals only (counters/palette/X/frame;
+driver 1 boundary NMI/park vs hardware mid-compute NMIs). No drift over
+1900+ joined parks.
+
+Disasm: bank6 A314 seeded (rebuild.sh + info, ROM-PARITY-OK, 63.3pct).
+Maps 2643->2644 pure-add; enforce+resume regen (1050/876/96/622, clean).
+Canonical re-verify: make test ALL PASS, esc zero 65/65 PASS, esc snap
+716/716 PASS. Next: commit disasm (rebuild.sh, prg6_auto.info), recomp
+(lift.py, runtime.h, ADDRMAP.txt, PROV_ALL.txt, LIFTER.md), top (this file
++ CHANGELOG). Cycle-timed mid-compute NMIs deferred.
