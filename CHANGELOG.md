@@ -55,3 +55,8 @@ RAM diff frame 3000, first VID diff park 3606 (story branch).
 - New files (work/): tapeO/N/Z/V3?/L2/L3/L4/Live0/Live1.txt, gTapeO/Z/N?/
 L2/L3/L4/Live0/Live1/V3.bin, edgeN.bin, parksNref.bin, edgeLive1.bin,
 parksLive1ref.bin, microO/N(.log/.err), cmpE/cmpN.bin, sb sheets.
+
+## 2026-11-09 (live)
+- Controls mapped (drive, B-fire, A-hop+confirm, Start=pause+continue).
+- LiveF2 verified 8000 parks 0 diffs (fire/jump/death/pause/continue).
+- Traps noted: LiveF pause-desync at 1872; demo-exit path pending lift.

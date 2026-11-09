@@ -659,3 +659,20 @@ entrance, enter (Up at door?), fight crab WITH control (dodge + aim).
 lift the missing site) so G can verify attract-exit paths (parksNref).
 4. Extension tapes must ALL use working Start (held from boot or 250f+
 hold) + zero long idles; never trust short Start presses.
+
+## Status 2026-11-09 (LIVE boss-hunt running; F2 verified 8000/0)
+- Controls mapped: Right/Left drive; B FIRES (held or tapped);
+A = hop + menu-confirm; Start (250f+ hold) starts game, pauses ingame
+(SELECT-WEAPON subscreen), continues at continue-menu.
+- Live1 sparse-B died ~1150 (LEFT 1). LiveB6 dense-B survived to the
+pole stuck-spot (~2000, needs jump). LiveA died ~2000 (LEFT 0, game
+over) then auto-continued via A-taps, stuck at CONTINUE/END (A cannot
+confirm; Start required).
+- LiveF (Start-taps from 950): tap1 paused (subscreen), tap2 unpaused,
+TRAP at park 1872 (pause desync -> unlifted branch). LiveF2 (Start from
+2650 only): clean to 8000. Pauses at 3600/5600/6800, LEFT 2 at 7400
+(continue worked), driving at 7900. Still Area-1 side-view.
+- VERIFIED: cmp6 LiveF2 G vs HW 7714 common / 0 differing (fire, jump,
+death, pause, subscreen, continue, respawn bit-exact to park 8000).
+- Backlog: demo-exit trap (parksNref 4629) + pause-desync trap (LiveF
+1872) need lifting when pushing those paths.
