@@ -676,3 +676,14 @@ TRAP at park 1872 (pause desync -> unlifted branch). LiveF2 (Start from
 death, pause, subscreen, continue, respawn bit-exact to park 8000).
 - Backlog: demo-exit trap (parksNref 4629) + pause-desync trap (LiveF
 1872) need lifting when pushing those paths.
+
+## Status 2026-11-09 (LiveI verified 12629/0 incl. continue)
+- CONTINUE menu: cursor stays on CONTINUE (held-Right does not move it),
+but short A/Start taps do NOT confirm (eaten). LONG Start hold (from
+park 11500) continued the game (gameplay at 11600+). Post-continue
+falls/moves without input (spawn drop?).
+- cmp6 LiveI G vs HW: 12629 common / 0 differing — menu-continue path
+verified bit-exact (deaths, game-over menu, continue, respawn play).
+- Coverage gap: policy never presses Up/Down (doors/ladders/shafts
+missed?) and A-effect (jump vs exit) unconfirmed. Next: LiveJ policy
+(Right+B base, A-taps, periodic Up/Down taps, rare Start-holds).

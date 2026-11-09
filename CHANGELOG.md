@@ -60,3 +60,8 @@ parksLive1ref.bin, microO/N(.log/.err), cmpE/cmpN.bin, sb sheets.
 - Controls mapped (drive, B-fire, A-hop+confirm, Start=pause+continue).
 - LiveF2 verified 8000 parks 0 diffs (fire/jump/death/pause/continue).
 - Traps noted: LiveF pause-desync at 1872; demo-exit path pending lift.
+
+## 2026-11-09 (live II)
+- LiveI (menu continue via held Start) verified 12629/0. Menu needs
+LONG Start hold; short taps eaten. Next: broader inputs (Up/Down) to
+find dungeon entrance.
