@@ -65,3 +65,7 @@ parksLive1ref.bin, microO/N(.log/.err), cmpE/cmpN.bin, sb sheets.
 - LiveI (menu continue via held Start) verified 12629/0. Menu needs
 LONG Start hold; short taps eaten. Next: broader inputs (Up/Down) to
 find dungeon entrance.
+
+## 2026-11-09 (hunt)
+- Segmented exploration (stuck-probes, menu/pause holds) reaches upper
+Area-1 with control. LiveO verified 12500/0 (continue+pause+explore).

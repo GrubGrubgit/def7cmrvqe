@@ -687,3 +687,18 @@ verified bit-exact (deaths, game-over menu, continue, respawn play).
 - Coverage gap: policy never presses Up/Down (doors/ladders/shafts
 missed?) and A-effect (jump vs exit) unconfirmed. Next: LiveJ policy
 (Right+B base, A-taps, periodic Up/Down taps, rare Start-holds).
+
+## Status 2026-11-09 (segmented hunt works; LiveO verified 12500/0)
+- Menu mechanics decoded: cursor stays on CONTINUE (held-Right harmless);
+confirm needs LONG Start hold overlapping the menu (taps eaten); pause
+toggles with Start (subscreen SOPHIA THE 3rd NORA MA-01); unpause needs
+its own hold. nk3800 showed cursor can sit on END (still stuck).
+- Segmented line B6->SegJump->K->L->M->N->O: jump escaped the pole
+stuck-spot (new room 08801468); deaths/menus continued via holds;
+pause/unpause cycled; reached upper ledges (p12000+) with statues.
+- VERIFIED: cmp6 LiveO G vs HW (parksLiveOref 12553): 12500 common /
+0 differing — menu-continue, pause-subscreen, unpause, exploration
+all bit-exact to park 12500. (Covers K/L/M/N segments retroactively.)
+- Open: dungeon/crab with control not yet reached; LiveJ 16000-line
+(Up/Down exploration) unverified; demo-exit + LiveF pause-desync
+traps still need lifting.
