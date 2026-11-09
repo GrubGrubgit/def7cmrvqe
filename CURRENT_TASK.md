@@ -516,3 +516,20 @@ End state: park 11400, no pending escapes. Next: extend past frame 12000 (new ta
 Commits: recomp (lift.py store-cost fix), top (this file + CHANGELOG).
 ## Update 2026-11-09 (GitHub backup: bm-disasm + bm-recomp live)
 User created two GitHub repos (GrubGrubgit/bm-disasm, GrubGrubgit/bm-recomp). Token copied from main HOME gh hosts to sandbox gh hosts; sandbox gh auth status OK. Local disasm pushed to bm-disasm master, local recomp pushed to bm-recomp master; both set to track origin/master. Rule from now on: every disasm/recomp commit gets pushed to its GitHub repo as well (git push after commit). Top-level tracking repo stays local-only (no GitHub repo for it).
+## Update 2026-11-09 (branch page-cross (PC+2) fix -- 22800-park BIT-EXACT, T6 CLOSED)
+T6 fork at 1794 (gT24) dissected by HIT-vs-proftrace pairing (trace_hit1699 gate [53222619,53300800],
+g4_proftrace_1700 rebuilt with cycles=9 + new combined TU; 'tape loaded' prefix ate first HIT until
+fixed; matcher needed ti+=1 on success). Root cause: lifter page-cross rule compared OPCODE page
+with target page; HW compares (PC+2) page. Branch opcode at XXFF with next-page target (BEQ
+D3FF->D418) overcharged +1 (4 not 3); backward XXFF loop (BMI F6FF->F6F8) undercharged -1. G gained
++3/park in D418 segment (3 groups x -1 D418-visit) -- absorbed per-park by E93A NMI-wait re-sync,
+but shifted NMI landings onto knife-edges (frame-1793 LE633 epilogue E639-vs-entry; old 14821 fork
+same class). Fix: `_px` uses ((cur_addr+2)&0xFF00) in lift.py + lift_g4.py. Regen diff exactly 17 sites
+(7t:7, 6:6, 4:4, 5/0 clean; 16 over + 1 under), ROM-verified both directions.
+Verify ALL GREEN (gT25 22800 parks nmis=23964, 0 ESC-UNKNOWN): cmp6 vs parksT6ref 22748 common
+0 differing (was 1620 differing); E936 deltas within +-100 all 22751 parks (was +892/-809 cliffs);
+NMI frames 0 HW missing (+48 G-only past HW end). Canonical: make test ALL PASS; regen_b0 enf+rs +
+smokes OK (maps byte-stable); esc zero 68/68; esc snap 559/559.
+Commits: recomp@81ec65a (lift.py + LIFTER.md: ,y-abs, read-before-charge, branch-px notes) pushed to
+GitHub bm-recomp master. disasm untouched/clean. Next: T7 extension (HW trace 36000 frames + G
+~34000 parks; tape3 holds to 35785) then deliberate boss-hunt tapes.
