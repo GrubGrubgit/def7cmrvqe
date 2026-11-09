@@ -716,3 +716,9 @@ game-over menus, continues, pauses, subscreens, recoveries.
 runs 20000 parks unassisted: explores, dies, menus, self-recovers
 (a17000 menu -> a18000 gameplay). Sighted: tower structure (a13500),
 large red enemy (a14500), water areas. No dungeon/crab yet.
+
+## Status 2026-11-09 (LiveS verified 19728/19729, 1 transient)
+- cmp6 LiveS G vs HW: 19729 common / 1 differing (frame 15641,
+RAM-only 0//2D-30/32, isolated, self-corrects). Same
+NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
+- Frontier at park 20000 (water area). Extending with same policy.

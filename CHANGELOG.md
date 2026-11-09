@@ -77,3 +77,6 @@ recovery holds still work. Segmented loop stable; dungeon not yet found.
 ## 2026-11-09 (autonomy)
 - LiveS self-healing policy runs 20000 unassisted (explore/die/menu/
 recover). Tower + big enemy sighted; verifying, then pushing on.
+
+## 2026-11-09 (verify)
+- LiveS 19728/19729 (1 self-correcting NMI transient at f15641).
