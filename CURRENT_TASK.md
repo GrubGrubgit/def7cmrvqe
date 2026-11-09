@@ -425,3 +425,17 @@ patches re-applied. Canonical re-verify: make test ALL PASS, esc zero
 65/65 PASS, esc snap 716/716 PASS. Next: hygiene/generalization (real
 9B98/9BDB seeds, in-function resume into lift.py), boss/bank0-3 coverage,
 snaps.bin regen.
+
+
+## Update 2026-11-09 (vec-gap entries 9B98/9BDB seeded in disasm DONE)
+
+Proper fix for the vec-into-gap stubs: rebuild.sh bank6 entries +9B98
++9BDB (mid-function tails of L9B95/L9BD8), ROM-PARITY-OK, maps 2644->2646
+pure-add, vec cases now call real lifted entries (work-local inline
+deleted). sweep.py enumerated from stale combined.c (new entries
+WARN-skipped); now reads tested combined_enf.c. Zero-state esc 67/67 PASS
+(35+32). Gameplay re-verified: title 28/28 EXACT, 2000-park bit-exact
+(zones real=0, NMI hist identical), esc snap 740/740 PASS. Commits:
+disasm (rebuild.sh, prg6_auto.info), recomp (maps + LIFTER.md), top.
+Next: generalize in-function resume (A30A catch) into lift.py; boss/bank0-3
+coverage; snaps.bin regen.

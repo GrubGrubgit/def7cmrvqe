@@ -30,3 +30,5 @@
 ## 2026-11-09 -- G2 target-resume gameplay (2000-park tape3 run, trajectory parity; disasm A314 seed ROM-PARITY-OK, maps 2643->2644, canonical make test + esc zero 65/65 + esc snap 716/716 PASS) -- disasm (this) + recomp (this).
 
 ## 2026-11-09 -- Cycle-timed mid-compute NMIs (bit-exact 2000-park gameplay: title 28/28 EXACT, zones all real=0 no drift, NMI histogram bit-identical incl 11-NMI park 898; canonical make test + esc zero 65/65 + esc snap 716/716 PASS) -- recomp (this).
+
+## 2026-11-09 -- Vec-gap entries 9B98/9BDB seeded (ROM-PARITY-OK, maps 2644->2646 pure-add; work-local inline deleted; esc zero 67/67 + snap 740/740 re-verified, gameplay bit-exact) -- disasm@aec4dd4 + recomp (this).
