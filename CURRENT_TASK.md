@@ -533,3 +533,51 @@ smokes OK (maps byte-stable); esc zero 68/68; esc snap 559/559.
 Commits: recomp@81ec65a (lift.py + LIFTER.md: ,y-abs, read-before-charge, branch-px notes) pushed to
 GitHub bm-recomp master. disasm untouched/clean. Next: T7 extension (HW trace 36000 frames + G
 ~34000 parks; tape3 holds to 35785) then deliberate boss-hunt tapes.
+
+## T7 28788 fork — TRUE KNIFE-EDGE (bit-exact through park 28787 / frame 30382)
+
+Blocked step from last session: G-side micro-dump in [904863560,904863660]
+to test the BIT $12 / BVS race hypothesis (G tail unpaired from #1912).
+Was blocked by ungated proftrace log volume.
+
+Method: gated the cyg-profile hook instead of logging from boot.
+g4_proftrace_1700w.c = g4_proftrace_1700.c + env-gated writes
+(PROF_LO/HI, default [904863000,904868000]). Trap on first build:
+__attribute__((no_instrument_function)) must precede the function, not
+the added globals (else enter() gets instrumented = infinite recursion).
+Fixed, rebuilt clean. Re-ran to park 28790 with the gate: gTmicro.bin == gH27.bin on all 28790 parks (logging is passive).
+
+G path CONFIRMED (nm + profslide + fprofwin decode):
+EB7E@639 -> LEB8D@658 (BVS TAKEN, short path) -> LEB91 -> EA44 ->
+EA4C/4E/51/53 -> EB51 -> LEB57 -> CA81 -> CA8B-loop -> EC73 -> C642 ->
+C402/C411/C430 -> C3D5 -> E936@904866646.
+T path (hit27.log): EB98@664 (BVS NOT taken) -> DEED x8 -> bank5 dispatch
+8071/8076/8086/8089/808C/BDF6/BE16 -> 80A2/82CE/80A9/835B/80AC -> EC59 ->
+CA81 x6 -> CA8B x17 -> E936@904867530 (G 879 shorter).
+
+Pairing (pair27w, gate [904800000,904875000]): 36/36 pre-fork entries
+pair with constant delta (d=1 at EB7E, drift <=2) — no persistent
+body-code steps. Post-fork G tail (163 entries thru E936) all unpaired =
+the path split itself; T dispatch keys have no G counterparts by
+construction. census27 agrees (only 4 deltas, all NMI/wait region).
+
+Deciding input: NMI landed 1 cycle apart (G EB7E@639 vs T @640) across
+the LE633 $12-clear (T E635@630, G LE633@632). $12 protocol
+re-confirmed from both traces: LE61B sets 0x40, E62A checks bit5, LE633
+clears 0x00. E936 deltas: +3/+3 pre, -879 once, +9 post (no growth).
+State diff at 28788 small (E2/sprite + X class). Stack-page diffs
+(0100-01FF) proven systematic from park 0 (G dumps at G4_advance with
+C-stack layout vs tracer snapshot; cmp6 correctly excludes the page) —
+not fork-related. 28786/28787 stack residue = earlier benign races that
+converged (same class as T6 1693/1699).
+
+Both handler paths run bit-exactly in thousands of other parks. The EB8D
+short path is normal-operation code, correctly lifted. No lifter fix
+exists; phase-lock stays banned.
+
+VERDICT: lockstep holds through park 28787 / frame 30382. True $12-bit6
+NMI-landing race. Ceiling documented, not a bug.
+
+Next: deliberate boss-hunt input tapes from boot (steer/dodge/shoot the
+crab/dungeon bosses); verify each as far as it goes. The race lands
+wherever it lands under new inputs.

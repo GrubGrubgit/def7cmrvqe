@@ -41,3 +41,5 @@
 ## 2026-11-09 -- snaps.bin regen (73 inits, I-bit correct, tape2 edge run; esc snap 559/559) -- work-local, top docs only.
 
 ## 2026-11-09 -- Branch page-cross (PC+2) fix (XXFF over/undercharge, 17 sites; full T6 22800-park bit-exact: cmp6 0 differing, E936 +-100, NMI 0 missing; canonical make test + esc zero 68/68 + esc snap 559/559 re-verified) -- recomp@81ec65a (pushed GitHub bm-recomp master) + top (this).
+
+## 2026-11-09 -- T7 28788 fork verdict: TRUE KNIFE-EDGE (lockstep holds thru park 28787 / frame 30382; gated proftrace window proved G took BVS short path LEB8D vs T fallthrough EB98 dispatch, 36/36 pre-fork pairs exact, one-time -879, no lifter fix, phase-lock still banned) -- work-local + top (this).
