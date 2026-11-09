@@ -467,3 +467,50 @@ Commits: disasm (rebuild.sh, prg0_auto.info), recomp (lift.py, vec007A bank0 lin
 Regenerated the 73 snapshot inits with the current tracer (do_bit fix era): edge-mode 36001-frame tape2 run (36001 400 -e -r snaps_new.bin 500; 345M insns, 35908 NMIs; old file kept as work/snaps_orig_preI.bin). 73 records, frames 0..36000 step 500 exact; bank dist {0:17, 3:39, 6:10, 4:6, 2:1} (same phases as before, pad-fix trajectory shift; dungeon/bank1 still unreached). I-bit now set in all 73 inits (old file had 72/73 I-clear from the pre-do_bit tracer; behavior-neutral either way).
 Re-verify on canonical build: esc snap 559/559 PASS (17 bank0 x BE3A + 10 bank6 x 35 + 6 bank4 x 32; count differs from 744 only by the new bank distribution). No code changes; work-local swap only.
 Commits: top (this file + CHANGELOG). All units complete: cycle NMIs, vec-gap seeds, in-function resume, boss/bank0-3 coverage, snaps regen.
+
+## Update 2026-11-09 (cycle-count root cause FOUND + fixed)
+
+Symptom: g-gen still forked at footer 5718 with a 1-frame step at 5510; lock and rewind only flipped other knife-edges.
+Tooling (work-local): instrument-functions func-entry plus cycle trace (g4_proftrace.c) vs tracer HIT stream
+(trace_early.c + entries.txt, 2672 entries) with nearest-time pairing (cmpstream2.py).
+Finding: smooth +1 per iter climb in NMI-handler bank5 8071/8086 loop + 372-cycle boot seed, same lifter bug.
+
+Root cause: num_of_term checked isdigit before the 4-hex check, so all-decimal-digit labels
+(L8086, L8006, L8071, L9780, ...) parsed as DECIMAL (L8086 -> 8086 dec = 0x1F96, not 0x8086).
+Effect A: taken branches to such targets always took page-cross +1, emitting cycles += 2 not +1
+(285 sites over banks 7t/6/5/4). Effect B: 9 indexed-load bases miscomputed
+(e.g. lda L9780,x read 0x2634 not 0x9780; latent, unexecuted paths).
+Fix (lift.py + lift_g4.py, same reorder: 4-hex before isdigit). Same-page now +1, true cross-page still +2.
+Census: zero bare-4-digit-decimal operands in any snip, so reorder is safe.
+
+Rebuild: regen all 5 g4g banks via gen_bank_g4 (args validated byte-identical pre-fix on bank0).
+TU diff g->h is ONLY the 147 same-page fixes + 9 indexed-base corrections (138 true page-cross +2 kept).
+Combine: runtime.h + 5 TUs + E936 hook (G4_dump/G4_advance) + 12 MID + 3 MID2 marks
+(keys in work/combine_g4h.py) -> work/combined_g4h.c; drivers g4_loop19.c + g4_dbg19.c.
+
+Verify ALL GREEN: (1) pairing delta flat (-9 preamble + +-2 spin noise, 4689/4689, no climbs);
+E936 delta -2 at park 0 (was +372), bounded +-25, no growth to 6000; transients recover.
+(2) gT19 6000 parks nmis=6279: cmp6 vs T4 5719 common 0 differing (fork + step GONE).
+(3) Index frames 0 mismatches. (4) NMI frame multiset identical incl 5999 (5973 = 5973).
+(5) Canonical: regen enf 7/6/5/4 + bank0, esc zero 68/68, esc snap 559/559, make test OK.
+End: park 6000 mode B7=08 frame 6307, no pending escapes.
+
+Next unit: extend past frame 6307. tape3 ends at frame 35785 hold; needs new input tape for 6300+,
+then HW trace + g4h run + escape dissection toward dungeon/boss.
+Notes: g4_loop18 phase-lock ABANDONED (any small clamp flips knife-edges); f-gen superseded by g4h;
+big-TU driver builds need -O0 on device (OOM at -O2); work/ is git-ignored, no committed stale artifacts.
+
+## Update 2026-11-09 (store-cost fix: STA abs,Y + LDA abs,Y small-base; D711 resume row; 11400-park bit-exact)
+
+Symptom: g4h forked past park 6669 (E936 transients from 6670, first state diff frame 7002, G NMI misses 6993/6999, ESC-UNKNOWN D711/LD6CD at park 6934).
+Hunt: 2000-write watch showed one gap mismatch (F1CA-end to F1CA-start, G 9258 vs HW 10431). 06-write span analysis: 10 chunks of type 06:20-to-00 each exactly 10 short in G (HW 1965/1974, G 1955/1964). Call counts match everywhere: pure cycle-cost error.
+Per-instruction HIT trace (trace_hitc, gate cycles 208181000-208185000, PC D800-F400) vs G proftrace aligned 219 ops 1:1, localizing to D95E-DA15.
+Root cause: lifter cyc_pre/op_len treated small-base ,y stores/loads as zero-page. 6502 has no zp,Y form for STA/LDA/CMP/AND/EOR/ORA/ADC/SBC: small-base ,y is always absolute (3 bytes). LD981 loop (10 iters, sta 0025,y) charged 4 not 5 per iter: minus 10 per row.
+ROM proof: D983 = 99 25 00 (STA abs,Y). Census of all 59 small-base indexed sites in 5 snips vs ROM opcodes: 8 STA abs,Y + 5 LDA abs,Y wrong; all small ,x confirmed zp; stx EA,y confirmed zp,Y; L0000,x confirmed zp.
+Fix (lift_g4.py + canonical lift.py, identical): sta ,y always 5; LDA-family zp+Y uses abs cross-page formula; op_len returns 3 for sta/lda/cmp/and/eor/ora/adc/sbc small ,y. WR/RD addresses unchanged; LIFTER.md note pending.
+Rebuild: regen 5 g4g TUs (TU diff ONLY the 13 cycle lines, no branch flips); combine_g4h; drivers -O0.
+D711 escape: LD6CD pla/pla/rts skips one stack level. HW edgeT5: RTS-U D711-to-993D bank4 (jsr 993A C141; bne taken; rts 9944; land C98A S=FD). Fix: ESCTAB row (D711,LD6CD to resume_993D, S=FD, cycles+9 for bne-taken 3 + rts 6) reusing resume_C98A. 48 root-resumes (parks 6934-65, 7013-20, 7068-75), all bit-exact.
+Verify ALL GREEN to park 11400 (tape3, T5 ref 11393): cmp6 11392 common 0 differing (single 1-frame wobble HW8424/G8425, self-corrects, known transient class); NMI frames: 0 HW frames missing incl 6993/6999 (+6 G-only past HW trace end); E936 deltas mean +5 pre-existing bias, no step at 6934, min -13 max 41, no growth; index-footer match.
+Canonical: lift fixtures make test ALL PASS; regen enf (diff same 13 lines); esc zero 68/68 PASS (same expected ESCs); esc snap 744/744 PASS (superset of old 716); recomp make test OK.
+End state: park 11400, no pending escapes. Next: extend past frame 12000 (new tape beyond 35785 hold / boss-hunt input), then HW trace + run + dissect.
+Commits: recomp (lift.py store-cost fix), top (this file + CHANGELOG).

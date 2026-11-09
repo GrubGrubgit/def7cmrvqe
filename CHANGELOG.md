@@ -1,3 +1,5 @@
+## 2026-11-09 -- Lifter store-cost fix (STA/LDA abs,Y small-base): bit-exact 11400-park gameplay + D711 resume row, canonical esc 68/68 + 744/744 green.
+## 2026-11-09 -- Lifter decimal/hex parse bug fixed (num_of_term): bit-exact 6000-park gameplay, canonical esc 68/68 + 559/559 green.
 ## 2026-11-07 — Project setup: folders, ROM, toolchain, three repos — verified clean trees + da65/gcc smoke tests.
 ## 2026-11-07 -- Full static parity: all 8 banks + 262160B ROM rebuild byte-identical; survey quantifies tracer targets -- verified by clean rebuild.sh run (ROM-PARITY-OK).
 ## 2026-11-07 -- Tracer built + first trace feed: JSR/attribution bugs fixed, 24 new entries, parity holds (bank7 75.7 pct, bank5 8.3 pct) -- disasm@c883645 + recomp@90dec33.
