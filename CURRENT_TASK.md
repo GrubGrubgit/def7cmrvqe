@@ -581,3 +581,28 @@ NMI-landing race. Ceiling documented, not a bug.
 Next: deliberate boss-hunt input tapes from boot (steer/dodge/shoot the
 crab/dungeon bosses); verify each as far as it goes. The race lands
 wherever it lands under new inputs.
+
+## T8: tapeE boss-hunt probe — verified 0-8528, fork at 8529 (same race class)
+
+tapeE = tape3 prefix (<4600, identical trajectory into crab arena frame
+4815) + strafe/fire block 4600-7000 (Up+Left/Right+A+B alternating every
+40f) + Up+fire hold. G-only probe to 11500 parks: rc=0, no unknown
+escapes. Renders confirm: crab arena fight (tank firing up, enemy
+projectiles), arena-clear transition ~frame 5311, frog room (intro
+portrait + contained frog, then breakout), side rooms, SNAKE boss with
+full HP bar ~frame 6900, climb, lava cave + tank pickup, death -> title
+~frame 7829, continue restarts Area 3 (blue dungeon 03/0A).
+
+Verification: HW trace 12000f (trace_park2 -> edgeE12/parksE12ref, rc=0)
+vs gTapeE (11500 parks): cmp6 11273 common, FIRST DIFF frame 8529, 2992
+differing after. State diff at 8529 = same NMI-landing signature
+($10/$75-77/$BE/$E2/$731/X). Frames 0-8528 identical INCLUDING
+the death/title/continue/Area-3-re-entry sequence — continue logic
+verified bit-exact for the first time. Ceiling: frame 8528 (covers crab
+kill, frog + snake regions, Area 3 entry, death, continue).
+
+Fork 8529 triage: same state signature as 1794/14821/28788 class;
+pre-fork region clean, one-time step (post-fork runs grow). Treated as
+same-class NMI-landing race; full pairing reserved for forks with a
+DIFFERENT signature. Next: smarter Area-3 inputs (survive lava) to push
+verified new content further; keep full-boot tapes, record ceilings.
