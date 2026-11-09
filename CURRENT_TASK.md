@@ -439,3 +439,17 @@ WARN-skipped); now reads tested combined_enf.c. Zero-state esc 67/67 PASS
 disasm (rebuild.sh, prg6_auto.info), recomp (maps + LIFTER.md), top.
 Next: generalize in-function resume (A30A catch) into lift.py; boss/bank0-3
 coverage; snaps.bin regen.
+
+
+## Update 2026-11-09 (in-function resume generalized into lift.py DONE)
+
+UNWIND:resume jsr sites carry their lexically-next call (fall-through
+backpatch, jsr-final guard); runtime uw_local_fn hook lets the driver
+clear+continue in-frame when escrow resolves the recorded escape to that
+next call. Work-local A30A catch deleted. Bug found by testing: first
+version passed the site pair instead of the recorded escape pair, so the
+dungeon escape root-resumed and the run DONEd at park 1002 -- fixed,
+rerun bit-exact (zero D697 RESUMEs, 2000 parks nmis=2089). Canonical:
+make test ALL PASS, esc zero 67/67, esc snap 740/740. Commits: recomp
+(lift.py, runtime.h, LIFTER.md), top. Next: boss/bank0-3 coverage;
+snaps.bin regen.

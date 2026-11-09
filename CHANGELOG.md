@@ -32,3 +32,5 @@
 ## 2026-11-09 -- Cycle-timed mid-compute NMIs (bit-exact 2000-park gameplay: title 28/28 EXACT, zones all real=0 no drift, NMI histogram bit-identical incl 11-NMI park 898; canonical make test + esc zero 65/65 + esc snap 716/716 PASS) -- recomp (this).
 
 ## 2026-11-09 -- Vec-gap entries 9B98/9BDB seeded (ROM-PARITY-OK, maps 2644->2646 pure-add; work-local inline deleted; esc zero 67/67 + snap 740/740 re-verified, gameplay bit-exact) -- disasm@aec4dd4 + recomp (this).
+
+## 2026-11-09 -- In-function resume generalized into lift.py (uw_local_fn + next-call backpatch; work-local A30A catch deleted; first version passed site pair not escape pair, run DONEd at 1002 -- fixed; esc zero 67/67 + snap 740/740, gameplay bit-exact) -- recomp (this).
