@@ -702,3 +702,11 @@ all bit-exact to park 12500. (Covers K/L/M/N segments retroactively.)
 - Open: dungeon/crab with control not yet reached; LiveJ 16000-line
 (Up/Down exploration) unverified; demo-exit + LiveF pause-desync
 traps still need lifting.
+
+## Status 2026-11-09 (LiveQ verified 14500/0; segmented loop stable)
+- Cursor CAN drift to END (r13600) under held-Right; recovery holds
+still continued the game (gameplay at 13600/13900). Pause/unpause via
+paired holds works (Q ended paused at 14500-subscreen).
+- VERIFIED: cmp6 LiveQ G vs HW 14500/0 — full segmented line
+(B6/SegJump/K/L/M/N/O/P/Q) bit-exact: exploration, deaths,
+game-over menus, continues, pauses, subscreens, recoveries.

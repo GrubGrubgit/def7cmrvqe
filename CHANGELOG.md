@@ -69,3 +69,7 @@ find dungeon entrance.
 ## 2026-11-09 (hunt)
 - Segmented exploration (stuck-probes, menu/pause holds) reaches upper
 Area-1 with control. LiveO verified 12500/0 (continue+pause+explore).
+
+## 2026-11-09 (hunt II)
+- LiveQ verified 14500/0. Cursor drifts to END under held-Right but
+recovery holds still work. Segmented loop stable; dungeon not yet found.
