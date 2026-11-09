@@ -722,3 +722,10 @@ large red enemy (a14500), water areas. No dungeon/crab yet.
 RAM-only 0//2D-30/32, isolated, self-corrects). Same
 NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Frontier at park 20000 (water area). Extending with same policy.
+
+## Status 2026-11-09 (LiveT verified 29000/1 transient; x-driver + x-tracer built)
+- Tape-entry 512 cap hit (LiveT needs 710). Fix: g4_loop19x.c (arrays + loop bound 512->2048; original g4_loop19.c untouched) built -O0;
+- Smoke test tapeLiveQ 14500 with g4_loop19x: BYTE-IDENTICAL to gLiveQ.bin (cmp6 14500/0). Same 512 cap also in trace_park2.c -> trace_park2x.c built -O0.
+- LiveT = same autonomous policy, tapeLiveT.txt 710 entries, G gLiveT.bin 29000 parks rc=0 (only known D697/LD6CD root-resumes). HW edgeLiveT.bin/parksLiveTref.bin (29901 parks, 31000 frames, trace_park2x).
+- VERIFIED: cmp6 gLiveT vs HW 29000 common / 1 differing (frame 15641, RAM-only, same accepted NMI transient as LiveS). Bit-exact to park 29000.
+- Frontier park 29000. NOT YET DONE: storyboard 20000-29000, renders of new vram hashes, stuck/menu/pause ID + segment-recovery, push to tower/red-enemy/water/dungeon/crab.
