@@ -710,3 +710,9 @@ paired holds works (Q ended paused at 14500-subscreen).
 - VERIFIED: cmp6 LiveQ G vs HW 14500/0 — full segmented line
 (B6/SegJump/K/L/M/N/O/P/Q) bit-exact: exploration, deaths,
 game-over menus, continues, pauses, subscreens, recoveries.
+
+## Status 2026-11-09 (LiveS autonomy; tower + crab-like enemy sighted)
+- Autonomous policy (Right+B, A/120f, Up-Down/400f, Start pairs/2000f)
+runs 20000 parks unassisted: explores, dies, menus, self-recovers
+(a17000 menu -> a18000 gameplay). Sighted: tower structure (a13500),
+large red enemy (a14500), water areas. No dungeon/crab yet.
