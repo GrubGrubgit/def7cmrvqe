@@ -251,3 +251,16 @@ revisits of known rooms. Wander cycling hard; consider
 steering probes where a room repeats 500+ parks.
 - AR set compressed to verified .gz (fallback kept).
 Tape budget 6202/8192.
+
+## 2026-11-10 (LiveAT verified 263000/1; frontier park 263000)
+- Same policy (tapeLiveAT.txt 6426 entries, bound 271800).
+G 263000 rc=0 (big-stack, nmis=271144). HW ref 263117 parks.
+- VERIFIED: cmp6s 263000/1 (same accepted transient f15641).
+- Storyboard 254000-263000 (2nd frame-wrap crossed): same
+rotation; new vram hashes 14d447ae, 90a6a5b3, 1f61dfec,
+285e9ef4 - same room types, no dungeon/boss region.
+- ascii.py room renderer works (side-view cave rooms confirmed
+visually; overhead 1D1D rooms too). Next: sigscan for dungeon
+transitions across full line (unknown chr/bank combos).
+- AS set compressed to verified .gz (fallback kept).
+Tape budget 6426/8192.
