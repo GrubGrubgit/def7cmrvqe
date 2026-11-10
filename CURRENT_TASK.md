@@ -758,3 +758,9 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - VERIFIED: cmp6wrap 74000/1 (same accepted transient). New rooms: 0fcecd30, 5d06f97c, f139a815, 29d75a59, a70cbd9e, 25e38178, ad821cb1.
 - NOTE: tape entries 1782/2048. Next extension (+9000 parks) fits (~1998); the one after needs 4096 bump.
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveZ verified 83000/1; frontier park 83000)
+- Same policy (tapeLiveZ.txt 1994 entries, loops to frame 84600). G 83000 rc=0 (big-stack). HW ref 84232 parks, 87000 frames.
+- VERIFIED: cmp6wrap 83000/1 (same accepted transient). New rooms: c02f4752, c0a0e8bb (+ revisits). Wander cycles known rooms; no boss yet.
+- Tape budget 1994/2048: NEXT bump arrays to 4096, extend to 92000.
+- Dungeon/crab with control NOT yet reached.
