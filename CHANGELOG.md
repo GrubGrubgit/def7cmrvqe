@@ -277,3 +277,25 @@ Pad map confirmed (bit0=A first): 42=Left+B. AV line adds
 Left+B 100f holds every 1000f (first untried direction).
 - AT set compressed to verified .gz (fallback kept).
 Tape budget 6646/8192.
+
+## 2026-11-10 (LiveAV verified 281000/12-same-signature; LEFT PROBES BREAK THROUGH)
+- New policy: Left+B 100f holds every 1000f (tapeLiveAV.txt 7404
+entries, bound 290400). G 281000 rc=0 (big-stack, nmis=291320;
+tape covered 290400, ~920-park freeze tail).
+HW ref 281500 parks (needed 292400 frames; G-nmis+1000 margin
+rule - NMI counting differs ~100 between drivers).
+- VERIFIED: cmp6s 281000 common, 12 differing - ALL isolated
+single frames with byte-identical accepted signature (ram 0010/
+00BE/072D-0732, regs none) at f15641 + 11 more spaced exactly
+24000f (36141, 60141, ... 276141). Same NMI-landing transient
+class recurring at pattern/game phase alignment; immediate
+re-convergence every time (no runs, no growth). Benign.
+- BREAKTHROUGH: sigscan finds chr1604/1605/1607 text-story
+screens (31 combos vs 25) - first new signature class in 272k
+parks. Story sequence: 3x1604 + 2x1605 + 1604 + 1605/1607
+finale pages (~258 parks each, 1-park bank-flip blips),
+recurring 11x with period ~23104 parks (first at park 28296).
+Ascii renders: text pages + frog sprite + bordered screens.
+Resume room = side-view cave with gate-like structure.
+- AU set compressed to verified .gz (fallback kept).
+Tape budget 7404/8192.

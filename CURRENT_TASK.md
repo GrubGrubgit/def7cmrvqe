@@ -860,3 +860,8 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Same policy (tapeLiveAU.txt 6646 entries, bound 281100). G 272000 rc=0 (big-stack). HW ref 272119 parks, 280900 frames.
 - VERIFIED: cmp6s.py 272000/1 (same accepted transient). AT set gzipped (fallback kept).
 - BREAKTHROUGH ANALYSIS: full-line sigscan proves 272k parks never left known room signatures - policy provably cannot reach dungeon. Pad map: bit0=A first, so 42=Left+B. AV adds Left+B 100f holds/1000f (tape 7404 entries, bound 290400; G 281000). Watch AV sigscan for new chr/bank combos. Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAV 281000 verified w/ 12 same-signature transients; STORY SCREENS FOUND)
+- Left-probe policy (tapeLiveAV.txt 7404 entries, bound 290400). G 281000 rc=0 (big-stack). HW ref 281500 parks, 292400 frames.
+- VERIFIED: cmp6s.py 281000 common / 12 differing, all byte-identical accepted transient at 24000f spacing. Benign (isolated, immediate re-convergence).
+- BREAKTHROUGH: chr1604/1605/1607 story sequence reached via leftward movement (11 visits, ~23104-park period, first park 28296). Renders confirm text pages + frog. Resume = side-view gate room. Next: identify trigger room, probe past story. AW launched (tape 7642 entries, bound 299700; G 290000). Dungeon/crab with control NOT yet reached.
