@@ -764,3 +764,10 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - VERIFIED: cmp6wrap 83000/1 (same accepted transient). New rooms: c02f4752, c0a0e8bb (+ revisits). Wander cycles known rooms; no boss yet.
 - Tape budget 1994/2048: NEXT bump arrays to 4096, extend to 92000.
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAA verified 92000/1; tape-prefix false alarm resolved)
+- Rebuilt x-drivers to 4096 entries (same code, .text identical). Tape AA 2208 entries. G 92000 rc=0 (big-stack). HW ref 92992 parks, 96000 frames.
+- VERIFIED: cmp6wrap 92000/1 (same accepted transient).
+- FALSE ALARM note: byte-cmp of gLiveAA prefix vs gLiveZ diverged at park 81932/frame 84700 - this is EXACTLY where tapeLiveZ ends (bound 84600, pads freeze) while tapeLiveAA continues. Real input divergence, not a driver bug. Lesson: prefix-cmps valid only below min tape end.
+- New rooms 83000-92000: 25eda693, 9a2c00bd, 9e7fae95, 56044124, 50fad9f2.
+- Frontier park 92000. Dungeon/crab with control NOT yet reached.
