@@ -223,3 +223,12 @@ G 227000 rc=0 (big-stack, nmis=234045). HW ref 227162 parks.
 9345f0a5, be479834, bbfc4199, fcdc917b, 49c1c62d.
 - AO set compressed to verified .gz (fallback kept).
 Tape budget 5544/8192.
+
+## 2026-11-10 (LiveAQ verified 236000/1; frontier park 236000)
+- Same policy (tapeLiveAQ.txt 5764 entries, bound 243900).
+G 236000 rc=0 (big-stack, nmis=243373). HW ref 236220 parks.
+- VERIFIED: cmp6s 236000/1 (same accepted transient f15641).
+- Storyboard 227000-236000: same rotation (1D1D at new XY
+FF9BF9); new vram hashes f8ff5b17, 77654a0f, 3bba3067.
+- AP set compressed to verified .gz (fallback kept).
+Tape budget 5764/8192.
