@@ -747,3 +747,8 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Same policy (tapeLiveW.txt 1356 entries, loops to frame 57600). G 56000 rc=0 (big-stack wrapper). HW ref 56593 parks, 58500 frames.
 - VERIFIED: cmp6 56000/1 (same accepted transient). New dungeon rooms: bf3b4380, d8ac5c50, da1fc06b, 676ba525. Long pause/menu spans still self-recover.
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveX verified 65000/1; frame-counter wrap handled)
+- Same policy (tapeLiveX.txt 1568 entries, loops to frame 66600). G 65000 rc=0 (big-stack). HW ref 65800 parks, 68000 frames.
+- cmp6 naive showed 1572 diffs: 16-bit footer frame wraps at 65536 (park ~63450). New cmp6wrap.py unwraps (order-based) -> 65000/1 (same accepted transient). Use cmp6wrap for all future lines past park ~63450.
+- Frontier park 65000. Dungeon/crab with control NOT yet reached.
