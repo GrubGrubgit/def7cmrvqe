@@ -232,3 +232,12 @@ G 236000 rc=0 (big-stack, nmis=243373). HW ref 236220 parks.
 FF9BF9); new vram hashes f8ff5b17, 77654a0f, 3bba3067.
 - AP set compressed to verified .gz (fallback kept).
 Tape budget 5764/8192.
+
+## 2026-11-10 (LiveAR verified 245000/1; frontier park 245000)
+- Same policy (tapeLiveAR.txt 5986 entries, bound 253200).
+G 245000 rc=0 (big-stack, nmis=252593). HW ref 245190 parks.
+- VERIFIED: cmp6s 245000/1 (same accepted transient f15641).
+- Storyboard 236000-245000: same rotation; new vram hashes
+41cbd8af, 9113dfba, 4745b085 - same room types.
+- AQ set compressed to verified .gz (fallback kept).
+Tape budget 5986/8192.
