@@ -110,3 +110,13 @@ TAPE must be passed or ref runs input-free. Correct form:
 trace_park2x rebuilt.nes /dev/null FRAMES MAXM -r REF 0 TAPE.
 - AD set compressed to verified .gz (kept as fallback, ~68MB).
 Tape budget 3130/4096; 8192 driver bump needed around AI/AJ.
+
+## 2026-11-10 (LiveAF verified 137000/1; frontier park 137000)
+- Same policy (tapeLiveAF.txt 3348 entries, bound 141800).
+G 137000 rc=0 (big-stack, nmis=141288). HW ref 137027 parks.
+- VERIFIED: cmp6s 137000/1 (same accepted transient f15641).
+- Storyboard 128000-137000: same rotation; new vram hashes
+3b6e9469, ea4d1735, 03c7099d, 45218a5e, df524f2b - same room
+types (bank3 side-view / 0707 / menus), no dungeon/boss region.
+- AE set compressed to verified .gz (kept as fallback).
+Tape budget 3348/4096; 8192 driver bump needed around AI/AJ.
