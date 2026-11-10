@@ -465,3 +465,13 @@ G 407000 rc=0 (big-stack, nmis=421978). HW ref 407170 parks.
 c5ba09fa, bb1cf2c2, b3ca913e.
 - BI set compressed to verified .gz (fallback kept).
 Tape budget 10798/16384.
+
+## 2026-11-10 (LiveBK verified 416000/18-same-signature; frontier park 416000)
+- Left-probe policy (tapeLiveBK.txt 11040 entries, bound 432000).
+G 416000 rc=0 (big-stack, nmis=431314). HW ref 416210 parks.
+- VERIFIED: cmp6s 416000 common / 18 differing (300141/324141/
+348141/372141/396141/420141 confirmed identical). Benign.
+- Storyboard 407000-416000: same rotation; new hash 63a24e5e.
+No story visit in range (next due ~422.7k).
+- BJ set compressed to verified .gz (fallback kept).
+Tape budget 11040/16384.
