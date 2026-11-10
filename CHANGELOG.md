@@ -374,3 +374,16 @@ visit 328634-330240 (period ~23104 holds); new hashes 2eb6ecef,
 f3ff033a, 27252734, e62e2224, a1db5104 (1605 variant).
 - BA set compressed to verified .gz (fallback kept).
 Tape budget 8890/16384.
+
+## 2026-11-10 (LiveBC verified 344000/15-same-signature; frontier park 344000)
+- Left-probe policy (tapeLiveBC.txt 9130 entries, bound 357600).
+G 344000 rc=0 (big-stack, nmis=356666). HW ref 344404 parks.
+- VERIFIED: cmp6s 344000 common / 15 differing. First attempt
+killed silently mid-index (device memory pressure from other
+sessions); rerun completed clean. Extras 300141/324141/348141
+all confirmed identical via targeted checks. Benign.
+- Storyboard 335000-344000: same rotation; new hashes 67be48d3,
+8a89fd76, 3d6d2ec3, 615d2eb2, c58d3bc8. Story visit ended
+330240; next due ~352k.
+- BB set compressed to verified .gz (fallback kept).
+Tape budget 9130/16384.
