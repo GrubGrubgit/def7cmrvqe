@@ -185,3 +185,13 @@ visible at park ~190500); new vram hashes a886b14f, a16440bc,
 8ec73514 - same room types, no dungeon/boss region.
 - AK set compressed to verified .gz (fallback kept).
 Tape budget 4666/8192.
+
+## 2026-11-10 (LiveAM verified 200000/1; frontier park 200000)
+- Same policy (tapeLiveAM.txt 4882 entries, bound 206700).
+G 200000 rc=0 (big-stack, nmis=206252). HW ref 200267 parks.
+- VERIFIED: cmp6s 200000/1 (same accepted transient f15641).
+- Storyboard 191000-200000: same rotation; new vram hashes
+653379b3, 88e218ea, 7d1ad2c5, da1fc06b, d8b36bc3 - same room
+types, no dungeon/boss region.
+- AL set compressed to verified .gz (fallback kept).
+Tape budget 4882/8192.
