@@ -264,3 +264,16 @@ visually; overhead 1D1D rooms too). Next: sigscan for dungeon
 transitions across full line (unknown chr/bank combos).
 - AS set compressed to verified .gz (fallback kept).
 Tape budget 6426/8192.
+
+## 2026-11-10 (LiveAU verified 272000/1; frontier park 272000)
+- Same policy (tapeLiveAU.txt 6646 entries, bound 281100).
+G 272000 rc=0 (big-stack, nmis=280432). HW ref 272119 parks.
+- VERIFIED: cmp6s 272000/1 (same accepted transient f15641).
+- Storyboard 263000-272000: same rotation; new vram hashes
+df99ea0f, 6367a4c1, 3271b2f5, 9fe7c320. Last pre-probe segment.
+- FULL-LINE sigscan (gLiveAU, 272k parks, 25 combos): wander
+NEVER leaves known signature set - zero dungeon transitions.
+Pad map confirmed (bit0=A first): 42=Left+B. AV line adds
+Left+B 100f holds every 1000f (first untried direction).
+- AT set compressed to verified .gz (fallback kept).
+Tape budget 6646/8192.
