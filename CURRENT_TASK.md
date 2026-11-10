@@ -742,3 +742,8 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - HW edgeLiveV/parksLiveVref (47333 parks, 49000 frames). VERIFIED: cmp6 47000/1 (same accepted transient). Frontier park 47000.
 - PROPER FIX (backlog, canonical lift.py): tail-call handling for jmp-to-entry (longjmp trampoline to driver loop, or per-entry C-loop). Affects LC430(x2 paths), LC45F, C465 jmp C4C8, C3D5 tails if jmp. Needs regen + full re-verify. Until then ALL G runs must use big-stack wrapper.
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveW verified 56000/1; frontier park 56000)
+- Same policy (tapeLiveW.txt 1356 entries, loops to frame 57600). G 56000 rc=0 (big-stack wrapper). HW ref 56593 parks, 58500 frames.
+- VERIFIED: cmp6 56000/1 (same accepted transient). New dungeon rooms: bf3b4380, d8ac5c50, da1fc06b, 676ba525. Long pause/menu spans still self-recover.
+- Dungeon/crab with control NOT yet reached.
