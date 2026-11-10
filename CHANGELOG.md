@@ -326,3 +326,14 @@ check: byte-identical accepted signature. All benign.
 rebuild): smoke-proven byte-identical on full AX rerun.
 AY tape 8174 entries (fits 16384; AZ will exceed 8192).
 - AW set compressed to verified .gz (fallback kept).
+
+## 2026-11-10 (LiveAY verified 308000/13-same-signature; frontier park 308000)
+- Left-probe policy (tapeLiveAY.txt 8174 entries, bound 320400).
+G 308000 rc=0 (big-stack, nmis=319277). HW ref 308340 parks.
+- VERIFIED: cmp6s 308000 common / 13 differing. 13th = frame
+300141 again (targeted check, identical signature). Benign.
+- Storyboard 299000-308000: same rotation + scheduled story
+visit (306000-307000); new hashes e5f90a7a, efd2e970,
+ff86fb2c, 01780abe, 957c9c8f. Story now 195 runs/20891 parks.
+- AX set compressed to verified .gz (fallback kept).
+Tape budget 8174/16384; AZ needs it (8412 entries).

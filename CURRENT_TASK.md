@@ -874,3 +874,7 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Left-probe policy (tapeLiveAX.txt 7932 entries, bound 311000). G 299000 rc=0 (big-stack). HW ref 299396 parks, 311000 frames.
 - VERIFIED: cmp6s.py 299000 common / 13 same-signature (13th = frame 300141, confirmed identical via targeted check). AW set gzipped (fallback kept).
 - DRIVERS: tape cap 16384, -O1 rebuilt, smoke-proven identical. AY launched on new drivers (tape 8174 entries, bound 320400; G 308000). Story sequence recurs; dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAY verified 308000/13-benign; frontier park 308000)
+- Left-probe policy (tapeLiveAY.txt 8174 entries, bound 320400). G 308000 rc=0 (big-stack). HW ref 308340 parks, 320300 frames.
+- VERIFIED: cmp6s.py 308000 common / 13 same-signature (13th = f300141 confirmed). AX set gzipped (fallback kept). AZ launched (tape 8412 entries - exceeds old 8192 cap, 16384 drivers required; bound 329700; G 317000). Story recurs; dungeon/crab with control NOT yet reached.
