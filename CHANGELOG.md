@@ -518,3 +518,11 @@ G 461000 rc=0 (big-stack, nmis=477918). HW ref 461124 parks, 479000 frames.
 - Storyboard 452000-461000: same rotation (menu/pause/0707); no story visit (next due ~468.9k).
 - BO set compressed to verified .gz (fallback kept).
 Tape budget 12230/16384.
+
+## 2026-11-10 (LiveBQ verified 470000/20-same-signature; frontier park 470000)
+- Left-probe policy (tapeLiveBQ.txt 12474 entries, bound 487800).
+G 470000 rc=0 (big-stack, nmis=487212). HW ref 470101 parks, 488300 frames.
+- VERIFIED: cmp6s 470000 common / 20 differing (300141/324141/348141/372141/396141/420141/444141/468141 confirmed identical). Benign.
+- Storyboard 461000-470000: menu/pause/bk6/0707 rotation + story visit 13 ending park 468864 (period 23104 exact).
+- BP set compressed to verified .gz (fallback kept).
+Tape budget 12474/16384.
