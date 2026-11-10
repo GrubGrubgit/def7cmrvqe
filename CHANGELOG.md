@@ -141,3 +141,17 @@ short - reran with margin. Lesson: HW frames = G nmis + ~500.)
 3ca9ed0b, 091db491, e5f938bb, bc3e8ad3 - same room types.
 - AG set compressed to verified .gz (fallback kept).
 Tape budget 3784/4096; AI fits (4004); 8192 bump at AJ.
+
+## 2026-11-10 (LiveAI verified 164000/1; frontier park 164000)
+- Same policy (tapeLiveAI.txt 4004 entries, bound 169500).
+G 164000 rc=0 (big-stack, nmis=169122). HW ref 164348 parks.
+- VERIFIED: cmp6s 164000/1 (same accepted transient f15641).
+- Storyboard 155000-164000: same rotation; new vram hashes
+078d8890, 51640bd6, f3a2644b, 9f4126fc, 54f2fdff - same room
+types, no dungeon/boss region.
+- 8192 TAPE BUMP: rebuilt both x-drivers (tape arrays+cap
+4096->8192). -O2 build OOM-killed (swap nearly full from other
+sessions); -O1 builds fine. Smoke: new binary reruns full AI
+line byte-identical to old (nm pages + cmp clean). .c.pre8192
+rollback copies kept. AJ (4222 entries) needs the new drivers.
+- AH set compressed to verified .gz (fallback kept).
