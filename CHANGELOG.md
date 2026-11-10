@@ -166,3 +166,12 @@ New drivers proven end-to-end (G + trace + verify).
 8ef8608a, bbeb4962, 76b8fa26 - same room types, no dungeon.
 - AI set compressed to verified .gz (fallback kept).
 Tape budget 4222/8192.
+
+## 2026-11-10 (LiveAK verified 182000/1; frontier park 182000)
+- Same policy (tapeLiveAK.txt 4442 entries, bound 188100).
+G 182000 rc=0 (big-stack, nmis=187674). HW ref 182286 parks.
+- VERIFIED: cmp6s 182000/1 (same accepted transient f15641).
+- Storyboard 173000-182000: same rotation; new vram hashes
+5775cf3a, 607b238a, d011322c, e0cbcf62 - same room types.
+- AJ set compressed to verified .gz (fallback kept).
+Tape budget 4442/8192.
