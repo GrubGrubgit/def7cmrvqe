@@ -5,11 +5,13 @@ Goal: statically recompile Blaster Master (USA, NES) into portable higher-level 
 Working environment: on-device Termux ONLY, via the Bridge Console bridge. The perchance generator exists solely as the bridge to the device — its workspace (main.pjs / index.html / src) is never touched.
 
 Layout (AiAgent/def7cmrvqe/ — own working git repo for docs/task tracking):
-- CURRENT_TASK.md — this file. CHANGELOG.md — newest entry on top.
+- CURRENT_TASK.md — this file (working state). CHANGELOG.md — newest entry on top.
+- SPEC.md — the authority (goal, architecture, module map, C + JS contracts, budgets). PLAN.md — the build order (P0..P7, each with acceptance checks). SPEC wins on any conflict.
 - tools/guard.sh — run `sh tools/guard.sh` before any engine/frontend session (refuses when device free space is under 6GB).
 - disasm/ — INDEPENDENT git repo: 6502 disassembly of the game (da65-based).
 - recomp/ — INDEPENDENT git repo: recompiled higher-level code (portable C).
-- work/ — git-ignored scratch for the frontend build only (see work/README.md): the ROM plus frontend sources and small run artifacts. Nothing else belongs here.
+- frontend/ — created in P1: own repo for the JavaScript frontend (`src/` systems per SPEC section 4, `native/` adapter + build script). References `../recomp` relatively at build time; never copies engine sources in.
+- work/ — git-ignored scratch for the frontend build only (see work/README.md): the ROM plus frontend run artifacts. Nothing else lives here.
 - Identity is repo-local placeholder (AiAgent <aiagent@example.com>) in all three repos.
 
 Source ROM (extracted from NES Fullset.zip in Downloads; zip itself untouched):
@@ -24,6 +26,10 @@ Toolchain (device-wide Termrix apt): cc65 2.19-1 (da65/ca65/ld65 report V2.18), 
 ## Status
 - Static side complete: full disassembly, ca65/ld65 rebuild byte-identical to the 262160B ROM (reproducible via disasm/tools/rebuild.sh).
 - Engine lifting complete: rounds committed in recomp/ (see its log).
+- Frontend spec + plan written (SPEC.md, PLAN.md). Next: P0 spikes.
 
-## Next
-Build the play-frontend, FFV-style: a headless emulator for the ROM plus a custom frontend, played on this phone with real game inputs — a full playthrough of the game. Reference pattern for the setup: AiAgent/ffvport/scratch/emu. House rules: keep work/ to the ROM plus frontend sources plus small artifacts; guard.sh preflight before every engine/frontend session; user approval for any single write over 100MB.
+## Next (PLAN.md order — a phase is DONE only when all its acceptance checks pass on the phone)
+1. P0: toolchain + host spikes — wasm-vs-native decision, canvas/audio/gamepad/touch hellos with numbers; record the bridge choice in SPEC section 3.
+2. Then P1..P7 in order. Newest status here, newest CHANGELOG entry on top, commit per phase.
+
+House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflight before every engine/frontend session; user approval for any single write over 100MB; no silent background jobs (every run started and killed explicitly).
