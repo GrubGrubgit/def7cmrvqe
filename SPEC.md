@@ -1,14 +1,17 @@
 # SPEC — Blaster Master play-frontend (JavaScript)
 
 ## 1. Goal
-Play the recompiled Blaster Master C engine on the phone through a custom
-JavaScript frontend: real game inputs, real graphics and sound, full
-playthrough on device. Portable by construction (browser + WebView), and
-easily drivable by the AI agent through a documented JS API.
+Play the statically recompiled Blaster Master C code on the phone through a
+custom JavaScript frontend. This is a native port, NOT an emulator: the
+lifted C IS the game. The frontend is its platform layer — it does what the
+NES hardware used to do (video out, audio out, input in, frame timing), using
+Canvas, WebAudio, touch/Bluetooth/keyboard, driven frame by frame from JS.
+The ROM is never executed; it stays on disk purely as the ground-truth
+reference for verification captures.
 
-Non-goals: accuracy research, TAS tooling, netplay, rewinding, desktop-only
-features. Anything that only serves automated batch verification is out of
-scope — this frontend exists to PLAY the game.
+Non-goals: emulation core, ROM execution, accuracy research, TAS tooling,
+netplay, desktop-only features. Anything that only serves automated batch
+verification is out of scope — this frontend exists to PLAY the game.
 
 ## 2. Target platform and constraints
 - Primary: the Bridge Console app WebView on this phone (Chromium). No
@@ -24,29 +27,28 @@ scope — this frontend exists to PLAY the game.
 
 ## 3. Architecture
 ```
-+-----------------+      C API (init/reset/step/input/      +-----------------+
-| recomp C engine |<---- video frame, audio PCM, ------->| JS frontend     |
-| (own repo)      |      state blob)        bridge      | (this project)  |
-+-----------------+      (wasm or native+WS,              +-----------------+
-                          decided in P0)                      | canvas | WebAudio
-                                                              | touch | gamepad
-                                                              | UI shell | agent API
++--------------+   +-------------------+   +---- wasm ----+   +----------------+
+| recomp C     |   | C platform adapter|   | (one build)  |   | JS shell       |
+| game code    +--->| (NEW, small: video|-->|              +-->| canvas | audio  |
+| (own repo,   |   |  frame, audio PCM,|   |                |   | touch | gamepad|
+|  untouched)  |   |  pad state, clock)|   |                |   | UI | agent API |
++--------------+   +-------------------+   +----------------+   +----------------+
 ```
-- The C side exposes a SMALL stable surface (section 5). All game knowledge
-  (rooms, items, bosses) stays in the engine; the frontend is deliberately
-  game-agnostic: pixels in, sound out, inputs in.
-- The bridge transport (wasm module vs native binary + local socket) is
-  decided by the P0 spike on real measurements, not preference. Either way
-  the JS-side contracts below do not change.
+- The adapter is a thin NEW layer that maps game-code needs onto the section-5
+  interface; engine sources are wrapped, never forked. One build target:
+  wasm for play (plus an optional native-test backend behind the SAME
+  interface, decided in P0, used only for verification, never shipped).
+- The ROM is not executed at runtime — it is the ground-truth reference for
+  verification captures only (section 8).
 
 ## 4. Module map (all under `frontend/src/`, vanilla ES modules, no framework)
-- `core/` — engine bridge: loads/starts the core, owns the frame loop
-  (requestAnimationFrame), exposes `reset()`, `stepFrame(pad)`, framebuffer
-  hand-off, audio pump, state save/load. This is the ONLY module that talks
-  to the C side.
+- `core/` — wasm host + frame loop: instantiates the module, owns
+  requestAnimationFrame pacing, exposes `reset()`, `stepFrame(pad)`,
+  framebuffer hand-off, audio pump, state save/load. The ONLY module that
+  touches the compiled game code.
 - `video/` — canvas renderer: 256x240 upload, integer-scale + fill modes,
   `pixelated` rendering, portrait/landscape layout, FPS meter. No game code.
-- `audio/` — WebAudio pipeline: AudioWorklet fed from the core PCM ring
+- `audio/` — WebAudio pipeline: AudioWorklet fed from the game PCM ring
   buffer, device sample-rate handling, mute/volume, underrun counter.
 - `input/` — ONE virtual-pad bus. Sources: `touch.js` (on-screen d-pad +
   A/B/Start/Select, multitouch, portrait + landscape layouts), `gamepad.js`
@@ -59,16 +61,17 @@ scope — this frontend exists to PLAY the game.
 - `app.js` — wiring only: instantiates systems, routes lifecycle, exposes
   `window.BM` (section 7). No logic beyond composition.
 
-## 5. C-side contract (the ONLY surface the engine must provide)
+## 5. Platform interface (the surface between game code and frontend)
 - `bm_init(rom_bytes)` / `bm_reset()` — cold start, deterministic from power-on.
+  (Reference bytes only; the game logic runs recompiled, not emulated.)
 - `bm_set_pad(mask)` — NES pad bits: 01=A 02=B 04=Select 08=Start 10=Up
   20=Down 40=Left 80=Right. Latched per frame.
 - `bm_run_frame()` — advance exactly one 1/60s frame.
 - `bm_video_rgba()` — pointer to 256x240 RGBA after the frame.
-- `bm_audio_read(buf, n)` — pull up to n PCM samples (core sample rate
-  declared by `bm_audio_rate()`).
+- `bm_audio_read(buf, n)` — pull up to n PCM samples (rate declared by
+  `bm_audio_rate()`).
 - `bm_save(buf) / bm_load(buf)` — opaque state blob for UI save slots.
-- Everything else (PPU/APU/MMC1 internals) stays behind this wall.
+- Everything else (game internals) stays behind this wall.
 
 ## 6. Input requirements
 - Touch: d-pad with diagonal support, A + B, Start + Select; multitouch
@@ -86,11 +89,11 @@ scope — this frontend exists to PLAY the game.
 `start()`, `reset()`, `pause(bool)`, `setPad(mask)`, `press(frames, mask)`,
 `frame()` (advance exactly one frame, returns state summary), `screenshot()`
 (canvas data URL), `save(slot)`, `load(slot)`, `stats()` (fps, audio
-underruns, frames emulated). Documented in `frontend/README.md` once built.
+underruns, frames run). Documented in `frontend/README.md` once built.
 
 ## 8. Verification (per system, bottom-up — detail in PLAN.md)
 Each PLAN phase ships with acceptance checks that run on device (e.g. P2:
-title screen renders pixel-correct vs ROM gut-check; P4: touch d-pad +
+title screen renders matching the ROM reference capture; P4: touch d-pad +
 Bluetooth pad each drive 60s of play; P7: full first-area playthrough by a
 human thumb). No phase is DONE until its checks pass on the phone.
 

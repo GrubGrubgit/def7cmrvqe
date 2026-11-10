@@ -6,37 +6,39 @@ entry on top of CHANGELOG.md.
 
 ## P0 — Toolchain + host spikes (decision phase, no game code)
 Goal: answer the unknowns with measurements, record decisions in SPEC.md.
-- S1: can the recomp C build to wasm on device? (clang wasm target /
-  emscripten availability, hello-frame test.) If no: native binary + local
-  WebSocket bridge fallback (same C API, section 5).
+- S1: can the recomp C plus a thin platform adapter build to wasm on
+  device? (clang wasm target / emscripten availability, hello-frame test.)
+  If no usable wasm toolchain exists: native-test backend behind the same
+  section-5 interface, used for verification only — the browser build stays
+  the product and the plan adapts.
 - S2: canvas hello in the Bridge WebView at 256x240 scaled (layout +
   `pixelated` + rAF timing). S3: WebAudio hello (AudioWorklet tone +
   underrun counting). S4: Gamepad API visibility in the WebView with a
   Bluetooth controller paired (axes/buttons enumerate? hotplug fires?).
   S5: touch multitouch event test (3 simultaneous touches tracked?).
-Acceptance: each spike names its winner with numbers; SPEC section 3
-updated with the chosen bridge. Kill anything that fails here, not later.
+Acceptance: each spike names its result with numbers; SPEC section 3
+updated with the chosen build. Kill anything that fails here, not later.
 
-## P1 — Core library API (C side of the section-5 contract)
-Goal: the recomp engine builds as a library exposing exactly init/reset/
+## P1 — Platform adapter (C side of the section-5 contract)
+Goal: the game code builds as a library exposing exactly init/reset/
 set_pad/run_frame/video/audio/save/load — nothing more.
-Steps: wrap (don't fork) the engine sources; thin adapter file
-(`frontend/native/bm_api.c`, new code, engine untouched); build script
-(`frontend/native/build.sh`) producing the P0-chosen artifact.
+Steps: wrap (don't fork) the engine sources; thin NEW adapter file
+(`frontend/platform/bm_api.c`, game code untouched); build script
+(`frontend/platform/build.sh`) producing the P0-chosen artifact.
 Acceptance: adapter compiles warning-free; `reset()` twice gives
 bit-identical first frames; save→run→load→run reproduces the post-load bytes.
 
 ## P2 — JS shell + main loop + canvas renderer (`core/`, `video/`, `app.js`)
 Goal: boot to the title screen on the phone.
-Steps: loader, rAF loop with fixed-timestep frame advance + frame-skip policy,
-canvas upload path, integer/fill scale modes, portrait + landscape CSS,
-FPS meter, `window.BM` skeleton (start/reset/frame/screenshot working).
-Acceptance: title screen renders and matches a ROM gut-check capture;
+Steps: loader, rAF loop with fixed-timestep frame advance + frame-skip
+policy, canvas upload path, integer/fill scale modes, portrait + landscape
+CSS, FPS meter, `window.BM` skeleton (start/reset/frame/screenshot working).
+Acceptance: title screen renders and matches the ROM reference capture;
 steady 60fps for 60s on the phone; reset returns to the identical boot.
 
 ## P3 — Audio pipeline (`audio/`)
 Goal: game sound out of the phone speaker, no crackle.
-Steps: AudioWorklet fed from the core PCM ring, device-rate handling,
+Steps: AudioWorklet fed from the game PCM ring, device-rate handling,
 mute/volume, underrun counter wired to `BM.stats()`.
 Acceptance: title music plays clean for 60s; underruns == 0 on the counter;
 mute + volume behave.
