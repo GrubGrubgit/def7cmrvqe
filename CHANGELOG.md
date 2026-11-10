@@ -566,3 +566,12 @@ G 515000 rc=0 (big-stack, nmis=533884). HW ref 515037 parks, 535000 frames.
 - Storyboard 506000-515000: same rotation; story visit 15 starts ~513.5k, in progress at frontier.
 - BU set compressed to verified .gz (fallback kept).
 Tape budget 13664/16384.
+
+## 2026-11-10 (LiveBW verified 524000/23-same-signature; frontier park 524000)
+- Left-probe policy (tapeLiveBW.txt 13904 entries, bound 543600).
+G 524000 rc=0 (big-stack, nmis=543258). HW ref 525147 parks (extended trace FRAMES 545500).
+- VERIFIED: cmp6s 524000 common / 23 differing (300141..540141 step 24000 confirmed identical). Benign.
+- First trace (FRAMES 544300 = G nmis +1042) fell 53 parks short: no-NMI deficit now ~1100.
+- Storyboard 515000-524000: story visit 15 completes park 515072 (period 23104 exact) + same rotation.
+- BV set compressed to verified .gz (fallback kept).
+Tape budget 14140/16384.
