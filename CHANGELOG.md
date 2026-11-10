@@ -155,3 +155,14 @@ sessions); -O1 builds fine. Smoke: new binary reruns full AI
 line byte-identical to old (nm pages + cmp clean). .c.pre8192
 rollback copies kept. AJ (4222 entries) needs the new drivers.
 - AH set compressed to verified .gz (fallback kept).
+
+## 2026-11-10 (LiveAJ verified 173000/1; frontier park 173000)
+- Same policy (tapeLiveAJ.txt 4222 entries, bound 178800 -
+first line past old 4096 cap, new 8192 drivers).
+G 173000 rc=0 (big-stack, nmis=178349). HW ref 173423 parks.
+- VERIFIED: cmp6s 173000/1 (same accepted transient f15641).
+New drivers proven end-to-end (G + trace + verify).
+- Storyboard 164000-173000: same rotation; new vram hashes
+8ef8608a, bbeb4962, 76b8fa26 - same room types, no dungeon.
+- AI set compressed to verified .gz (fallback kept).
+Tape budget 4222/8192.
