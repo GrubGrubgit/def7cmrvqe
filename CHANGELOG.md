@@ -453,3 +453,15 @@ G 398000 rc=0 (big-stack, nmis=412644). HW ref 398225 parks.
 it off; BJ captures it whole). Story period ~23.1k, slight drift.
 - BH set compressed to verified .gz (fallback kept).
 Tape budget 10564/16384.
+
+## 2026-11-10 (LiveBJ verified 407000/18-same-signature; frontier park 407000)
+- Left-probe policy (tapeLiveBJ.txt 10798 entries, bound 422700).
+G 407000 rc=0 (big-stack, nmis=421978). HW ref 407170 parks.
+- VERIFIED: cmp6s 407000 common / 18 differing. Extras 300141/
+324141/348141/372141/396141/420141 all confirmed identical
+(series extends +24000 with frontier). Benign.
+- Storyboard 398000-407000: same rotation + FULL story visit
+397946-399552 captured whole; new hashes 2ff69197 (1605 var),
+c5ba09fa, bb1cf2c2, b3ca913e.
+- BI set compressed to verified .gz (fallback kept).
+Tape budget 10798/16384.
