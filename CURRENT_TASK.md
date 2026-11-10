@@ -776,3 +776,8 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Same policy (tapeLiveAB.txt 2420 entries, loops to frame 102600). G 101000 rc=0 (big-stack). HW ref 101699 parks, 105000 frames.
 - VERIFIED: cmp6wrap 101000/1 (same accepted transient). New rooms: 46ead906, 6b2ba020. Long menu 98000-101000 (recovers via holds).
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAC verified 110000/1; frontier park 110000)
+- Same policy (tapeLiveAC.txt 2634 entries, loops to frame 111600). G 110000 rc=0 (big-stack). HW ref 110357 parks, 114000 frames.
+- VERIFIED: cmp6wrap 110000/1 (same accepted transient). New rooms: 4a56b874, 0fb5347b.
+- Dungeon/crab with control NOT yet reached.
