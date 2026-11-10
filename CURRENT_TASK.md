@@ -795,3 +795,7 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 ## Status 2026-11-10 (LiveAF verified 137000/1; frontier park 137000)
 - Same policy (tapeLiveAF.txt 3348 entries, bound 141800). G 137000 rc=0 (big-stack). HW ref 137027 parks, 141500 frames.
 - VERIFIED: cmp6s.py 137000/1 (same accepted transient). AE set gzipped (fallback kept). Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAG verified 146000/1; frontier park 146000)
+- Same policy (tapeLiveAG.txt 3564 entries, bound 151000). G 146000 rc=0 (big-stack). HW ref 146031 parks, 150800 frames.
+- VERIFIED: cmp6s.py 146000/1 (same accepted transient). AF set gzipped (fallback kept). AH launched (tape 3784 entries, bound 160200; G 155000). Dungeon/crab with control NOT yet reached.

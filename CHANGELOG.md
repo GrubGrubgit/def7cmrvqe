@@ -120,3 +120,13 @@ G 137000 rc=0 (big-stack, nmis=141288). HW ref 137027 parks.
 types (bank3 side-view / 0707 / menus), no dungeon/boss region.
 - AE set compressed to verified .gz (kept as fallback).
 Tape budget 3348/4096; 8192 driver bump needed around AI/AJ.
+
+## 2026-11-10 (LiveAG verified 146000/1; frontier park 146000)
+- Same policy (tapeLiveAG.txt 3564 entries, bound 151000).
+G 146000 rc=0 (big-stack, nmis=150574). HW ref 146031 parks.
+- VERIFIED: cmp6s 146000/1 (same accepted transient f15641).
+- Storyboard 137000-146000: same rotation; new vram hashes
+1cf1607b, 7d891a90, 6d854800, 5c7990f5, e2ab9348, 51906759 -
+same room types, no dungeon/boss region.
+- AF set compressed to verified .gz (kept as fallback).
+Tape budget 3564/4096; 8192 driver bump needed around AI/AJ.
