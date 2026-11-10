@@ -8,3 +8,15 @@ work/
 # Nested independent repos (each has its own .git)
 disasm/
 recomp/
+
+# BANNED (2026-11-10 purge, permanent user order): tape-streaming treadmill artifacts.
+# The closed-loop stepper (work/player) writes no archives; nothing below should ever exist.
+tape*.txt
+edge*.bin*
+parks*.bin*
+gLive*.bin*
+gTape*.bin*
+gSeg*.bin*
+*.bin.gz
+*.nmilog
+*.uwlog
