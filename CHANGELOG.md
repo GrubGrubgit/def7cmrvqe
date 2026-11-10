@@ -337,3 +337,18 @@ visit (306000-307000); new hashes e5f90a7a, efd2e970,
 ff86fb2c, 01780abe, 957c9c8f. Story now 195 runs/20891 parks.
 - AX set compressed to verified .gz (fallback kept).
 Tape budget 8174/16384; AZ needs it (8412 entries).
+
+## 2026-11-10 (LiveAZ verified 317000/14-same-signature; frontier park 317000)
+- Left-probe policy (tapeLiveAZ.txt 8412 entries, bound 329700 -
+first line over old 8192 cap; 16384 drivers required).
+G 317000 rc=0 (big-stack, nmis=328653). HW ref 317351 parks.
+- VERIFIED: cmp6s 317000 common / 14 differing. Extras beyond
+print cap confirmed via targeted stream checks: 300141 AND
+324141 (=276141+2x24000), both byte-identical signature.
+Series model validated predictively. All benign.
+- Storyboard 308000-317000 (3rd frame-wrap crossed): same
+rotation; new hashes e28bd417, f8043aa0, 36f93c91 (pause at
+new XY FFA8FB), fc91735f, c521b41e. No new story visit in
+range (period ~23104; next due ~329k).
+- AY set compressed to verified .gz (fallback kept).
+Tape budget 8412/16384.
