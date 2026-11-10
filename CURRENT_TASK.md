@@ -865,3 +865,7 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Left-probe policy (tapeLiveAV.txt 7404 entries, bound 290400). G 281000 rc=0 (big-stack). HW ref 281500 parks, 292400 frames.
 - VERIFIED: cmp6s.py 281000 common / 12 differing, all byte-identical accepted transient at 24000f spacing. Benign (isolated, immediate re-convergence).
 - BREAKTHROUGH: chr1604/1605/1607 story sequence reached via leftward movement (11 visits, ~23104-park period, first park 28296). Renders confirm text pages + frog. Resume = side-view gate room. Next: identify trigger room, probe past story. AW launched (tape 7642 entries, bound 299700; G 290000). Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAW verified 290000/12-benign; frontier park 290000)
+- Left-probe policy (tapeLiveAW.txt 7642 entries, bound 299700). G 290000 rc=0 (big-stack). HW ref 290448 parks, 301700 frames.
+- VERIFIED: cmp6s.py 290000 common / 12 same-signature. AV set gzipped (fallback kept). AX launched (tape 7932 entries, bound 311000; G 299000). Story sequence recurs (left probes working). Dungeon/crab with control NOT yet reached.

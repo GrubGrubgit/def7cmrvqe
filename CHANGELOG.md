@@ -299,3 +299,17 @@ Ascii renders: text pages + frog sprite + bordered screens.
 Resume room = side-view cave with gate-like structure.
 - AU set compressed to verified .gz (fallback kept).
 Tape budget 7404/8192.
+
+## 2026-11-10 (LiveAW verified 290000/12-same-signature; frontier park 290000)
+- Left-probe policy (tapeLiveAW.txt 7642 entries, bound 299700).
+G 290000 rc=0 (big-stack, nmis=300643; NMI/park ratio rising
+with leftward backtracking ~1.037).
+HW ref 290448 parks, 301700 frames.
+- VERIFIED: cmp6s 290000 common / 12 differing, identical
+24000f-periodic accepted signature. Benign.
+- Story recurs in AW (180 chr16xx runs, 19284 parks; first
+visit again at park 28296 - lines are prefix-identical).
+New vram hashes 7b3ebbb3, 3b30e3af, de4e05dd, 682054ab,
+72a1679a, acd532e1, d8ac5c50 - same room types.
+- AV set compressed to verified .gz (fallback kept).
+Tape budget 7642/8192; AX fits (7932), bump to 16384 at AY.
