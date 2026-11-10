@@ -430,3 +430,15 @@ rotation + scheduled story visit ~375k-376448; new hashes
 14ba4e03, 0e48b0a2.
 - BF set compressed to verified .gz (fallback kept).
 Tape budget 10084/16384.
+
+## 2026-11-10 (LiveBH verified 389000/17-same-signature; frontier park 389000)
+- Left-probe policy (tapeLiveBH.txt 10322 entries, bound 404100).
+G 389000 rc=0 (big-stack, nmis=403346). HW ref 389242 parks.
+- VERIFIED: cmp6s 389000 common / 17 differing. Extras 300141/
+324141/348141/372141/396141 all confirmed identical (series
+extends +24000 with frontier). Benign.
+- Storyboard 380000-389000: same rotation; new hashes ed8a81a6,
+6b05b791, 92095c1d (unusual scroll 47,5). Story ended 376448;
+next due ~398k.
+- BG set compressed to verified .gz (fallback kept).
+Tape budget 10322/16384.
