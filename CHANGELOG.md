@@ -130,3 +130,14 @@ G 146000 rc=0 (big-stack, nmis=150574). HW ref 146031 parks.
 same room types, no dungeon/boss region.
 - AF set compressed to verified .gz (kept as fallback).
 Tape budget 3564/4096; 8192 driver bump needed around AI/AJ.
+
+## 2026-11-10 (LiveAH verified 155000/1; frontier park 155000)
+- Same policy (tapeLiveAH.txt 3784 entries, bound 160200).
+G 155000 rc=0 (big-stack, nmis=159902). HW ref 155289 parks
+(needed 160400 frames; first 160000-frame trace fell 111 parks
+short - reran with margin. Lesson: HW frames = G nmis + ~500.)
+- VERIFIED: cmp6s 155000/1 (same accepted transient f15641).
+- Storyboard 146000-155000: same rotation; new vram hashes
+3ca9ed0b, 091db491, e5f938bb, bc3e8ad3 - same room types.
+- AG set compressed to verified .gz (fallback kept).
+Tape budget 3784/4096; AI fits (4004); 8192 bump at AJ.
