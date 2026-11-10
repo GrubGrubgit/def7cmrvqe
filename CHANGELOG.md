@@ -80,3 +80,17 @@ recover). Tower + big enemy sighted; verifying, then pushing on.
 
 ## 2026-11-09 (verify)
 - LiveS 19728/19729 (1 self-correcting NMI transient at f15641).
+
+## 2026-11-10 (LiveAD verified 119000/1; frontier park 119000)
+- Same policy (tapeLiveAD.txt 2846 entries, 4096-cap drivers).
+G 119000 rc=0 (big-stack). HW ref 119631 parks (123500-frame run).
+- VERIFIED: streaming cmp6s 119000/1 (same accepted transient f15641:
+ram-diffs 0010/00BE/072D-0732). Old cmp6wrap.py OOM-killed at this
+scale (1GB+ indexed); cmp6s.py streams with tiny RAM + progress.
+- No dungeon/boss region reached; same room rotation continues.
+- STORAGE RECOVERY: disk hit 100% (termux killed; stray giant log).
+Freed ~5.9GB via verified gzip-then-rm batches only (gzip -6,
+gzip -t each file before rm; every byte retained as .gz, ~35x on
+snapshots, ~5x on edge logs, ~65x on vram dumps). work/ 7.8G->2.2G.
+Policy going forward: compress-don't-delete superseded lines; keep
+frontier uncompressed; gzip only while charging; size-check all logs.

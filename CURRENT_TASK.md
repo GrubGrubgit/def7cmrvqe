@@ -781,3 +781,8 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - Same policy (tapeLiveAC.txt 2634 entries, loops to frame 111600). G 110000 rc=0 (big-stack). HW ref 110357 parks, 114000 frames.
 - VERIFIED: cmp6wrap 110000/1 (same accepted transient). New rooms: 4a56b874, 0fb5347b.
 - Dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveAD verified 119000/1; frontier park 119000)
+- Same policy (tapeLiveAD.txt 2846 entries, loops under 4096 cap). G 119000 rc=0 (big-stack ulimit -s 1048576). HW ref 119631 parks, 123500 frames.
+- VERIFIED: cmp6s.py 119000/1 (same accepted transient). Old loader OOM-killed; streamer is now the standard verifier.
+- Storage recovered 7.8G->2.2G (all history as verified .gz). Dungeon/crab with control NOT yet reached.
