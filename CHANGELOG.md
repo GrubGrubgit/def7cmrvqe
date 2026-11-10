@@ -408,3 +408,14 @@ G 362000 rc=0 (big-stack, nmis=375322). HW ref 362319 parks.
 (ends 353343); new hash 5633891f.
 - BD set compressed to verified .gz (fallback kept).
 Tape budget 9608/16384.
+
+## 2026-11-10 (LiveBF verified 371000/16-same-signature; frontier park 371000)
+- Left-probe policy (tapeLiveBF.txt 9846 entries, bound 385500).
+G 371000 rc=0 (big-stack, nmis=384631). HW ref 371287 parks.
+- VERIFIED: cmp6s 371000 common / 16 differing (300141/324141/
+348141/372141 confirmed identical via targeted checks). Benign.
+- Storyboard 362000-371000: same rotation; new hashes 18d76b1a,
+66bb2d0d, 6d1201df, 689eaad9, 1ae4686c, d6c35422. No story visit
+in range (next due ~375k).
+- BE set compressed to verified .gz (fallback kept).
+Tape budget 9846/16384.
