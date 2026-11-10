@@ -363,3 +363,14 @@ G 326000 rc=0 (big-stack, nmis=338021). HW ref 326285 parks.
 visit in range (next due ~329k, beyond frontier).
 - AZ set compressed to verified .gz (fallback kept).
 Tape budget 8652/16384.
+
+## 2026-11-10 (LiveBB verified 335000/14-same-signature; frontier park 335000)
+- Left-probe policy (tapeLiveBB.txt 8890 entries, bound 348300).
+G 335000 rc=0 (big-stack, nmis=347335). HW ref 335419 parks.
+- VERIFIED: cmp6s 335000 common / 14 differing (300141 +
+324141 confirmed identical via targeted checks). Benign.
+- Storyboard 326000-335000: same rotation + scheduled story
+visit 328634-330240 (period ~23104 holds); new hashes 2eb6ecef,
+f3ff033a, 27252734, e62e2224, a1db5104 (1605 variant).
+- BA set compressed to verified .gz (fallback kept).
+Tape budget 8890/16384.

@@ -886,3 +886,7 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 ## Status 2026-11-10 (LiveBA verified 326000/14-benign; frontier park 326000)
 - Left-probe policy (tapeLiveBA.txt 8652 entries, bound 339000). G 326000 rc=0 (big-stack). HW ref 326285 parks, 339000 frames.
 - VERIFIED: cmp6s.py 326000 common / 14 same-signature. AZ set gzipped (fallback kept). BB launched (tape 8890 entries, bound 348300; G 335000). Story recurs; dungeon/crab with control NOT yet reached.
+
+## Status 2026-11-10 (LiveBB verified 335000/14-benign; frontier park 335000)
+- Left-probe policy (tapeLiveBB.txt 8890 entries, bound 348300). G 335000 rc=0 (big-stack). HW ref 335419 parks, 348500 frames.
+- VERIFIED: cmp6s.py 335000 common / 14 same-signature. BA set gzipped (fallback kept). BC launched (tape 9130 entries, bound 357600; G 344000). Story recurs on schedule; dungeon/crab with control NOT yet reached.
