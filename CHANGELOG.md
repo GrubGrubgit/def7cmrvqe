@@ -241,3 +241,13 @@ G 245000 rc=0 (big-stack, nmis=252593). HW ref 245190 parks.
 41cbd8af, 9113dfba, 4745b085 - same room types.
 - AQ set compressed to verified .gz (fallback kept).
 Tape budget 5986/8192.
+
+## 2026-11-10 (LiveAS verified 254000/1; frontier park 254000)
+- Same policy (tapeLiveAS.txt 6202 entries, bound 262500).
+G 254000 rc=0 (big-stack, nmis=261820). HW ref 254154 parks.
+- VERIFIED: cmp6s 254000/1 (same accepted transient f15641).
+- Storyboard 245000-254000: ZERO new vram hashes - pure
+revisits of known rooms. Wander cycling hard; consider
+steering probes where a room repeats 500+ parks.
+- AR set compressed to verified .gz (fallback kept).
+Tape budget 6202/8192.
