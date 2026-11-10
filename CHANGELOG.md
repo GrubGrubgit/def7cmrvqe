@@ -195,3 +195,12 @@ G 200000 rc=0 (big-stack, nmis=206252). HW ref 200267 parks.
 types, no dungeon/boss region.
 - AL set compressed to verified .gz (fallback kept).
 Tape budget 4882/8192.
+
+## 2026-11-10 (LiveAN verified 209000/1; frontier park 209000)
+- Same policy (tapeLiveAN.txt 5104 entries, bound 216000).
+G 209000 rc=0 (big-stack, nmis=215481). HW ref 209234 parks.
+- VERIFIED: cmp6s 209000/1 (same accepted transient f15641).
+- Storyboard 200000-209000: same rotation; new vram hashes
+f081c7f6, 4d7a2f51 - same room types, no dungeon/boss region.
+- AM set compressed to verified .gz (fallback kept).
+Tape budget 5104/8192.
