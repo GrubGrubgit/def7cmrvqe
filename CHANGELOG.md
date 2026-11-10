@@ -352,3 +352,14 @@ new XY FFA8FB), fc91735f, c521b41e. No new story visit in
 range (period ~23104; next due ~329k).
 - AY set compressed to verified .gz (fallback kept).
 Tape budget 8412/16384.
+
+## 2026-11-10 (LiveBA verified 326000/14-same-signature; frontier park 326000)
+- Left-probe policy (tapeLiveBA.txt 8652 entries, bound 339000).
+G 326000 rc=0 (big-stack, nmis=338021). HW ref 326285 parks.
+- VERIFIED: cmp6s 326000 common / 14 differing (300141 +
+324141 confirmed identical via targeted checks). Benign.
+- Storyboard 317000-326000: same rotation; new hashes
+78e063b5, af03116a, 5572700c, 30a15bca, 4fcae49f. No story
+visit in range (next due ~329k, beyond frontier).
+- AZ set compressed to verified .gz (fallback kept).
+Tape budget 8652/16384.
