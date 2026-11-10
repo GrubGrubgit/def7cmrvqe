@@ -729,3 +729,9 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - LiveT = same autonomous policy, tapeLiveT.txt 710 entries, G gLiveT.bin 29000 parks rc=0 (only known D697/LD6CD root-resumes). HW edgeLiveT.bin/parksLiveTref.bin (29901 parks, 31000 frames, trace_park2x).
 - VERIFIED: cmp6 gLiveT vs HW 29000 common / 1 differing (frame 15641, RAM-only, same accepted NMI transient as LiveS). Bit-exact to park 29000.
 - Frontier park 29000. NOT YET DONE: storyboard 20000-29000, renders of new vram hashes, stuck/menu/pause ID + segment-recovery, push to tower/red-enemy/water/dungeon/crab.
+
+## Status 2026-11-09 (LiveU verified 38000/1 transient; frontier park 38000)
+- Same autonomous policy extended (tapeLiveU.txt 930 entries, loops to frame 39600). G gLiveU.bin 38000 parks rc=0. HW edgeLiveU.bin/parksLiveUref.bin (38559 parks, 40000 frames, trace_park2x).
+- VERIFIED: cmp6 38000 common / 1 differing (frame 15641, same accepted transient). End-menu from LiveT recovered via Start holds; pauses/menus cycle as before.
+- Storyboard: pause=SELECT-WEAPON subscreen (vram a9e3bea8, sc 0,0); menu=CONTINUE/END cursor on CONTINUE (vram 45438beb); gameplay=new side-view lava/night rooms (bank3 chr0008) + chr1D1D room revisited at 36000.
+- NOT YET DONE: dungeon interior / crab boss with control not reached. Keep extending.
