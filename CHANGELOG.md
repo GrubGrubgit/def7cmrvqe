@@ -94,3 +94,19 @@ gzip -t each file before rm; every byte retained as .gz, ~35x on
 snapshots, ~5x on edge logs, ~65x on vram dumps). work/ 7.8G->2.2G.
 Policy going forward: compress-don't-delete superseded lines; keep
 frontier uncompressed; gzip only while charging; size-check all logs.
+
+## 2026-11-10 (LiveAE verified 128000/1; frontier park 128000)
+- Same policy (tapeLiveAE.txt 3130 entries, bound 132600).
+G 128000 rc=0 (big-stack, nmis=132046). HW ref 128264 parks.
+- VERIFIED: cmp6s 128000/1 (same accepted transient f15641).
+- Storyboard 119000-128000: same rotation (side-view/bank3/0707
+rooms/pause/menu); new vram hashes 6c95c15b, c18d96b5, 91a3b689,
+3cecabeb - same room types, no dungeon/boss region.
+- TRACE LESSONS (trace_park2x args): default MAXM=20M insns stops
+any long run early - pass explicit millions (1600 for ~132k frames).
+Park snapshots need -r FILE 0 (EVERY=1 doubles records: per-frame
+snaps interleave with E936 park-snaps). PC-trace argv[2] -> /dev/null.
+TAPE must be passed or ref runs input-free. Correct form:
+trace_park2x rebuilt.nes /dev/null FRAMES MAXM -r REF 0 TAPE.
+- AD set compressed to verified .gz (kept as fallback, ~68MB).
+Tape budget 3130/4096; 8192 driver bump needed around AI/AJ.
