@@ -175,3 +175,13 @@ G 182000 rc=0 (big-stack, nmis=187674). HW ref 182286 parks.
 5775cf3a, 607b238a, d011322c, e0cbcf62 - same room types.
 - AJ set compressed to verified .gz (fallback kept).
 Tape budget 4442/8192.
+
+## 2026-11-10 (LiveAL verified 191000/1; frontier park 191000)
+- Same policy (tapeLiveAL.txt 4666 entries, bound 197400).
+G 191000 rc=0 (big-stack, nmis=196985). HW ref 191263 parks.
+- VERIFIED: cmp6s 191000/1 (same accepted transient f15641).
+- Storyboard 182000-191000: same rotation (16-bit frame wrap
+visible at park ~190500); new vram hashes a886b14f, a16440bc,
+8ec73514 - same room types, no dungeon/boss region.
+- AK set compressed to verified .gz (fallback kept).
+Tape budget 4666/8192.
