@@ -214,3 +214,12 @@ d1a7d39a, f3eb2e41, e55ede65, 94a023b4, 3231b96f - same room
 types (1D1D room at new XY 0400FA). No dungeon/boss region.
 - AN set compressed to verified .gz (fallback kept).
 Tape budget 5324/8192.
+
+## 2026-11-10 (LiveAP verified 227000/1; frontier park 227000)
+- Same policy (tapeLiveAP.txt 5544 entries, bound 234600).
+G 227000 rc=0 (big-stack, nmis=234045). HW ref 227162 parks.
+- VERIFIED: cmp6s 227000/1 (same accepted transient f15641).
+- Storyboard 218000-227000: same rotation; new vram hashes
+9345f0a5, be479834, bbfc4199, fcdc917b, 49c1c62d.
+- AO set compressed to verified .gz (fallback kept).
+Tape budget 5544/8192.
