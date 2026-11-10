@@ -735,3 +735,10 @@ NMI-landing transient class as T5/T6/T8 wobbles. ACCEPTED.
 - VERIFIED: cmp6 38000 common / 1 differing (frame 15641, same accepted transient). End-menu from LiveT recovered via Start holds; pauses/menus cycle as before.
 - Storyboard: pause=SELECT-WEAPON subscreen (vram a9e3bea8, sc 0,0); menu=CONTINUE/END cursor on CONTINUE (vram 45438beb); gameplay=new side-view lava/night rooms (bank3 chr0008) + chr1D1D room revisited at 36000.
 - NOT YET DONE: dungeon interior / crab boss with control not reached. Keep extending.
+
+## Status 2026-11-10 (LiveV verified 47000/1; MAIN-LOOP tail-call wall found at ~46k)
+- G segfaulted at park ~45962 (deterministic, both runs). ASan build: stack-overflow, C3D5>LC402>LC411>LC42A>LC430>C3D5 nesting. ROM proof (bank7t.snip): LC430 ends bit LFFF3 / bvc C3D5 / jmp C3D5; LC45F ends jsr D1EF / jmp C3D5. Lifter emits call+return for jmp-to-entry: every park nests 4-5 C frames (~174B) permanently.
+- 8MB stack = wall at ~46k parks (all long runs will hit it). WORKAROUND (work-local, run wrapper): ulimit -s 1048576. G passed to 47000 rc=0 with big stack.
+- HW edgeLiveV/parksLiveVref (47333 parks, 49000 frames). VERIFIED: cmp6 47000/1 (same accepted transient). Frontier park 47000.
+- PROPER FIX (backlog, canonical lift.py): tail-call handling for jmp-to-entry (longjmp trampoline to driver loop, or per-entry C-loop). Affects LC430(x2 paths), LC45F, C465 jmp C4C8, C3D5 tails if jmp. Needs regen + full re-verify. Until then ALL G runs must use big-stack wrapper.
+- Dungeon/crab with control NOT yet reached.
