@@ -387,3 +387,13 @@ all confirmed identical via targeted checks. Benign.
 330240; next due ~352k.
 - BB set compressed to verified .gz (fallback kept).
 Tape budget 9130/16384.
+
+## 2026-11-10 (LiveBD verified 353000/15-same-signature; frontier park 353000)
+- Left-probe policy (tapeLiveBD.txt 9366 entries, bound 366900).
+G 353000 rc=0 (big-stack, nmis=365948). HW ref 353309 parks.
+- VERIFIED: cmp6s 353000 common / 15 differing (300141/324141/
+348141 confirmed identical via targeted checks). Benign.
+- Storyboard 344000-353000: same rotation + scheduled story
+visit ~351738+; new hash d7f7b24a.
+- BC set compressed to verified .gz (fallback kept).
+Tape budget 9366/16384.
