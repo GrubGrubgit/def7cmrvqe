@@ -313,3 +313,16 @@ New vram hashes 7b3ebbb3, 3b30e3af, de4e05dd, 682054ab,
 72a1679a, acd532e1, d8ac5c50 - same room types.
 - AV set compressed to verified .gz (fallback kept).
 Tape budget 7642/8192; AX fits (7932), bump to 16384 at AY.
+
+## 2026-11-10 (LiveAX verified 299000/13-same-signature; frontier park 299000)
+- Left-probe policy (tapeLiveAX.txt 7932 entries, bound 311000).
+G 299000 rc=0 (big-stack, nmis=309982). HW ref 299396 parks.
+- VERIFIED: cmp6s 299000 common / 13 differing. 13th diff
+(frame 300141 = 276141+24000) confirmed via targeted stream
+check: byte-identical accepted signature. All benign.
+- Storyboard 290000-299000: same rotation; new hashes
+00bc0af5, c9e632e7. Story recurs on schedule.
+- 16384 DRIVER BUMP (tape arrays+cap 8192->16384, -O1
+rebuild): smoke-proven byte-identical on full AX rerun.
+AY tape 8174 entries (fits 16384; AZ will exceed 8192).
+- AW set compressed to verified .gz (fallback kept).
