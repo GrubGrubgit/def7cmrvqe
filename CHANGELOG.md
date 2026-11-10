@@ -442,3 +442,14 @@ extends +24000 with frontier). Benign.
 next due ~398k.
 - BG set compressed to verified .gz (fallback kept).
 Tape budget 10322/16384.
+
+## 2026-11-10 (LiveBI verified 398000/17-same-signature; frontier park 398000)
+- Left-probe policy (tapeLiveBI.txt 10564 entries, bound 413400).
+G 398000 rc=0 (big-stack, nmis=412644). HW ref 398225 parks.
+- VERIFIED: cmp6s 398000 common / 17 differing (300141/324141/
+348141/372141/396141 confirmed identical). Benign.
+- Storyboard 389000-398000: same rotation; new hashes f7783f00,
+35f95dd6, a5dc0b22. New story visit starts 397946 (frontier cuts
+it off; BJ captures it whole). Story period ~23.1k, slight drift.
+- BH set compressed to verified .gz (fallback kept).
+Tape budget 10564/16384.
