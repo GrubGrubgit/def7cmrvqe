@@ -1,5 +1,7 @@
 # Blaster Master changelog (newest on top; fresh from the 2026-11-10 refocus — earlier lifting history preserved in git log)
 
+## 2026-11-11 — Recomp recovered from committed sources + ROM (full C was never in git, work/ was ignored): disasm rebuild ROM-PARITY-OK, 5-bank lift 2664 groups, combined_enf.c 1.8MB gcc -O0 clean zero warnings, work/ 13M, guard 20GB free. How verified: rebuild.sh, da65 from committed info, gen_bank counts, gcc -c, guard.sh, clean trees.
+
 ## 2026-11-10 — Correction (user order): this is NOT an emulator — the lifted C IS the game and the frontend is its platform layer (Canvas video, WebAudio audio, touch/Bluetooth/keyboard input, frame timing); the ROM is reference-only, never executed. SPEC/PLAN/CURRENT_TASK rewritten around that model (single wasm build; platform adapter under frontend/platform/). How verified: docs read-back + grep + clean tree + commit.
 
 
