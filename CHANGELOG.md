@@ -1,5 +1,7 @@
 # Blaster Master changelog (newest on top; fresh from the 2026-11-10 refocus — earlier lifting history preserved in git log)
 
+## 2026-11-11 — Frontend repo created (own remote bm-frontend, 739981d pushed): SPEC + L0-L7 bottom-up plan, ENGINE_PIN 2655b31, no code yet. How verified: git push master, clean trees.
+
 ## 2026-11-11 — Disasm now tracks actual disassembly in disasm/asm/prgN.s (commit 9af28c0, 32k lines, headers stripped; *.nes/*.bin/*.o still ignored). How verified: grep no /data/ paths, rebuild parity holds, clean trees.
 
 ## 2026-11-11 — Recomp vendored into recomp/gen/ (commit 2655b31): 5-bank lift 2664 groups, combined 1.8MB gcc -O0 clean (full C was never in git, work/ was ignored): disasm rebuild ROM-PARITY-OK, 5-bank lift 2664 groups, combined_enf.c 1.8MB gcc -O0 clean zero warnings, work/ 13M, guard 20GB free. How verified: rebuild.sh, da65 from committed info, gen_bank counts, gcc -c, guard.sh, clean trees.

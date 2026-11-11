@@ -27,7 +27,7 @@ Toolchain (device-wide Termrix apt): cc65 2.19-1 (da65/ca65/ld65 report V2.18), 
 - Static side complete: full disassembly, ca65/ld65 rebuild byte-identical to the 262160B ROM (reproducible via disasm/tools/rebuild.sh).
 - Engine lifting complete: rounds committed in recomp/ (see its log).
 - Recomp recovered 2026-11-11 and vendored into recomp/gen/ (commit 2655b31): disasm rebuild ROM-PARITY-OK, 5-bank lift 1048/878/96/622/20 = 2664 groups, combined_enf.c 1.8MB gcc -O0 -Wall -Wextra clean from committed gen files, work/ 13M, guard 20GB free. (no git checkout ever held full C; work/ was ignored): disasm rebuild ROM-PARITY-OK, 5-bank lift 1048/878/96/622/20 = 2664 groups, combined_enf.c 1.8MB gcc -O0 -Wall -Wextra clean, work/ 13M, guard 20GB free.
-- Frontend spec + plan written (SPEC.md, PLAN.md). Next: P0 spikes.
+- Frontend plan moved to independent repo frontend/ (own remote GrubGrubgit/bm-frontend, commit 739981d, pushed): SPEC (wasm + ROM pack + WebGL + WebAudio + unified input + shell, not an emulator) + PLAN L0-L7 bottom-up, no code yet. Next: L0 toolchain + headless harness.
 
 ## Next (PLAN.md order — a phase is DONE only when all its acceptance checks pass on the phone)
 1. P0: toolchain + host spikes — wasm build check, canvas/audio/gamepad/touch hellos with numbers; record the build in SPEC section 3.
