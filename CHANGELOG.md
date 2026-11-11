@@ -1,4 +1,6 @@
 # Blaster Master changelog (newest on top; fresh from the 2026-11-10 refocus — earlier lifting history preserved in git log)
+## 2026-11-11 — Static lift complete 2666/2666 (recomp bc23616 pushed, frontend pin 436e516): bank7t regen without EB96-EB97 exclude lifts NMI restore LEB91 + IRQ vector EB97 (ROM vectors NMI=EB7E RST=FFF4 IRQ=EB97); traps 8->7, combined 1.8MB gcc -O0 clean, maps unchanged 2666; no traces run, work/ 13M, guard 20GB free. Next: L0 toolchain + headless harness so untested boss and late areas get played with real input, no trace logging.
+
 
 ## 2026-11-11 — Frontend repo created (own remote bm-frontend, 739981d pushed): SPEC + L0-L7 bottom-up plan, ENGINE_PIN 2655b31, no code yet. How verified: git push master, clean trees.
 
