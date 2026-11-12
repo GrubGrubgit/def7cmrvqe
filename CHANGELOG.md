@@ -1,3 +1,5 @@
+## 2026-11-12 -- APK asset-path fix shipped (bm-frontend 0bb82c9 pushed, BM-Web.apk in downloads): aapt2 -A flattens into assets root, so www/ prefix caused ERR_CACHE_MISS; route fixed + JVM-tested, misses self-log to report.log (renamed so stale EPERM trace never shows). Next: user reinstalls and opens.
+
 ## 2026-11-12 -- APK EPERM fix shipped (bm-frontend 44bb6af pushed, BM-Web.apk in downloads): sockets blocked on-device, wrapper is now socket-free (shouldInterceptRequest serves APK assets with COOP/COEP, JVM-tested AssetRoute, SW off in-app via hostname guard, SAB console hook kept). PWA test still green. Next: user reinstalls and opens.
 
 ## 2026-11-12 -- APK crashes on launch, crash-reporter build shipped (bm-frontend d9ff2ce pushed, BM-Web.apk in downloads): onCreate guarded, uncaught handler writes crash.log, shown on next launch with clear-and-continue. Next: user reinstalls, opens twice, reports the trace.
