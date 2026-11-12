@@ -1,3 +1,5 @@
+## 2026-11-12 -- APK probe fixed (bm-frontend 2771517 pushed, BM-Web.apk in downloads): first probe returned {} because evaluateJavascript does not await promises; now two-phase (kick off, read back after 4s). Next: user reinstalls, opens, waits 10s, reopens, reports PROBE line.
+
 ## 2026-11-12 -- APK isolation probe shipped (bm-frontend 7248807 pushed, BM-Web.apk in downloads): page not isolated (SAB undefined at spawn); headers now via 6-arg constructor + setResponseHeaders, onPageFinished probe logs coi/sab/origin/headers to report.log. Next: user reinstalls, opens, waits 10s, reopens, reports PROBE line.
 
 ## 2026-11-12 -- APK asset-path fix shipped (bm-frontend 0bb82c9 pushed, BM-Web.apk in downloads): aapt2 -A flattens into assets root, so www/ prefix caused ERR_CACHE_MISS; route fixed + JVM-tested, misses self-log to report.log (renamed so stale EPERM trace never shows). Next: user reinstalls and opens.
