@@ -1,3 +1,6 @@
+## 2026-11-12 — APK SW-purge fix (new PROBE: doc has CORP but src/app.js corp:null -> stale 29d1fad SW serving old cache, version string had not changed). Frontend 18318d4/d2110ae (pushed): in-app origins unregister SW + clear caches + reload-if-controlled, SW version unique per build. Verified in APK, in downloads. Next: user reinstalls (uninstall old first), opens, Clear and start app, sends PROBE. How verified: APK content grep + push clean.
+
+
 ## 2026-11-12 — APK isolation fix (user screenshot: PROBE coi:false sab:undefined @ 127.0.0.1:8901, COOP/COEP present).
 Server EPERM crash confirmed fixed (page loads from localhost). Root causes found in wrapper source: no Cross-Origin-Resource-Policy header (server + intercept) and SW registered on in-app 127.0.0.1. Frontend b042aa7 (pushed): CORP same-origin everywhere, SW guard excludes 127.0.0.1/localhost, probe extended (secure/ua/corp). BM-Web.apk rebuilt + verified (CORP in dex, guard in assets) in downloads. Next: user reinstalls, opens, taps Clear and start app, sends new PROBE line. How verified: APK content grep + git push clean.
 
