@@ -1,3 +1,7 @@
+## 2026-11-12 — APK isolation fix (user screenshot: PROBE coi:false sab:undefined @ 127.0.0.1:8901, COOP/COEP present).
+Server EPERM crash confirmed fixed (page loads from localhost). Root causes found in wrapper source: no Cross-Origin-Resource-Policy header (server + intercept) and SW registered on in-app 127.0.0.1. Frontend b042aa7 (pushed): CORP same-origin everywhere, SW guard excludes 127.0.0.1/localhost, probe extended (secure/ua/corp). BM-Web.apk rebuilt + verified (CORP in dex, guard in assets) in downloads. Next: user reinstalls, opens, taps Clear and start app, sends new PROBE line. How verified: APK content grep + git push clean.
+
+
 ## 2026-11-12 -- APK localhost-server restored (bm-frontend 29d1fad pushed, BM-Web.apk in downloads): INTERNET permission was the missing piece (socket EPERM); fixed ports 8901-8910 keep one stable IDB origin; intercept stays as fallback; server re-proven JVM (MIME/wasm/COOP/traversal). Next: user reinstalls and opens; game should boot isolated.
 
 ## 2026-11-12 -- APK probe fixed (bm-frontend 2771517 pushed, BM-Web.apk in downloads): first probe returned {} because evaluateJavascript does not await promises; now two-phase (kick off, read back after 4s). Next: user reinstalls, opens, waits 10s, reopens, reports PROBE line.
