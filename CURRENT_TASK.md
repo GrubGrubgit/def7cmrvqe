@@ -54,3 +54,8 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 ## 2026-11-13 - Single-window APK in Downloads (frontend 9e9d305, pushed)
 - MainActivity reverted to in-app WebView only. APK rebuilt signed 285KB, dex and assets verified, copied to Downloads/BM-Web.apk.
 - Next (fe1383a in Downloads): user uninstalls old APK, installs fresh 289KB, picks ROM in-app, retests: player sprite visible, camera position/scroll, music glitches, SFX steal/restore, reset resets music; then L7 human playthrough.
+
+## 2026-11-13 - Differential done, APK ready (frontend 7caa687)
+- jsnes verdict above: world state exact (vram/scroll/bg-pal/OAM-title), entities butterfly-diverge (not a bug), screenshots prove playability to 7999.
+- wasm 3618545B clean (93acd6b, no instrumentation), L5+L6 re-greened, APK 289315B rebuilt+signed in Downloads, committed+pushed.
+- Next: user reinstalls, playtests touch-only, then L7.
