@@ -1,3 +1,6 @@
+## 2026-11-13 — Real cross d-pad (FFV shape), L5 green (frontend 9de77d3)
+User: vector-surface dpad felt bad; pointed at the ffvport SNES floating pad. Rewrote touch.js to the same design: 4 discrete fused buttons in a 3x3 cross + pivot nub, .pressed highlight, elementFromPoint thumb-rolls, per-pointer tracking, trusted-only vibrate. 4-way only (hardware dpad; BM is 4-way) — L5 asserts Left 0x40 / roll-Up 0x10 / +A 0x11. Official gate on real 8901 (user had stopped the squatter): BM-L5-PASS, zero SEVERE. Pushed.
+
 ## 2026-11-13 — L5 green: freeze fix + touch rewrite proven in browser (frontend 62a026a)
 Official wd.js gate: BM-L5-PASS, zero SEVERE, shot 45KB. 3600 frames, engine golden b31cbf03 @3599 exact, cross-Left 0x40 / slide-Up 0x10 / diagonal 0x50 / +A 0x51 / release 0, off-title video. Note: port 8901 is held by an unknown process (EADDRINUSE, invisible in Termux ps; serves index.html but 404s /testrom.nes — suspect installed BM-Web APK server) — headless runs used a 8902 copy of serve.js (work/_s8902.js, deleted after). buzz() now gated on e.isTrusted (62a026a) so headless synthetic events stay SEVERE-free; real taps still vibrate. Next: full L1-L6 regression, APK rebuild.
 
