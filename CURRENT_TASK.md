@@ -40,3 +40,7 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 - recomp 114dbf8 (pushed +10: 9 vec-missing lifts, OFF+ENF regen, gcc -O0 clean).
 - frontend f9d4e64 (pushed: musttail fix + sliding cross + WDPORT + dbg build).
 - Next: L5 headless no-profile on free WDPORT, full regression, APK rebuild.
+
+## 2026-11-13 — APK rebuilt with all fixes (frontend rebuilt+pushed)
+- game.wasm rebuilt from current tree (musttail 1329+2510 sites, 0 leftover), APK 289KB verified (fresh wasm + new app.js/touch.js inside), copied to Downloads/BM-Web.apk.
+- Next: user uninstalls old, installs new, opens (Chrome launcher), picks ROM, plays.
