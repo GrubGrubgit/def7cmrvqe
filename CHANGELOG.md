@@ -1,3 +1,6 @@
+## 2026-11-12 — APK no-dialog build (user: stop blocking on LAST REPORT). Frontend cb74c0d/190acb0 (pushed): startup never gates on report.log (silent file log only), latest probe injected into shell metaEl as __bmLastReport. Verified in APK, in downloads. Next: user reinstalls (uninstall old first), opens, screenshots shell metaEl line. How verified: APK content grep + push clean.
+
+
 ## 2026-11-12 — APK SW-purge fix (new PROBE: doc has CORP but src/app.js corp:null -> stale 29d1fad SW serving old cache, version string had not changed). Frontend 18318d4/d2110ae (pushed): in-app origins unregister SW + clear caches + reload-if-controlled, SW version unique per build. Verified in APK, in downloads. Next: user reinstalls (uninstall old first), opens, Clear and start app, sends PROBE. How verified: APK content grep + push clean.
 
 
