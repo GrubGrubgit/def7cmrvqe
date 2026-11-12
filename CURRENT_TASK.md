@@ -44,3 +44,13 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 ## 2026-11-13 — APK rebuilt with all fixes (frontend rebuilt+pushed)
 - game.wasm rebuilt from current tree (musttail 1329+2510 sites, 0 leftover), APK 289KB verified (fresh wasm + new app.js/touch.js inside), copied to Downloads/BM-Web.apk.
 - Next: user uninstalls old, installs new, opens (Chrome launcher), picks ROM, plays.
+
+## 2026-11-13 - Suspension stepping replaces SAB model (frontend 376284f, pushed)
+- host_frame is a WebAssembly.Suspending import now: exact C stack preserved across edges, no worker, no SharedArrayBuffer, no WebView isolation needed. Chrome-launcher fallback and COOP/COEP/CORP APK work are obsolete.
+- Spin-yield attempt built then REJECTED (node differential proof: unwind loses NMI P-restore, consumed spin releases, caller frames; audio 5 events, video diverges edge 1).
+- Exactness fixes: pad before resume, visible state is last consumed edge, pad log at consumption, spawn quiesce, L4 prime steady-state gaps. Golden b31cbf03 bit-exact (node-verified).
+- Verified: L1/L2/L3(tap)/L4/L5/L6 headless green zero SEVERE (wd gate), node test_game K=600 green. SPEC section 5 rewritten to suspension model.
+- Next: MainActivity revert to in-app WebView, APK rebuild to Downloads, user single-window playtest, then L7.
+## 2026-11-13 - Single-window APK in Downloads (frontend 9e9d305, pushed)
+- MainActivity reverted to in-app WebView only. APK rebuilt signed 285KB, dex and assets verified, copied to Downloads/BM-Web.apk.
+- Next (fe1383a in Downloads): user uninstalls old APK, installs fresh 289KB, picks ROM in-app, retests: player sprite visible, camera position/scroll, music glitches, SFX steal/restore, reset resets music; then L7 human playthrough.
