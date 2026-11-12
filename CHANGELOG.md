@@ -1,3 +1,6 @@
+## 2026-11-13 — Pushed the freeze fix + touch rewrite (was device-local)
+Frontend f9d4e64 (pushed): musttail wasm stack fix (tools/patch_tailcalls.py rewrites 3834 tail calls to return_call, build -O3 -mtail-call, ENGINE_PIN 114dbf8), sliding cross pad + L5 pdownAt/pmoveAt test, wd WDPORT + W3C error check, build_dbg + patch_trace. Recomp 114dbf8 (pushed, +10 commits: 9 vec-missing lifts 8BE2/9347/938B/9395/938E/8FC0/9FB7/9A8B/9BD8, no-input demo 30000 trap-free). Disasm 45d5626 (pushed, +9 vec seeds, ROM-PARITY-OK each). How verified: syntax checks (node --check, py_compile), device diff review. Next: L5 headless no-profile on free WDPORT (expect b31cbf03 @3599), full L1-L6 regression, APK rebuild.
+
 ## 2026-11-12 — APK Chrome-launcher (clean load + perfect headers + secure + Chrome/156 still coi:false in WebView: this WebView will not isolate loopback http). Frontend e136423/194ff1b (pushed): foreground ServerService (dataSync, sticky, notification) + open in com.android.chrome with status/Reopen/Stop screen + WebView fallback (?inapp=1 keeps SW purge + probe box, hidden otherwise). Verified in APK, in downloads. Next: user uninstalls old, reinstalls, taps app, plays in Chrome (re-pick ROM once, IDB origin is Chromes). How verified: dex/manifest/assets grep + push clean.
 
 

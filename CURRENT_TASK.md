@@ -34,3 +34,9 @@ Toolchain (device-wide Termrix apt): cc65 2.19-1 (da65/ca65/ld65 report V2.18), 
 2. Then P1..P7 in order. Newest status here, newest CHANGELOG entry on top, commit per phase.
 
 House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflight before every engine/frontend session; user approval for any single write over 100MB; no silent background jobs (every run started and killed explicitly).
+
+## 2026-11-13 — repos synced (all pushed)
+- disasm 45d5626 (pushed +9: vec seeds 8BE2/9347/938B/9395/938E/8FC0/9FB7/9A8B/9BD8).
+- recomp 114dbf8 (pushed +10: 9 vec-missing lifts, OFF+ENF regen, gcc -O0 clean).
+- frontend f9d4e64 (pushed: musttail fix + sliding cross + WDPORT + dbg build).
+- Next: L5 headless no-profile on free WDPORT, full regression, APK rebuild.
