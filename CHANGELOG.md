@@ -1,3 +1,6 @@
+## 2026-11-12 — APK Chrome-launcher (clean load + perfect headers + secure + Chrome/156 still coi:false in WebView: this WebView will not isolate loopback http). Frontend e136423/194ff1b (pushed): foreground ServerService (dataSync, sticky, notification) + open in com.android.chrome with status/Reopen/Stop screen + WebView fallback (?inapp=1 keeps SW purge + probe box, hidden otherwise). Verified in APK, in downloads. Next: user uninstalls old, reinstalls, taps app, plays in Chrome (re-pick ROM once, IDB origin is Chromes). How verified: dex/manifest/assets grep + push clean.
+
+
 ## 2026-11-12 — APK probe box (shell overwrote injected line; start err SAB still shows). Frontend 798eac1/5052493 (pushed): dedicated probeEl pre in shell, poller keeps last 1500 chars of report visible. In downloads. Next: user reinstalls, screenshots probe box (want pre/post-reload PROBE lines). How verified: APK content grep + push clean.
 
 
