@@ -1,3 +1,6 @@
+## 2026-11-12 — APK probe box (shell overwrote injected line; start err SAB still shows). Frontend 798eac1/5052493 (pushed): dedicated probeEl pre in shell, poller keeps last 1500 chars of report visible. In downloads. Next: user reinstalls, screenshots probe box (want pre/post-reload PROBE lines). How verified: APK content grep + push clean.
+
+
 ## 2026-11-12 — APK no-dialog build (user: stop blocking on LAST REPORT). Frontend cb74c0d/190acb0 (pushed): startup never gates on report.log (silent file log only), latest probe injected into shell metaEl as __bmLastReport. Verified in APK, in downloads. Next: user reinstalls (uninstall old first), opens, screenshots shell metaEl line. How verified: APK content grep + push clean.
 
 
