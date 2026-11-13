@@ -63,3 +63,7 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 ## 2026-11-13 - Overscan shipped, shooting checked (frontend 614f01c)
 - View 240x224 CRT crop (present layer only); L3/L5/L6 green; APK 289315B in Downloads, pushed.
 - Fire-run differential: scroll +-8px phase only; no sprite-0/overflow reads in disasm. Old 2x-speed build is the likely cause of user deaths/camera; needs retest on new build.
+
+## 2026-11-13 - Cordova APK primary (frontend bb665c4 pushed, user order)
+- User forgot: their other project (dungeon-of-the-ancients, tools/packaging/cordova-build.sh + cordova-config.xml, cordova-android 15.1.0) built clean. Ported the same pattern to frontend/tools/packaging/ (make-www.py + cordova-config.xml + cordova-build.sh + README). Build needed zero patching: 2m45s, 50 tasks, APK 8204026B sha 8f7fabea, badging/badging/apksigner/www-hash all verified, in Downloads as BM-Web-cordova-debug.apk. Engine/wasm untouched (3618545B). MUST uninstall old BM-Web first (different debug key).
+- Next: user installs Cordova APK, picks ROM in-app, touch-only playtest (shooting/camera, freeze+shell log, touch feel, gauge-hidden opinion), then L7.
