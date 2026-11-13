@@ -59,3 +59,7 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 - jsnes verdict above: world state exact (vram/scroll/bg-pal/OAM-title), entities butterfly-diverge (not a bug), screenshots prove playability to 7999.
 - wasm 3618545B clean (93acd6b, no instrumentation), L5+L6 re-greened, APK 289315B rebuilt+signed in Downloads, committed+pushed.
 - Next: user reinstalls, playtests touch-only, then L7.
+
+## 2026-11-13 - Overscan shipped, shooting checked (frontend 614f01c)
+- View 240x224 CRT crop (present layer only); L3/L5/L6 green; APK 289315B in Downloads, pushed.
+- Fire-run differential: scroll +-8px phase only; no sprite-0/overflow reads in disasm. Old 2x-speed build is the likely cause of user deaths/camera; needs retest on new build.
