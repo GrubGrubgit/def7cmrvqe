@@ -518,7 +518,7 @@ and diff WR7A histories.
 - Process note: rm -rf cleanup deleted tracked android/ scaffold (my error: bare 'android' in rm args); restored via git reset + checkout before commit. Never rm bare 'android' again; clean only dist/cordova + dist/www/data.
 - Next: Phase D full-movie parity vs Mesen, then playtest, then ship.
 
-## 2026-11-16 - 0.2.17 SHIPPED: Mesen-engine audio distortion FIXED (frontend 0f2xxxx)
+## 2026-11-16 - 0.2.17 SHIPPED: Mesen-engine audio distortion FIXED (frontend 32b49be)
 - User report: audio fucked/distorted in the Mesen engine + "step not reached" (unreachable) traps in free play.
 - Root cause (audio): mesen_host.js read the core's int16_t PCM via UNSIGNED HEAPU16; the v<0 branch was dead, so every negative sample wrapped to +0.5..+2.0 (DC blast + clipping). C adapter confirmed: static int16_t g_audio[8192], mono 44100Hz. Headless PCM probe (600f): BEFORE mean=+0.3137 rms=0.75 peak=2.00 clip=15.7%; AFTER mean=+0.0003 rms=0.070 peak=0.43 clip=0%. Same 440213 samples both runs (deterministic). Playback path (pcm.js resample) was innocent.
 - Fix: unsigned->signed conversion in _pullFrame (no glue-export dependency). Verified: headless L2 PASS, mesen smoke PASS, node K=40 + playtest 11/11 PASS.
