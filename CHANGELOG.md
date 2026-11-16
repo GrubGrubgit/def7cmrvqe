@@ -1,3 +1,6 @@
+## 2026-11-16 - Mesen-engine audio distortion fixed (0.2.17 SHIPPED, frontend audio-fix commit)
+Mesen engine PCM was read as unsigned (HEAPU16, dead v<0 branch): every negative sample wrapped positive (DC +0.31, peak 2.0, 15.7% clipped). Now converted int16->float correctly (mean +0.0003, peak 0.43, 0% clipped, same 440213 samples). APK 8989801B sha f014e1df (Downloads). L2 + mesen-smoke + node suites PASS. Still open: user's free-play "unreachable" traps need their trap line/bmbug to name the vector.
+
 ## 2026-11-16 - ROM bundling removed, picker-only loading (0.2.16 SHIPPED, frontend efe5e9b)
 User correction: no ROM ever ships in the app (copyrighted game) - users supply their own ROM via the file picker. Reverted 0.2.15 bundling: embed step + tools/embed_default_rom.py deleted, src/app.js l2ensurePack() is cached-pack-or-picker-error (no fetch), serve.js /data/default.nes alias removed. Headless dev tests use localhost-only /testrom.nes via l2ensurePackForTest(). Verified picker-only (empty-IDB bootL2 -> no-rom error, zero default.nes refs), headless L2 PASS, node K=40 + playtest 11/11 PASS. APK 8989621B sha c199e925 (Downloads), zero .nes in bundle, engine unchanged (wasm 3711208).
 
