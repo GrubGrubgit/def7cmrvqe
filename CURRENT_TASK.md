@@ -246,3 +246,274 @@ House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflig
 - APK 0.2.5: make-www.py 0.2.5 (39 entries) + cordova 50 tasks OK; APK 8204794B sha adc19288 (differs from 0.2.4 fa4f63e6), apk-wasm-sha 4ec4530221a24f79 matches build, apksigner V2 debug ok, in Downloads as BM-Web-cordova-debug.apk.
 - Probes (~/doorup/, uncommitted): walign/jsalign/cmpalign (pure-RIGHT, exposed title/START-confound), wram/jram/cmpram/cmpram2 (boot-pattern + phase analysis), wfull/jfull/cmpfull/cmpfull2/cmpstart/cmpstart2 (START-window lockstep), wsync/jsync/cmpsync/cmpstall/cmpslot/cmpspawn (A-tap re-sync, stalls, slots, spawn fork), wdrift/jdrift (title NMI-miss drift, FF-fill re-test).
 - NEXT (unchanged priorities): jsnes-first door hunt with EVENT-level comparison (B7 transitions/targets/room IDs, not frame-exact RAM) + re-sync edge-tap after loads; legit Jason upper walk to elevated brown door; walking ladder census + UP-grab; $37E=0 sweep; D9D3 audit only if new systematic evidence appears.
+
+## 2026-11-14 - Input movies: user-plays-I-replay (jsnes CAN record via movie files)
+- User asked: can jsnes record inputs so they can play Room B for me? Answer built: jsnes has no
+  built-in recorder, but it consumes 1 pad byte/frame, so any session is capturable as a MOVIE file
+  and replayable exactly. Implemented end-to-end in frontend 0.2.6 (uncommitted until APK done):
+- src/input/movie.js (new): makeMovie/parseMovie (base64 raw pads, 1B/frame, ~3.6KB/min) +
+  downloadMovie (a[download] export) + replayMovie (fresh spawn + RLE-chunked fast-forward).
+- app.js: shellExportMovie (padLog slice + rom crc + download bmmovie-f<N>.json) + shellImportMovie
+  (file picker, rom-mismatch warning not fatal, pause-first, progress %, hash log) +
+  window.BM.exportMovie/importMovieFile/replayMovieData. index.html: Movie↓/Movie↑ buttons + hidden file input.
+- Self-test test=movie (headless): boot, 2699x0 + 5xSTART + 295x(RIGHT+A), movie roundtrip asserts
+  (len 2999, pads[2702]=8, pads[2998]=129), replayMovie -> frame 2999 + IDENTICAL hash. HEADLESS PASS
+  (BM-MOVIE-PASS, zero console errors) with testrom.nes copied in then REMOVED (.gitignore covers *.nes).
+- doorup/jmovie.mjs (jsnes replay of a movie file -> event trace f/x/y/B7/DD/type + milestones) +
+  doorup/wmovie.mjs (wasm replay same format; STOP-sentinel via throw). test-movie.json (3600f):
+  jsnes trace = title -> start -> spawn 6272 -> lip 10209; wasm = same -> 10304. Movie pipeline proven
+  in BOTH engines; traces match (lip parking only).
+- ALSO offered: RetroArch .bsv path (user plays real ROM in RetroArch, sends .bsv, convert here).
+  Not built yet - wait for user to send one before nailing the format.
+- OPEN: www 0.2.6 rebuilt (40 entries); cordova APK build running in background
+  (nohup log ~/.packaging-logs/bm-cordova-build.log); then verify sha + apksigner, commit+push frontend.
+- NEXT: user plays Room B route in 0.2.6 build (or sends .bsv), attaches movie file in chat;
+  replay here in jsnes + wasm, diff traces, fix divergence.
+- Probes: movie.js, jmovie.mjs, wmovie.mjs, test-movie.json (~/doorup/, uncommitted).
+- APK 0.2.6 DONE: www 0.2.6 (40 entries) + cordova 50 tasks OK; APK 8207057B sha b9900660f1ec2b22
+  (differs from 0.2.5 adc19288), apk-wasm-sha 4ec45302 matches build, apksigner debug cert ok, in
+  Downloads as BM-Web-cordova-debug.apk. First cordova attempt died silently at gradle start
+  (likely memory pressure from another session); retry succeeded. Frontend committed+pushed dcba1ab
+  (input movies: record/export/replay + test=movie PASS). Awaiting user movie or .bsv.
+
+## 2026-11-14 - USER MOVIE (Mesen bsv, 23247f) parsed + replayed; wasm diverges, stall is THE blocker
+- Format cracked from source (input/bsv/bsvmovie.c + input_driver.h): BSV2 header (10 u32: magic ver crc
+  statesize ident64 frames blk sblk ckcfg) + initial state + per-frame [u32 backref, u8 kc, kc*12 key,
+  u16 ec, ec*8 input-events(port/dev/idx/pad/u16 id/i16 val), u8 tok f/C/c + checkpoint2 payload].
+  Mesen polls the JOYPAD MASK (dev=1,id=256, one value/frame, 5 ports/frame) + pointer/mouse noise.
+  Parser: doorup/bsvparse2.mjs -> doorup/user-movie.json (NES-bit order, verified: START f=211, combos
+  129/130/144/65/66, 17611/23247 nonzero). No checkpoints in file (ck=0, ckcfg=0).
+- jsnes full-route replay (jmovie/utrace, from boot): spawn 6272 (f=803) -> east PAST 15446 (jumped over
+  trigger at speed, NO gate) -> x 32064/34496 (t=13/14/15 edge zones) -> WRAP 34496->1730 (Area 1 LOOPS,
+  no B7) -> west section -> south (y 15000->29500) -> tank parks x~29760 -> SELECT exit (f=6416, t=27)
+  -> Jason climbs shaft x~29526 (y 29380->27737) -> maze y 27700-32400 -> t=28 boss f=18849
+  (standing still!) -> B7=2 dwell f=18993 DD2->1 -> exit to x=5824 y=18304 tank DD=1 -> west wall 5568
+  -> east to 7424 -> START f=21689 -> B7=4 PAUSE (persists; later unpause, end x=10816 B7=4). lives($37E)=5
+  throughout: user death did NOT reproduce (RNG drift) - harmless for routing.
+- wasm (wmovie, same inputs): lags (x=12345 vs jsnes 14691 @f1500 = the tank stutter), catches a gate at
+  x=13442 f=1742 (B7=2, DD2->1, loop to 10250), re-drives, TRAPS (unreachable ~f2700). CONFIRMED: the
+  periodic tank-move stutter is THE blocker - fix it and wasm follows the user route. user-movie.json
+  is now the regression test (jsnes trace = oracle).
+- NEXT: find tank X-advance handler, compare lift vs disasm, fix stutter, regen, rebuild, re-run wmovie
+  vs jsnes trace (B7 events must match exactly).
+
+## 2026-11-14 - Post-movie1 deep dive (handoff record; probes in session ~/doorup/ ~/wrun/, not committed)
+- First divergence isolated to f=823 (first RIGHT: J x=6273 vs W x=6272; J+6 vs W+1 by f=825). jsnes write-trap shows commit path LC8DF (slot->zp) -> D2E3/D2EA X-integrate -> LC928 (zp->slot). D2DE disasm and lift read correctly.
+- Interleaved-order traces proved jsnes runs [NMI pad-poll -> entities] while the old wasm harness ran [entities -> NMI]: a 1-window harness artifact (host_frame set pad AFTER the edge's game code read it). Correct protocol: bm_set_pad(padAt(0)) BEFORE bm_boot + host_frame(f) sets padAt(f+1) so NMI#f samples padAt(f) (jsnes buttons-before-frame). Pad-latch engine change CANCELLED (main loop never samples pad; all sampling is NMI). Laggy-jsnes (every input delayed 1f) follows the ENTIRE movie1 route with no gate/trap: input phasing is harmless; ground loss is a separate genuine divergence.
+- Wide-compare (laggy2-J vs buggy-W, matched start-212 + matched effective inputs): velocity state diverges f=824+, gap grows through grounded driving 880-950 while y matches, jump-timing shift, crossover ~1035, W parks at 10304 lip ~47f late. Prime suspect: scroll/counter phase ($10/$11, NMI subroutines EC44/EC4C/EC51/EC59/EC5E: $11 only on full NMI, $10 on both). W leads J by small constant (spawn W@801 vs J@803; $10 8e/83 vs 8b/80 at f=820, +3, constant post-boot; ~124k-cycle boot overshoot steady-state cycle-exact). The ($10&0F) acceleration gate in 8E32/8E63 and $50/enemy-script phase shift with it.
+- Trap mechanism: $7A/$7B <- 0x0000 from b7_LF138 (RTS-style pop of return address off deep stack, S=0x6c) -> vec_007A default -> trap. No NMI-S-DRIFT. jsnes fed laggy inputs gates TWICE cleanly (B7=2 at x=14745 f=2415 DD2->1 loop to 6182; again at x=15446 f=3701 DD1->0 loop to 8209, no crash): gate machinery is sound; W crash is specific to the 13442-trigger path under phase-shifted conditions. Fixed-W (+2 harness, pads[f+2]+preset) on nojump pads gates cleanly at f=2417 x=14725 (vs J 2415 x=14745, 2f/20px) with same DD, no trap; but on MAIN movie still gates at 13442 (f=1740/1748 DD2->1, loop 10250) and traps ~2700 because the jump over 15446 is missed.
+- NMI grid: CYCLES_PER_FRAME=29781, nmi_next_edge=27517 (frontend/src/core/bm_api.c). Whole-frame edge shifts and fractional shifts both show ZERO effect on spawn/$10 (sweep.py/sweep2.py in ~/wrun/): boot timing is driven by $2002 vblank polling + $2000.7 disable windows, not first-edge placement. Title NMI-miss drift accumulates to 2-3f early C2FB/spawn; C2FB resets $10/$11 to 0, then both increment 1/f, preserving the offset. NEXT was: align boot/NMI phase, port constant to bm_api.c, rebuild wasm, re-verify (playtest 11/11, test_game, test_pure), new APK sha + apksigner, commit+push, silent Cordova rebuild; then fix vec_007A=0 stack-underflow on the 13442-gate path, regen, rebuild, re-verify gate+full movie.
+
+## 2026-11-14 - USER REPLAY2 (Blaster_Master_USA_.replay2, 100185f, Area1 dungeons + 3 subweapons + upgrades + Area1 boss + Area2 + Area2 boss via pause glitch + tank upgrade)
+- Received as scratch/message-attachments/Blaster_Master_USA_.replay2 (10420523B); uploaded and curled to ~/doorup/user-replay2.bin. Header BSV2 ver=2 frames=100185, ck=0 (no checkpoints). Parsed with doorup/bsvparse3.mjs -> doorup/user-movie2.json (START f=199; nz=76586/100185).
+- jsnes oracle (jmovie2.mjs, to completion): spawn 6272 (f=791) -> gates 14164 (f=1797 DD2->1 loop 6272) -> 13504 (f=2911 DD1->0 loop 6272) -> Jason t=27 (f=3910) -> boss t=28 (f=8561 x=8250) -> B7=2 (f=8705 DD=0) -> DD underflow 0->255 + lives 5->4 (f=8713, 3rd consecutive gate CONTINUE, same family as movie1 diffgate) -> START-hold 12663-12675 CLEAR (DD255->2 f=12672) -> teleport 6272 (f=12795) -> START f=12810 enters B7=4 which PERSISTS to end (f=100184) while x keeps moving (5786-6272, t=3->27 at f=99806) and inputs keep flowing (35 START edges after 12800). B7=4 = START-requested pause (prg7 LC411: START edge, B6==0, C5&2==0 -> A=4 -> D1EF(4); dispatch C465 -> C55D main-spin, NMI must exit). jsnes never exits it, so the oracle is DESYNCED after ~f8713: hardware/Mesen continued to dungeons/bosses, jsnes spins near spawn. Laggy-jsnes (+1f) dies identically (f=8714 lives 4): not a 1f-phase flake. The Mesen run very likely also took the 3rd-gate CONTINUE (deterministic gates) with lives 4; the unpause START at f=13241 (7f tap) exits pause on hardware/Mesen but not in jsnes (exit-condition mismatch under test).
+- wasm (wmovie2.mjs/wmovie2b.mjs, +2 harness): gates 15507 (f=1875 DD2->1, vs jsnes 14164) -> 12480 (f=2975 DD1->0, vs jsnes 13504) -> drives to x~10149 and TRAPS ~f3537. Native repro (pads2.bin + vec-logging patch, since reverted) gives VEC-TRAP 9F3C S=e9 at f~3537 x~10149 t=3 DD=0: the known 9F3C phantom family (do-NOT-lift garbage; downstream of the tank stutter). jsnes at same f: f=3530 x=10304 parked (W lags ~300px). Same root cause as movie1: periodic tank-move stutter -> spawn/enemy divergence -> phantom dispatch. Gate x-offsets are trigger-dwell artifacts (dwell timers need ~80/144f overlap; speed changes which floor pixel fires first), not separate bugs.
+- NEXT: (1) fix the tank stutter (E936-missing overrun discriminator; $10-phase velocity gate 8E32/8E63) so wasm tracks jsnes to 8700+ without phantoms; (2) resolve B7=4 pause-exit mismatch so the oracle can follow the dungeon/boss route (compare NMI START-exit path vs C55D spin; check $F3/$F7 sampling of the 13241 tap in jsnes vs Mesen timing); (3) then step through dungeons/subweapons/upgrades/bosses/pause-glitch with event-level comparison (B7 transitions/targets, not frame-exact RAM). Wrun restored clean after trap probe (bm_native.c + combined_off.c reverted from frontend vendor; vec patch removed).
+
+## 2026-11-14 - e840-overrun + title-phase + jump-arc forensics (session wrun, binaries/logs kept, tree restored clean)
+- PRINT-SHIFT ANOMALY RESOLVED (was misattribution): LD/ST slot prints are behavior-NEUTRAL (nat_D2 rebuilt from combined_off.D: e836 x=6377 in-sync, LD/ST data captured cleanly). The shifted nat_D binary had been built from a source that also contained the pad_edge sampling fix; prints were innocent. combined_off.D = prediag + neutral LD/ST + slot detail (proven in-sync).
+- LATCH TIMING PROVEN (latch-print probe on baseline): NMI#E strobe WR executes with cycles-frame C=E+1 systematically (E=837->C=838 ... E=841->C=842, two WRs per NMI). Either NMI fires ~1f late or handler spans the edge. Handler length measured healthy (~4.8-5.6k cycles, NMILEN probe f=825-855; main gets ~25k/frame). Baseline therefore latches pads[E+1] (wall-time-current); at e840 it latches release (pads[841]=00) while jsnes latches held (pads[840]=0x80) -> velocity held 12 vs J 11 -> +1px/f from e841.
+- EXACT-SAMPLING FIX (combined_off.F = prediag + 4 lines: pad_edge decl/set in poll; WR latch + RD-strobe use in_nmi?pad_edge:cycles-frame): matches jsnes inputs EXACTLY everywhere validated (title F7/F3/$10/$11 210-230 incl START edge e211 + disabled window pattern; gameplay F7 to e850; C2FB-adjacent $10). BUT exposes +1f title latency: B window 222-223 vs J 221-222, C2FB STAs main-682 vs J main-681, spawn print e805 vs J e803 (print-phase: main-written vars show +1 edge; NMI-written x/$10 compare same-edge). Baseline START 1f early (e210) accidentally compensates, landing C2FB same frame as J. Native post-START latency 471f vs jsnes 470f in BOTH variants -> sampling-independent systematic +1f, accrues 211-221 (window already shifted; $10/NMI-counts identical throughout). Grid-phase ruled out (sweep null). $2002 model ruled out (10 read sites: all single reads + PPU setup, no spin-waits, values discarded, no branches). $4015 never read by game (stub harmless). Cause open: single extra main wait iteration or main/NMI flag race in 211-221.
+- ROUTE FAILURE CHARACTERIZED (not the 1px): A vs J dx 850-1500: A faster 926-945 (dx 21 vs 18, top-speed/clamp?), then jump at 1018: A arc floaty (lands ~e1115 at lip, misses 2nd-jump window) vs J lands e1100 + rejumps wall. A stuck at x=10304 lip from e1116 (dxA=0, F7 identical) -> later drives to 13619 gate (B7=2 DD2->1 f~1733-1741) -> loop -> VEC-TRAP 9F3C. Fix build does the SAME (f~1800, trap 9F3C): exact sampling does not fix the route.
+- TANK SLOT-0 SMOKING GUN (slot RAM $0400-$040D, type 03 both; +2=X-lo mirrors globals): +7 (Y-vel/timer) update SKIPPED in A at e1067 (J dc->00, A da->da) with NMI firing every frame ($10 +1 always 1010-1124, no skips) -> CONDITIONAL Y-integration skip. Pre-divergence state phase: +3/+8 off-by-one from e1047 (y still identical to e1064). +13 ($53) diverges at landing (J ff vs A ef e1100). y arc diverges e1065 (A 38px lower, then higher/longer hang). x gap (+118 by e1040, from e841 onset + faster 926-945) feeds terrain-sensitive branches ($98 collision -> clamp/gravity gates?) -> next suspects: +7 skip condition ($50/$98/$4D/D0-repeat) and +3/+8 identity.
+- FULL RUNS: baseline (A) AND fix (B) both gate 13619 + trap 9F3C (RC=42). jsnes: no gate, wrap 34496->1730, continues. Baseline tracks J x exactly e818-840 (e823 first move, e836 6377).
+- FILES: session wrun/ combined_off.c RESTORED to prediag md5 134d7efb (verified). Variants: .F (exact-sampling fix, clean 4-line), .D (neutral prints, in-sync), .cur/.stash (fix+prints), .A (=prediag). Probes/logs: Astate/Jstate, Aslot/Jslot (+tdiff2), dx.py/sk.py/yj.py, J_210_850/J_850_1500/A2_850_1500/Bfull.log/Afull.log/B_210_850, LATCH evidence, NMILEN lengths. Oracles: user-movie.json, jboot/jc2fb/jstate/jslot/j915/jfull/jtitle2 (.mjs), jsref/jsnes.
+- NEXT: (1) nail +7 skip condition (P-probes at tank Y-path D2FE/D3DE with $50/$98/$4D/$47, or disasm tank Y-update gating; check $98 at e1066-1067 A vs J: terrain-sample divergence from x-gap?); (2) title +1f (211-221 main/NMI race or extra wait iteration; candidates exhausted: not grid, not $2002, not $4015, not NMI counts); (3) decide hardware-truth of e840 latch (authentic slowdown vs overcount: handler only ~5k, so why C=E+1? unresolved — likely late edge-consume via ~25k unpolled main stretch, find it); (4) only then port engine changes (runtime.h + regen + vendor + wasm + playtests + APK + ENGINE_PIN bump).
+
+## 2026-11-14 - Movie1 wp22-wp30 PORTED + COMMITTED (recomp 42f96ab, port beats wrun base)
+- Recomp 42f96ab: gen/combined_off.c 54302->55332 (+47 funcs + trim_L6CD/trim_8C00 + decls/cases), ADDRMAP 2684->2731 (+47), PROV 2684->2731 (+47), JMPTAB 3->4 (+C030 E02F), vec007A b4+6 b6+22 (B3FD excluded, tail-only). manual_movie1/ added (9 snips + 9 lift off outputs + wp22-30.py + README + relift.sh off+enforce, off bit-identical). gcc -O0 clean, traps 7, musttail 0.
+- Port verification (port_build/nat_port, gen base + trims + 47 funcs + Apu ring for harness): BUILD RC=0, FULL 23247f RC=0, 0 VEC-TRAPs. Port TAKES boss gate: B7=2 f=19054 DD2->1 f=19062 B7=0 f=19174 teleport 5880/18304 (jsnes 5824/18304 +56px), B7=4 pause f=21684 (jsnes 21689 -5f), end 10816/21120 EXACT jsnes match. Prior wrun nat_wp30 missed gate (jitter, end 31424/32640) due to wrun base probes/vblank_flag, NOT lift bug.
+- Session-home ~/wrun authoritative for lifts (wp22-30.py, *.snip, *.c, port_final.c, port_build/wp30.log). Bridge alive, old bridge-broken blocker stale.
+- NEXT: mirror to combined_enf + bank4/6/7t for coherence; frontend patch_vendor + wasm + playtests + APK + ENGINE_PIN 42f96ab; then movie2.
+
+## 2026-11-14 - Longer movie replayed on new port (replay2 100185f, same sha256)
+- File scratch/message-attachments/Blaster_Master_USA_-2.replay2 sha256 9f79108b... identical to prior replay2. Pads 100185f.
+- jsnes oracle: gates 1797/1917, 2911/3031, Jason t=27 f=3910, boss t=28 f=8561, B7=2 f=8705 DD255 lives 5->4, START-hold clears DD255->2 f=12672, teleport f=12795, B7=4 pause f=12810 persisting to f=100184 (inputs keep flowing, 35 START edges, never exits). Dungeon/Area2/pause-glitch content unobservable (pause spin C55D).
+- New port 42f96ab native (port_build2/nat_movie2_full, full 100185 inputs, pads buffer raised 32768->131072): 0 traps to f=90300 (run killed mid-printf near end of pause spin; remaining 10k frames same spin per jsnes). Events match jsnes within 4-7f: gates 1793/1801/1913 and 2906/2914/3026, boss 8699 DD255 8707, pause B7=4 12803.
+- Blocker for the described route (dungeons, subweapons, upgrades, Area1 boss, Area2, pause-glitch boss kill) is the B7=4 pause-exit mismatch: movie START tap f=13241 exits pause on hardware/Mesen but not in jsnes/native. Old engine never got here (trapped ~3537).
+
+## 2026-11-14 - MESEN ORACLE (user order: use mesen instead of jsnes)
+- Mesen 2.1.1 Linux ARM64 (SourMesen/Mesen2 archived, active fork nesdev-org/MesenCE) runs headless via proot Ubuntu 26.04 (glibc; Termux bionic cannot run the binary: missing ld-linux). .NET 8 via dotnet-install.sh (8.0.34, wrun/mesen2/dotnet, INVARIANT=1). SDL2 via apt. Portable mode via settings.json next to binary skips first-run wizard; testrunner then needs no X.
+- TestRunner CLI: Mesen --testrunner rom.nes script.lua --timeout=N --novideo --noaudio --enableStdOut; emu.stop(0) exits 0. Lua sandbox has NO io/os (nil); pads embedded as decimal-escape string chunks (mkoracle2.mjs pads.bin -> .lua). print() reaches stdout.
+- Input fix: settings.json must set Nes Port1/Port2 Type 6 (NesController); fresh defaults are Type None so getInput empty and setInput no-ops. Keys: a,b,select,start,up,down,left,right on ports 0,1. setInput in inputPolled, emu.read(addr, nesMemory) in endFrame.
+- Files: wrun/mesen2/ (Mesen, settings.json, rom.nes md5 98c8be4c, dotnet/, mkoracle.mjs, mkoracle2.mjs, pads1/2.bin, mo1.lua 70KB, mo2.lua 295KB, mtrace1.log, run_*.sh). Generated luas stay in wrun (do not commit 295KB blobs; generator script is the source).
+- Movie1 Mesen trace (23247f): spawn 6272 f=803 (jsnes 791, +12f boot phase), B7=2 f=18993 DD2->1 f=19001 B7=0 f=19113, teleport 5824/18304 f=19124, pause B7=4 f=21689 (=jsnes EXACT), end 10816/21120. Port 42f96ab: gate 19054, pause 21684, same end. Mesen==jsnes on movie1.
+- Movie2 (100185f) running in background (run_mo2.sh, timeout 3600, ~50fps under proot, ETA ~30min). Deciding test: does Mesen exit B7=4 pause on the f=13241 START tap and follow dungeons/bosses/Area2? jsnes never exits.
+- NEXT: collect mtrace2, diff vs jmovie2.log + port movie2; if Mesen exits pause, adopt Mesen trace as route oracle; retire jsnes as authority (keep files).
+
+## 2026-11-14 - MESEN MOVIE2 RESULT (pause never exits in Mesen either)
+- Full 100185f Mesen run DONE (mo2run.log -> mtrace2.log, 43 event lines + M-DONE, RC=0). Mesen == jsnes on EVERY event: spawn 6272 f=791, gates 1797/1805/1917 + 2911/2919/3031, Jason t=27 f=3910, boss t=28 f=8561 x=8250, B7=2 f=8705 DD255 lives 5->4 f=8713, CLEAR DD255->2 ~12672, teleport 6272 ~12795, B7=4 pause f=12810.
+- Pause-exit test: 37 START edges total, 36 after f=12000 (12810 entry, 13241, 13334, ... 100073). B7=4 from f=12810 to f=100184 with ZERO exceptions (awk numeric check, no B7!=4 line after 12810). t=3->27 at f=99806 with x drift 6119->7099 (same as jsnes). Lives stay 4.
+- CONCLUSION: the recording itself never leaves pause in cycle-accurate emulation. Blocker is the MOVIE, not jsnes. The described route (dungeons/subweapons/upgrades/Area1 boss/Area2/pause-glitch) is not reachable from these inputs: after f=13241 the movie is 87k frames of pause-spin. jsnes is exonerated; Mesen adopted as oracle (doorup/mtrace1.log, mtrace2.log, mkoracle2.mjs; generated mo1/mo2.lua stay in wrun/mesen2).
+- NEXT: need a movie that actually exits pause (new recording where unpause works, or find which state makes START exit: compare C55D spin vs NMI exit path). Ask user how they exited pause in their session (savestate? re-record?) or record a fresh short movie: enter pause + unpause, verify M-DONE trace shows B7 leaving 4.
+
+## 2026-11-14 - Pause-input removal run (user order) + why pause stuck (code-verified)
+- Removed ONLY the pause-entry START hold f=12810-12818 (pads2np.bin, bit3 cleared; all else identical incl 13241 tap). Mesen full-run in progress (run_mo2np.sh, setsid-detached, now past f=50000).
+- No-pause trace: CLEAR DD255->2 f=12672, teleport 6272 f=12794, pause B7=4 f=13241 (from the 13241 tap), tank drives DURING pause x 7260->15200 + room t=3->4, gate B7=2 f=15215 DD2->1 f=15223 B7=0 f=15335 teleport 6272 f=15346, Jason gameplay x=5568 t=27 f=17189, more gates (DD 1->0->255, lives 4->3->2), B7=4 again f=46987 (tank parked at spawn; later taps 60143+ will step it). Run plays through the game.
+- WHY pause stuck (prg7.s): LC411 (START edge + B6==0) can only D1EF(4) re-assert pause or toggle sound bit 5^=1 when C5&2; NO branch clears B7. Only B7 writers in disasm: D1EF(new value, transitions) + C326 area-reload clear-all. Pause handler C55D -> F833 (pause screen/sound/menu cursor) -> jmp C35E FULL per-frame logic: world keeps simulating (enemies, driving, gates). F833 waits START (LF872) then CE27 (5|=0x40) then waits sound-ack (LF881/CDD0/B6 ticks); B7 stays 4 throughout.
+- So B7=4 ends ONLY via a world transition (gate B7=2 / reload). Original movie: tank parked x~5800-6272, no gate reachable -> 36 START taps, zero B7!=4 lines in 87k frames -> stuck forever. Not a jsnes/Mesen bug, not an unpause bug: parked pause with no reachable transition cannot end. Removing the entry input lets the drive continue and exit via gate.
+- NEXT: let no-pause run finish (~25min), collect mtrace2np; compare vs port; then enf/bank coherence + frontend track still pending.
+
+## 2026-11-14 - No-pause run died at f=50000 (reaped), slim oracle relaunch
+- mo2np run reached f=50000 (66 lines saved to mtrace2np_part1.log) then the proot session was reaped (no error, process gone). Pattern: background proot sessions die after ~10-35min. Mitigation: slim oracle (3 emu.read/frame vs 7, audio off) + relaunch; speed test 8000f/153s = 52fps (NO gain: bottleneck is Mesen-under-proot itself, not Lua reads/audio).
+- Relaunched full no-pause as mo2npslim (run_mo2npslim.sh, setsid, timeout 3600). On completion splice part1 + part2 at f=50000. Speed idea for later: video render under proot may cap at ~60fps (limiter active despite MaximumSpeed?); not investigated (binary, no lever besides settings).
+
+## 2026-11-14 - No-pause full run COMPLETE (Mesen slim, 100185f, M-DONE)
+- Spliced trace: doorup/mtrace2np.log (79 lines: part1 f=0-50000 + part2 f=50001-100184). Route: pause13241 while driving -> gate15215 DD2->1 -> Jason play -> boss t=28 x=11618 f=24461 -> gate DD1->0 f=24605 -> teleport -> Jason/boss 27253-27753 gate DD0->255 lives4->3 -> CLEAR DD255->2 f=27889 -> teleport -> gate DD2->1 28877 -> teleport -> gate DD1->0 29959 -> teleport -> gate DD0->255 30880 lives3->2 -> B7=2 stuck to f=46824 -> CLEAR DD255->2 -> teleport -> pause f=46987 (tank parked at spawn) -> stuck to end (later START taps step it, same end drift t=27 f=99806 x->7569).
+- Pattern confirmed twice: pause while MOBILE resolves via gate transition; pause while PARKED (spawn, no reachable gate) sticks forever. Lives 4->2 (two death-CONTINUEs cleared by later START holds). No Area-2 markers seen (t max 28, DD cycled normally).
+- NEXT: port (native) should replay pads2np to confirm it follows the same route (validates port through gates/Jason/boss); then enf/bank coherence + frontend track.
+
+## 2026-11-14 - jsnes DEBUG ENGINE + PAD SWAPS (frontend cf5a3e9, APK 0.2.7)
+- User order: replays/extract suspect, Mesen GUI unrunnable here, port crashes shooting enemies (known
+  vec phantom family). Answer: jsnes IN the web app. Vendored jsnes 1.0.0 (src/vendor/jsnes.min.js, 94KB,
+  zero https:// lines so make-www passes). New JsnesHost (src/core/jsnes_host.js) implements the GameHost
+  surface: same 1B/frame pad log + makeMovie/parseMovie/replayMovie, so movies record on jsnes and replay
+  on EITHER engine (the cross-check the user asked for). RGBA bytes reuse VideoRenderer; hash is FNV-1a
+  over jsnes fb (engine-local). Audio bypasses APU voices: new PCM path (audio/pcm.js + pcm-worklet.js,
+  44100 resampled, debug only).
+- UI: engine select (WASM port/jsnes debug) + Swap A/B + Swap X/Y checkboxes (gamepad layer un-swap
+  before default mapping, live, persisted in bm-prefs-v1). Engine switch stops + respawns on next Start.
+- Tests: BM-JSNES-PASS (boot real ROM, 2999f, padlog exact, video non-blank, movie roundtrip +
+  replay-hash determinism), BM-MOVIE-PASS, BM-L1-PASS, BM-L5-PASS (incl. 4 new swap asserts; wasm hash
+  0xe46b2b8f unchanged). make-www 0.2.7 (45 entries). cordova build 50 tasks OK, APK 8238710B in
+  Downloads as BM-Web-cordova-debug.apk, apksigner V2 debug ok, jsnes+pcm+swaps verified inside.
+- NEXT: user records boss-2/pause stretch on jsnes engine in-app, sends .json movie; replay here under
+  both engines and diff pause behavior vs testrunner/Mesen oracles.
+
+== 2026-11-14 touch pad toggle + in-flow pad (0.2.8-dev) ==
+User: movie auto-record? touch on/off toggle? pad must sit BELOW game, page must scroll past it.
+Answer: movie ALWAYS records from boot (padLog one NES byte per frame); Movie button only exports it.
+Changes (frontend): prefs touch:true default persisted; index.html Touch pad checkbox + touchCtn below playCtn + 48px bottom spacer + help text notes auto-record; touch.js fixed overlay to static in-flow bar; app.js mounts into touchCtn, toggle unmount/remount, L5 scrolls pad into view for elementFromPoint roll test.
+Verify: L5 PASS, MOVIE PASS, L6 PASS, JSNES PASS; geom hook: canvas bottom 1511, pad top 1521, pad static, scrollH 1802 over 1457 viewport, toggle gone true back true. make-www ok. Cordova build running, log .packaging-logs/bm-cordova-touch.log.
+Done: APK 8239218 B in storage/downloads/BM-Web-cordova-debug.apk, commit 7779fe4 pushed to bm-frontend master.
+
+== 2026-11-14 Mesen-in-app pivot (user order: cancel rebuild noise, do the Mesen thing) ==
+Note: moviesave APK build had ALREADY finished clean (CORDOVA_BUILD_OK 18:28, 8239382 B in
+Downloads) before the cancel msg; committed as 20f7e50 and pushed. Nothing to cancel.
+User corrections: (1) app closed, that movie run is unrecoverable (RAM-only padLog); replay needed.
+(2) jsnes not accurate enough: pause exits on hw/Mesen, stuck in jsnes+port (36 START taps, 0 exits).
+Recon: libretro/Mesen (Mesen1+x, fork) has Libretro/Makefile with platform=emscripten target
+(TARGET mesen_libretro_emscripten.bc) -> core compiles to wasm, buildbot does it routinely.
+No emcc/emsdk on device. 14G free. Plan: install emsdk (ARM64 Termux support TBD empirically),
+shallow-clone libretro/mesen, emmake the emscripten target, write minimal JS libretro frontend
+(frame step + input poll + video/audio callbacks + serialize), wire as third engine next to
+wasm/jsnes, re-run oracle comparisons (Mesen2 headless stays the arbiter).
+
+== Mesen wasm build RUNNING ==
+emsdk installed (EMSDK_OS=linux bypass for Termux-Android python; arm64 artifacts exist).
+glibc-linked emsdk binaries do NOT run on Bionic: full toolchain runs under proot Ubuntu
+(clang 24 + node 24 verified). make installed in proot (host g++ unneeded).
+libretro/mesen --depth 1 cloned (0102910, 691 files). emmake make platform=emscripten -j2
+compiling NOW in proot bg (log .packaging-logs/mesen-build.log). Next: link wasm, write
+minimal JS libretro frontend (frame step/input poll/video+audio/serialize), 3rd engine option.
+
+== 2026-11-15 Mesen-in-wasm DONE (oracle: 34/34 START taps exit B7=4 pause) ==
+Full movie2 pads (sess wrun padsfull2.bin, 100185f) replayed under Mesen-in-wasm headless
+(work/mesen-test/oracle.html): pause video-hash 7f4c9996 from f=12810, 34 START taps, ALL 34
+exit the pause (firstexit f=12813), endhash 1ad41d3c, 818s. jsnes/port stay stuck (0/36).
+Mesen is now the third in-app engine ("Mesen (accurate)"): src/core/mesen/{mesen.js,mesen.wasm}
+(2.3MB, ships via make-www), src/core/mesen_host.js (GameHost surface: spawn/go/step/reset/
+save/load + RGBA video + 44100 PCM drain + FNV hash + padlog; save/load = pad-log replay),
+wiring in index.html (glue script + engine option), src/app.js (import/instance/pcm-path/
+3-way select/BM-MESEN-PASS self-test), src/ui/prefs.js (ENGINES += mesen).
+Build lessons: (1) core IGNORES retro_game_info.data unless frontend answers
+GET_GAME_INFO_EXT=66 (silent boot=false); (2) retro_init() MUST precede retro_set_* (core
+derefs Console in setters; null on wasm loses callbacks silently: 3000 runs vids=0 audf=0);
+(3) HEAPU16/HEAP16 need explicit EXPORTED_RUNTIME_METHODS. Link:
+work/mesen-link.sh (proot ubuntu, em++ -O3 -flto, 105 .o, INITIAL_MEMORY=128M).
+Smoke: work/mesen-test/smoke.html MESEN-SMOKE-PASS hash=48115103 det+bootdet. Battery:
+BM-L2/JSNES/MOVIE/L6/MESEN all PASS. serve.js has /pads2.bin TEST-ONLY alias for oracle runs.
+Workspace sources of truth: scratch/mesen-{frontend.cpp,smoke.html,oracle.html,host.js,
+wire.py,wire2.py,servealias.py}. APK 0.2.9 (www 49 entries/6.3MB) build log
+~/.packaging-logs/bm-cordova-mesen.log -> Downloads/BM-Web-cordova-debug.apk.
+NEXT: commit+push (message: mesen accurate engine 0.2.9), user playtests feel; pause-glitch
+route work uses Mesen as reference (jsnes/port B7=4 exit still broken).
+
+APK UPDATE: 0.2.9 build died once mid-way (whole gradle tree vanished at writeDebugSigningConfigVersions, no error; re-ran only 'cordova build android --debug' in dist/cordova -> BUILD SUCCESSFUL in 1m32s, build2.log). APK in Downloads/BM-Web-cordova-debug.apk 9003519 B sha256 ae7bcb35... (was 8239382). Verified: assets/www contains index.html, src/app.js, src/core/mesen/{mesen.js,mesen.wasm}, src/core/mesen_host.js. Source commit 3ee6da2 pushed.
+
+== 2026-11-15 CORRECTION: B7=4 is side-view MODE, not the pause flag ==
+User asked if the movie2 replay ends with Jason in Area 2 + 2 bosses. Verified with node-chunked
+accurate replay (7x10-15k chunks via savestate chaining, bit-identical to browser runs: same
+endhash 1ad41d3c): END f=100184 B7=4 DD=2 t=27 x=7099 y=15232, screen = side-view tank gameplay
+(red sky/mountains, ladder, enemy sprite). Findings: (1) B7 is MODE (0=overhead,2=boss,4=sideview),
+NOT pause — "B7=4 pause" label was correlation (stuck pause happened in sideview). (2) Pause is
+TWO-LEVEL: subscreen open at 12900+40000 (screenshots), but at 70000 screen shows gameplay while
+logic frozen + movement pads (65/129/128) ignored, x pinned 5831 — a START dismissed the menu
+WITHOUT unpausing. Full unpause only ~99600-100000 (x 5975->7099, t 3->27). So 34/34 hash claim
+was a flawed baseline (menu animates); truth subtler, old "never exits" still refuted (new area
+reached). (3) Two pre-pause boss kills verified: t=4 boss DD 2->1 (1805), 1->0 (2919), exits
+1917/3031; t=28 boss 255HP from 8705, player death lives 5->4 at 8713, DD->2 at 12672, exit 12783,
+warp to start room. End room t=27 = second area block (t=27/28) after Area-2 boss = "Area 2" if
+t=3/4 is Area 1. (4) "Jason": end visual is the TANK side-view, not Jason on foot (overhead B7=0
+Jason segments exist mid-run; final frame is Sophia + enemy). Purple figure = enemy sprite.
+Files: work/mc-h0..6.bin (hashes), mc-s0..6.bin (states), px-40000/70000.ppm+png, mesen-{chunk,
+scan,probe,probe2,px,analyze}.cjs, mesen-oracle-node.cjs. B7/DD/t/x/y map: ram[0xB7/0xDD/0x400/
+0x402/0x404] (from port bm_movie2.c).
+
+== 2026-11-15 jsnes stripped (user order: useless) ==
+Deleted src/vendor/jsnes.min.js + src/core/jsnes_host.js; app.js two engines
+(wasm/Mesen): select, prefs ENGINES=[wasm,mesen], PCM routing, headless test
+(jsnes self-test + BM-JSNES titles gone); old jsnes prefs fall back to wasm.
+Comments scrubbed in pcm/worklet, renderer, movie, mesen_host, bm_api.c.
+make-www 0.2.9 MAKE_WWW_OK (www 46 entries / 6191583 B). Zero jsnes refs in
+src/index/tools. NEXT: commit+push, APK rebuild, then resume port movie2
+pause-exit conformance (padsfull2 100185f vs Mesen oracle).
+
+APK rebuilt for jsnes-strip (BUILD SUCCESSFUL 44s in dist/cordova):
+app-debug.apk 8975308 B (was 9003519), in Downloads as BM-Web-cordova-debug.apk,
+zero jsnes entries inside, mesen.wasm + mesen_host present. Frontend f82a47a pushed.
+Port movie2 conformance re-launched: ~/wrun/port_build2/nat_movie2_full on padsfull2.bin
+-> movie2full_b.log (bg pid 29775, self-exits f>100200). NEXT: diff B7/DD/t/x/y vs
+Mesen oracle states, fix port pause-exit (START edge must clear underlying pause).
+
+== 2026-11-15 wp31 DONE: movie2 full 100185f completes, port == Mesen ==
+Port (pre-fix) SIGTRAPed at f~90300/99600 in b7_vec_007A default: missing vec
+9BAA (bank 6, JMP 9BB1 trampoline, twin of lifted 9BAD). Fix = wp31
+(recomp 2d196be: vec007A.txt +9BAA, manual_movie1/{b6i.snip,lift_b6i.c,wp31.py},
+relift.sh; gen off+enf; gcc clean, traps stay 7). Native port full run: 0 traps,
+end f=100200 B7=4 DD=2 t=27 x=7099 y=15232 = Mesen oracle EXACT (mc-h6 hash
+match re-verified). Checkpoint diffs all match: gates 1793/1801/1913 +
+2906/2914/3026 (Mesen 1797/1805/1917 + 2911/2919/3031, known -4..-7f boot
+shift), boss 8699/8707 (Mesen 8705/8713), CLEAR 12666 (Mesen 12672), exit
+12777 (Mesen 12783), pause 12803 x=6272 y=14764 (Mesen 12810 EXACT), pause
+x-drift 39900-40200 x=5864 (Mesen 40000 EXACT), 70200 x=5831 (Mesen 70000
+EXACT), 98500-98700 x=6023 both, 99000 x=6503 both, 99600 x=5975 both,
+unpause t=3->27 ~99806, 99900 x=7054 both, end EXACT. One transient: f=99300
+port x=5975 vs Mesen 6003 (28px, reconverges by 99600; pause-spin butterfly
+class, same as movie1 +/-100px finding). Frontend: ENGINE_PIN 2d196be,
+wasm 3709259 B rebuilt, playtest 11/11 fails=0, make-www 0.2.10 (46 entries),
+APK 8982936 B in Downloads, zero jsnes, pushed 6ba21a4.
+UB WATCH (pre-fix anomaly, now benign): pre-fix -O1 vs -O1 -g builds trapped
+at different frames (90300 vs 99600) with identical printed states; post-fix
+-O1 vs -g WR7A histories byte-identical (24,318,164 B) + N-logs identical.
+Suspect stale-stack read on the vec path; masked by the fix, not root-caused.
+Reopen if a future input diverges: rebuild nat_g/nat_ub pair (port_build2)
+and diff WR7A histories.
+
+## 2026-11-15 - FULL-LIFT DECISION (user directive) + 0.2.14 shipped
+- User: stop playtesting a quarter-lifted port; lift EVERYTHING + data out (ROM-less boot) BEFORE more testing.
+- Full inventory: 33,732 code bytes (b0:337 b1:3 b2:56 b3:80 b4:8720 b5:1354 b6:10452 b7:12730), rest is classified ByteTable data. Lifted 2732 (b0:20 b4:637 b5:96 b6:929 b7:1050); banks 1-3 zero (dead: b1 jmp-to-data, b2/b3 BF53 dead variants calling carved JAM/data, zero callers).
+- Blocker verdicts: bank4 fixed-helper JSRs ($C0C0/$C024/$C015) already jump-threaded to lifted targets; DEC2 window calls threaded to b5 trampolines; only RAM trampolines remain (C3CF JSR $0000; FDA5/FDF4 JSR $2020/$202F dead, zero callers). survey.py SUP fixed (it flagged lifter-supported sed/plp/cld). lift.py: +sed, +DOP($14/$34 fuse, +4c), +KIL (named bm_trap stub, post-KIL dead-skip), gap values recorded, all other gaps fail loud. Bank0 dark singles/data, b5 clusters = data (traps stay honest); b4 B2C5 already lifted; b5 B2C5 data.
+- 0.2.14 SHIPPED: dead bank4 80C9 group lifted (DOP+KIL) via 9F5D-style splice (manual_80C9/ recipe saved); traps 7+default. wasm 3711208B, playtest 11/11, test_game K=600 PASS. APK 8989229B sha d701ab6c (staged Downloads). recomp 2e20bac, frontend 36da810.
+- Next: RAM-trampoline payloads (Phase B oracle), data extraction + ROM-less boot (Phase C), full-movie parity (Phase D).
+
+## 2026-11-15 - Phase B CLOSED: RAM trampolines are DEAD (no payload to capture)
+- Tracer rebuilt (mmc_ctrl decl fix, 600f bit-identical 5815190 insns EC70) + ZP-watch + edge runs (1500f, Start tape).
+- CA86 ($7A)->ZP 6-byte copy runs every ~3f but installs a DATA pointer (used via ($00),y), never executed.
+- Only JSR $0000 in ROM (C3CF) is provably dead: BIT $E6E1 ($01) forces beq-taken; zero edge hits. FDA5/FDF4/FB10: zero callers + zero hits. b7_L0000 stub stays as divergence alarm. Stale nms.txt L0000/C35E hits predate static completion (all now lifted).
+- Phase C scoped: frontend build embeds PRG+CHR (256KB) as generated C data (repos stay ROM-clean); drop ROM picker. Phase D: full-movie parity vs Mesen.
+- recomp b36e47a, frontend 1ece23e (ENGINE_PIN sync, engine unchanged from 0.2.14).
+
+## 2026-11-15 - Phase C COMPLETE: ROM-less boot (0.2.15 SHIPPED)
+- Default ROM ships IN the bundle: tools/embed_default_rom.py validates dev ROM (mapper1 8+16, crc32=bc300047) -> dist/www/data/default.nes (build artifact, repos stay ROM-clean). L2 fallback now fetches data/default.nes (was testrom.nes dev alias); serve.js mirrors alias for desktop dev; picker stays for overrides; IDB pack cache unchanged.
+- 0.2.15 APK 9153298B sha ec8192aa staged in Downloads. Verified: PACKAGING 0.2.15, wasm 3711208, default.nes present, index identical, 0 missing. frontend 582cac5 (engine unchanged).
+- NOTE: cordova-build.sh parent died on tool-timeout but Gradle child finished (build1.log BUILD SUCCESSFUL); artifacts/copy done manually. For long builds prefer: launch script-tagged run and poll build1.log, then verify/stage manually.
+- Next: Phase D full-movie parity vs Mesen (tracer tape cap raise for 100K movies) -> playtest -> ship. Full-regen note stands.
+
+## 2026-11-16 - 0.2.15 ROM bundling REVERTED: picker-only (0.2.16 SHIPPED)
+- User correction (binding): NO ROM ships in the app, ever (copyrighted game). Users supply their own ROM via the file picker. 0.2.15's default.nes bundling removed in full.
+- frontend efe5e9b: (1) cordova-build.sh no longer embeds anything (4 lines gone); tools/embed_default_rom.py deleted; (2) src/app.js l2ensurePack() is picker-only (cached IDB pack or "no-rom: use the picker" error, no fetch); new l2ensurePackForTest() (localhost-only /testrom.nes fallback) used ONLY by headless self-tests (L2/L3/L4/L5/L6save/movie/mesen); shellStart/shellReset/bootL2 stay picker-only; (3) serve.js /data/default.nes alias removed (/testrom.nes localhost dev alias kept, never ships).
+- Verified: make-www 0.2.16 (47 entries, CLEAN-NO-DEFAULT, wasm 3711208 unchanged, saveMovie+BMApk x4); headless L2 PASS on localhost via testrom alias; picker proof on empty IDB: bootL2 -> "no-rom: use the picker..." with zero default.nes console refs; /data/default.nes 404, /testrom.nes 200 NES magic; node test_game K=40 PASS + playtest 11/11 PASS (engine untouched).
+- 0.2.16 APK 8989621B sha c199e925e2ce1d92468cb7873b91a8abaefd37416433dc127b63c0d7919dc642 staged in Downloads. Verified: assets identical to www (cordova shims only), NO .nes + NO www/data dir in APK, bridge anchors present. Engine = 0.2.14/0.2.15 (recomp b36e47a content).
+- Process note: rm -rf cleanup deleted tracked android/ scaffold (my error: bare 'android' in rm args); restored via git reset + checkout before commit. Never rm bare 'android' again; clean only dist/cordova + dist/www/data.
+- Next: Phase D full-movie parity vs Mesen, then playtest, then ship.
