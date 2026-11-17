@@ -35,6 +35,34 @@ Toolchain (device-wide Termrix apt): cc65 2.19-1 (da65/ca65/ld65 report V2.18), 
 
 House rules: keep work/ to the ROM plus frontend run artifacts; guard.sh preflight before every engine/frontend session; user approval for any single write over 100MB; no silent background jobs (every run started and killed explicitly).
 
+## 2026-11-17 - fork7 f7332 OPEN (NMI ruled OUT, timing ruled OUT; pause/erase logic bug)
+- Movie pads 7329-7337 START held (0x08); fork BAD f7332 k=5 nd=25 (300:13->6 301:23->24 302:2->9e 303:f6->28 304:f6->29 + sprites 651-65f 720-721 72d). Runs 7332-7638 len307 in probe-rise vs Mesen (totalbad 1002).
+- NMI log (probe_f7, walls 7320-7350): FIRE 7320-7340 (r2000 90), SUPPRESS 7341-7342 (r2000 10, sites E986/E98A = pause disables NMI), WR2000-rise FIRE at 7342 (rise fix works), FIRE 7343+ (r2000 B0). NMI fine through fork; NOT NMI-swallow.
+- T log: f7329/f7332 path EB7E-LEB98-LEB9F-E697-EBA9-LEBB0; f7330/f7331 path EB7E-LEB98-EC51-LE63C-DEEB erase loop LDEED/LDEF7 (clears 0370,X 07->00 via LBFE8). Erase itself matches (0370 not in BAD).
+- Ruled OUT: frame tweaks 17/33/100/500cy at f7331 (same k=5 nd=25); site tweaks 33cy at LDEED f7331 + LEB9F f7332 (same). Need logic root-cause: E697 vs EC51 pathselect (LEB98/LEB9F branch flag), 0300-0304 writers (prg7.s STA 0300,X x5 + LE7D4; lifted WR 0300+X), pause state machine. Next: STROBE/FRAME around 7329 edge, 0300 writer T-trace, compare pause flag vs Mesen.
+- Artifacts (session HOME ~/wrun/, work/probe/ gitignored): pgame_f7.c + probe_main_f7.c + probe_f7 (log ranges 7320-7345), wr_f7.log (15MB, STROBE+NMI+T), sn_f7.bin/sn_tw*.bin/sn_s*.bin, sn7332.bin. Rebuild: cp pgame_clean.c pgame_f7.c + sed ranges, cp probe_main_post.c probe_main_f7.c + sed include/log/FRAME, gcc -O0.
+- SHIPPED 0.2.43 unaffected (fork1-4d logic exact, full-movie trap-free); fork7 is pause-tail only (last 307 frames of this movie).
+
+## 2026-11-17 - fork1-4d PORTED, 0.2.43 SHIPPED (recomp a5181c5, frontend 89c48ee, APK staged)
+- Recomp a5181c5: wp_wpfork1_4.py + forkfix_fns.c.inc (910 lines, 47 bodies, 0 dups) ports probe fork1 (888C f3235), fork2 (vec-bank f3692), fork3 (B70C/B70F f4212), fork3b (B719/B71C+C02D/C045/C04E f4213), fork4 (9488 f4360), fork4b (9398 f4481), thunk batch f4771, fork4c (B446/B449 f6672), fork4d (B44F/B452/B4A9 f6673) to OFF+ENF (OFF ships; ENF skips uw + B047, uses uw_abort). Also lift.py clv, ADDRMAP/PROV/vec B70F, trace tape 8192, manual_B70F. gcc -O0 clean both. musttail 1358+2606 leftover 0 after B047 plain-return fix.
+- Frontend 89c48ee: ENGINE_PIN a5181c5, wasm 4566836 (bm_pad_wall export), bm_api ppu_openbus init + pad_wall, host padWall accessor, app live-W feed (pads[W+1] when wasm + movie.engine != wasm; old idx for wasm-recorded/saves/mesen). test_game K40 PASS, playtest 11/11 fails=0.
+- Gates: wasm-effPad vs probe-post CLEAN f0-7638 totalbad 0. Probe-rise vs Mesen totalbad 1002 (155-612, 2736-2790 sprite-staging, 7064-7068 allowed, 7332-7638 fork7, 6811-7329 otherwise clean). make-www 0.2.43, page.zip 907409B c58938b5, APK 8966205B 35532bd6 staged in Downloads (wasm 4566836 inside, zero .c/.nes, apksigner V2 ok, bridge saveMovie+saveFile in classes5.dex).
+- NEXT: fork7 f7331 (NMI-swallow + Start 7333-7337, site-triggered tweak past erasing wait).
+
+## 2026-11-17 — cross-engine 7638-movie desync hunt (probe, OPEN)
+Movie: frontend/work/movie.b64 (7638 pads) vs work/probe/mram7638.bin (7639 Mesen walls). Probe: work/probe/pgame_clean.c + probe_main_trans.c, gcc -O0, run with `ulimit -s unlimited` (host-stack workaround until F04F-cycle musttail lands). Compare masked (skip 000-2FF + B6): 23 stack bytes ($100-$1FF lift gap) always differ, else lock.
+FIXED (probe-only so far, NOT yet in frontend/tools/patch_vendor.py):
+- Fork1 f3235 (Select edge): bank6 888C pla,pla+jsr+rts unwinds past L943E-tail. Fix: uw_888C flag (set b6_L88E3, check+return in b6_L943E skipping S+=2/tail). Verified 3235/36 lock.
+- Fork2 f3692 (vec-bank): b7_vec_007A routed $A74B/$A74E/$8A69/$938E/$A76A/$A76D/$A237/$A23A/$A24D/$A250 to wrong bank. Fix: swbank==prg[N] guards + 10 hand lifts. Verified 3695-97 lock; DTW 0..4280 clean (4 Mesen lag-dup skips, ~234 transient 1f PPU-staging flickers).
+- Fork3 f4212 (tick-matched, nd=308): vec $B70F dispatched with swbank=prg[4] but case routed b6_entry_B70F (mid-instruction EOR $2B20). Bank4 $B70F = LDA#$0A/JSR$B2B4/LDA#$00/STA$50/RTS (twin of base $B70C JMP $B718). Fix: b4_LB70C (JMP+RTS) + b4_LB70F lifts, guarded cases (+ new $B70C case, was trap). Verified 4212/13 lock.
+- Fork3b f4213 trap vec=$B71C bank=4: bank4 $B71C = LDA#$80/STA$42/LDA#$80/STA$43/LDA$50/BNE../JSR$C045/E0ED/../JSR$C04E/E0FA/../JSR$C02D/E083 block (twin of base $B719 JMP $B747). C0xx are fixed-bank trampolines (JMP E0ED/E0FA/E083). Fix: b7_LC02D/LC045/LC04E trampoline lifts (canonical: nmi,nmi,cycles3,tail) + b4_LB719 (JMP $B747) + b4_LB71C lifts, guarded cases. Reached 4481.
+- Fork4 f4360 (tick-matched, nd=18->300, stack $100-104 + sprite $218-22F/$402-409/$618-62F): bank4 9488 `pla,pla,jmp L941E` unwinds past L93FE-tail (same class as 888C). Port ran tail (spurious 2nd L941E pop). Same-frame VEC (8C3B+B71Cx2, bank4) all correct; pre-state clean. Fix (888C pattern): uw_9488 flag (set b4_entry_9488 top), check+return (skip S+=2+tail) after BOTH jsr-944C sites in b4_L93FE (944C's 3 tails to 9488 are pure; only 93FE calls 944C). S-math verified +7 both sides. Latent twins noted, NOT fixed: L9434 (callers L94E0/L9549-tail), LA100 (caller LA0A3) - same shape, never fired in 0..4366 (would have forked if hit with visible tail); fix on fire.
+- Fork4b f4481 trap vec=$9398 bank=4: bank4 $9398 = DEC$51/BMI93BA/LDA#$18x2/STA40/41/JSR$C0FF/BNE93BA/.../JMP$C063 (twin of base $9395 JMP $939C); 93BA=JMP$C114. Fix: b4_L9398 lift + guarded case (bank6 $9398 is mid-code CMP, trap correct). Reached 4500 clean.
+Status 03:55: 0..4500 DTW-locked except known-transient: 3f runs (733,4196), 55f run 2736-2790 (sprite-staging nd<=25, heals by 2791; PPU-stub tech debt, same family as pre-existing flicker bin 2500-2999), ~120x1f flickers (nd<=6).
++ fork4c f6672 trap vec= bank=4: twin base (JMP=RTS)/alt (LDA#5/JSR/RTS). Fix: b4_LB446+b4_LB449 + guarded cases. Reached 6673.
++ fork4d f6673 trap vec= bank=4: base (JMP)/alt  big routine (~130B: STA42/43, JSR C04B/E139-wrapper, C14D, C20A, C027, B243, C015/D37D-wrapper, C054/E152-wrapper, C03F, B264, C018, C1B3, AND/BNE/BEQ chain, STA0400X, B4A9-prologue, JSR C0FF/C138/C0A2, AND-fan, JMP C063/C17A, RTS). Fix: b7_LC015/LC054/LC04B wrappers + b4_LB44F/LB452/LB4A9 + guarded cases.
+NEXT: full-7638 probe run (snaps_TB7638.bin, VEC census ungated, T/WR/RD/BANK gates 4358-4362) in progress 03:5x; on NEEDLIFT: decode twin (base/+3, bank bytes), hand-lift, guard, rebuild, rerun. Then: port hooks 4-9 to patch_vendor.py, musttail F04F-cycle (L F04B/LF058/LF065/LF073/LF0E8/.../LF11E/LF0AE/LB9F7-style tail chain), rebuild wasm, headless gates, page+APK, README/SPEC.
+
 ## 2026-11-13 — repos synced (all pushed)
 - disasm 45d5626 (pushed +9: vec seeds 8BE2/9347/938B/9395/938E/8FC0/9FB7/9A8B/9BD8).
 - recomp 114dbf8 (pushed +10: 9 vec-missing lifts, OFF+ENF regen, gcc -O0 clean).
@@ -525,3 +553,46 @@ and diff WR7A histories.
 - 0.2.17 APK 8989801B sha f014e1df staged in Downloads. Verified: assets identical to www, fix present in assets, 0 .nes + no www/data dir, bridge anchors present, wasm 3711208 unchanged.
 - Build flake note: foreground execR returned EMPTY mid-Gradle and the tool-timeout killed the whole process group (build1.log stopped mid-tasks, no APK). Relaunched detached (setsid+nohup, log to ~/wrun) + 100s polls -> BUILD SUCCESSFUL. When foreground exec goes empty, assume the group died and relaunch detached.
 - OPEN: user's "step not reached" = almost certainly wasm "step err unreachable" (builtin_trap) on free-play paths outside the traced corpus, most likely the vec007A dispatcher default (unobserved runtime vector). Auto-trap should have saved bmbug JSON to Downloads, but NONE present -> need the exact log line ("step err ...", "bugreport f=... trap=... val=...") or a fresh Report-tap bmbug to name the trap. No code changed for this yet; the trap-report loop (play -> trap -> vec+=entry -> regen) is the mechanism.
+
+## 2026-11-16 - 0.2.18 SHIPPED (frontend 8c47899; APK 8997477B staged)
+- Replay/savestate system per user spec + named vec007A-unmapped trap + replay-anchored v2 saves (wasm) + Mesen true snapshots + movie v2. See CHANGELOG head for full detail.
+- Validation: UTEST/L2/MESEN/MOVIE/REPLAY/L6/L3 PASS; L5 PASS x2 (golden e46b2b8f on new wasm); L4 PASS; node K40 + playtest 11/11 PASS.
+- L4/L5 flake notes: Chrome fails to start under memory pressure (session-not-created / instance-exited); EADDRINUSE means a held-over serve.js (kill by PID, never pkill -f with the script name in your own command line). Clean env + fresh profiles pass.
+- Next: user free-play trap identity (TRAP line or bmbug) -> vec+=entry -> regen -> rebuild; then Phase D full-movie parity vs Mesen.
+## 2026-11-16 - 0.2.19 SHIPPED (frontend 08d24a5; APK 8998709B staged)
+- User 0.2.18 report: 3 free-play traps (9C3B f=4465, 9C3B f=2091, A74E f=3864) + dead Movie download + Mesen low-pitch/distortion + Mesen R/B swap + dead video-record save. All 5 addressed.
+- Engine: 9C3B = LDA $9D73,X in L9C23 tail (disasm eded331 ROM-PARITY-OK); vec007A.txt bank4 += 9C3B(x2 paths)/A74E(case only); lift.py dead-gap rule (skip after jmp/rts/rti). Combined-only splice via tools/lift/manual_9C3B/wp32.py+wp32b.py; bank7t stale by precedent. recomp 74ad168, ENGINE_PIN, game.wasm 3711664B. Node K40 3/3 + playtest 11/11 fails=0 on shipped wasm.
+- Frontend d6b25d9: named BMApkBridge (public String saveMovie) + apkSave status plumbing + honest logs + boot detection (report.js await fix included); mesen_host.js R/B fix ((px>>16)&255 R). mesen.js 63654 + mesen.wasm 2358403 rebuilt with SetMasterVolume 1.0 (was upstream 10.0 = 10x clip). Probe: 1500f peak 0.043 clip 0%, 249-281fps headless (core not slow; device pitch = playback path). New tools/mesen_probe.mjs + mesen_shot.mjs.
+- make-www 0.2.19 (47 entries). Cordova build detached: 50 tasks, BUILD SUCCESSFUL. APK verified: zero .nes (coroutines FPs only), game.wasm 3711664 + mesen.wasm 2358403 + PACKAGING 0.2.19 inside, BMApkBridge anchors present. Cleanup commit 08d24a5 (dropped committed pycache, .gitignore *.pyc).
+- Flake notes: (a) execR mangles double-quotes/backslashes - use quoted-heredoc script files for multi-line shell; (b) grep on minified mesen.js floods output - use head -c or -o; (c) browser L-suite needs chromedriver (absent) - node K40/playtest + mesen_probe are the headless gates; (d) work/_l5node.mjs is stale (bm_is_spin gone), do not use.
+- Next: user installs 0.2.19 (uninstall old first - debug-key change stands), free-play validates 3 traps; fresh TRAP line/bmbug names next vector; Mesen START/input + pitch check on device; then Phase D full-movie parity vs Mesen.
+## 2026-11-16 - 0.2.20 SHIPPED (frontend 370130e; APK 8999317B staged)
+- User: core fine, Mesen audio too slow. Cause: 1 emu step per rAF, no catch-up; any slow rAF slowed the game + starved audio. Fix: wall-clock catch-up cap 4 (app.js shellLoop + shellLastT reset on start), PcmPlayer totalOut/t0 + fifo/fifoSec stats, fmtStatus shows pcm buffer on mesen engine.
+- Verified: node --check x3, catch-up math sim (60/120 exact, 30/20 near-exact), make-www 0.2.20 (47 entries), cordova OK, APK verified (PACKAGING 0.2.20, fix present in assets, zero .nes). Engine untouched.
+- Ask user: fps + pcm numbers from status line while playing Mesen engine.
+- Next: user free-play validation (3 traps + audio pitch); Phase D parity.
+## 2026-11-16 - 0.2.21 SHIPPED (frontend d949351; engine 747fcfc; APK 8999297B staged)
+- Reverted bogus 9C3B + 9F5D vec entries (recomp de0b41e, disasm 2fcb2f1). A74E kept (legitimate). Dispatcher model verified sound (vec positions are code/trampolines).
+- Verified: gcc clean, K40 3/3, playtest 11/11, APK (0.2.21, wasm 3709907, 0 .nes).
+- Open: missing-enemy root cause needs user bmbug from the spot. Audit backlog per contract test. movie1 replay harness location unknown (dead session-home) - re-establish before touching movie1 47.
+
+## PAGE PARITY (binding, user 2026-11-16)
+- Device frontend/dist/www is CANONICAL. Generator src/bm is a GENERATED MIRROR. Never hand-edit the mirror, never diverge the page.
+- After ANY dist/www change: run frontend/tools/mk-page-zip.py (asserts fail loud on drift), upload dist/page.zip, hand URL to page session: unzip to src/bm, verify MANIFEST.json, page_refresh, BM.stats check.
+- Root index.html/main.pjs/src/README.md are stable glue (BM_BASE src/bm/). Touch only if asset paths change.
+- Last sync: rev 86ef3bc, page.zip 291773B sha c9653f56, 33 files, verified in-page 2026-11-16.
+
+## 0.2.26 device-side 2026-11-16 (frontend 5d8386c, engine wasm unchanged 3709907, APK 9008833B sha 3b61e43e staged in Downloads)
+User tapped Stop and got no dialog. Causes: main Stop discarded the take silently (only Record re-tap saved); picker-bridge failures had no fallback; btoa could throw on big movies; anchor downloads die silently in the APK WebView. Fix: Stop and Reset finalize the active take through the save dialog first; instant tap feedback; picker failure falls back to named Downloads save; FileReader dataURL replaces btoa; anchor path in-app routes to saveFile; Record relabels Stop+Save while recording; bridge line adds saveDlg flag. www rebuilt 0.2.26 (PACKAGING git 5d8386c), CORDOVA_BUILD_OK, APK verified by unzip. Mirror synced rev 5d8386c (page.zip 295810B sha 90301889...), page live 0.2.26 error-free.
+
+
+## 0.2.27 device-side 2026-11-16 (frontend 9b09c16, engine wasm unchanged 3709907, APK 9009041B sha cf2f26a9 staged in Downloads)
+User was on the record-stop path and still got no dialog; also called out the three-stop-buttons mess. Truth: main Stop discarded takes AND R Stop ignored an active recording entirely. Fix: R Stop finalizes the take through the save dialog first (same as Stop/Reset/Record-toggle); transport errors now Toast visibly; recbtn label resets after stop-path finalize. Build needed GRADLE_OPTS single-use-daemon (box OOM killed two attempts). www 0.2.27, CORDOVA_BUILD_OK, APK verified by unzip. Mirror synced rev 9b09c16 (page.zip 295900B), page live 0.2.27 error-free.
+
+
+## 0.2.28 device-side 2026-11-16 (frontend d5cc927, engine wasm unchanged 3709907, APK 9013929B sha 074dabf6 staged in Downloads)
+User demanded name-dialog plus chosen-folder, exactly. New design: one-time system folder pick (remembered per install, Folder button to change) plus name dialog per save written straight into that folder. Fallbacks: SAF picker, silent Downloads save, in-page prompt. Activity-dead guards, rc codes, Java Log.w tracing. Name dialog tested in-page (renders, Save resolves, Cancel nulls). www 0.2.28, CORDOVA_BUILD_OK, APK verified by unzip. Mirror synced rev d5cc927 (page.zip 296646B), page live 0.2.28 error-free.
+
+
+## 0.2.29 device-side 2026-11-16 (frontend 61df473, engine wasm unchanged 3709907, APK 9014305B sha 3c6c3739 staged in Downloads, versionName 0.2.29 code 81)
+Bridge class is now public in its own BMApkBridge.java (package-private was hiding every method on current Android). apkVersion stamped from PACKAGING.json, config version stamped per build, ticker shows APK/browser identity, Folder messaging surface-aware. Three failed builds along the way (filename rule, duplicate class, missing import). www 0.2.29, CORDOVA_BUILD_OK, APK verified (dex + aapt 0.2.29/81). Mirror rev 61df473 (page.zip 296833B), page live 0.2.29.
