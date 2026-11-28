@@ -9,3 +9,8 @@ work/
 disasm/
 recomp/
 frontend/
+fq-disasm/
+fq-recomp/
+jts-disasm/
+jts-recomp/
+scratch/
