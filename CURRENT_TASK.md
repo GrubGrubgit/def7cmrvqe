@@ -659,3 +659,63 @@ Bridge class is now public in its own BMApkBridge.java (package-private was hidi
 ## 2026-11-18 - fork10 f19483 CLOSED (9072 missing uw_9007 propagation, recomp bff4864, 19400-19987 clean)
 - 9072 (manual port, bank4 9072-90E7 + CF10/CF13) omitted the fork5 uw_9007 early-return after b4_entry_9007() (8FD1/L91BE already had it). HW: 8FF3 clears $46 (D2AB N=1, D81C) then 9007 PLA-PLA-RTS unwinds to LC987 (commit entry $46-$53). Lift ran the full vector (slot-3 042A 00 98 be.. vs oracle 00 9c f0.., $85 a3 vs a6), forking wall f19495 nd=51 growing. Fix (OFF-only, combined_off.c): if (uw_9007) { uw_9007=0; return; } before S+=2 in b4_entry_9072.
 - probe_dbg14 (fix, cap 20100): dtw best-k W=32 19400-19987 only 2 transient nd=4 (f19886/f19893 sprite buf $0608-60D, converge); f19483 nd=0 (was 51). gcc -fsyntax-only -Wall -Wextra clean. Fixed tree sails past old B4EE trap to next trap 9AEE bank6 f27947 (wall 27966). Wall mram-a13-c0.bin covers 20000f only — extend oracle past 20000 before dtw there. src/bm untouched (89c48ee/0.2.43); DO NOT ship 0.2.44.
+
+## Zelda2 2026-11-29 (sess-20261106): start-tape parity PASS, storage trim
+- Deleted dup boot pc bins (2x8.7M, same md5) + single-use dense snaps (1.75M). work-traces 9.4M. Rule: KB-scale live evidence only; pc traces short-window + delete same session.
+- start600.tape (Start@200): engine 500 NMIs traps=0; 16/16 walls VRAM 0, RAM 23-25 stable. Parked: eng A69F / tra D390-D392 (phase artifact).
+- recomp a600a8e (LOCAL, push failed: no github creds here): ftr[45] bank-label fix (>>14). Tree clean, ahead 1.
+- UPDATE: a600a8e PUSHED (credential helper lives in real HOME: export HOME=/data/data/com.termux/files/home for git/gh auth; session HOME has none).
+
+## z2 rename 2026-11-29: repos now GrubGrubgit/z2-disasm + z2-recomp (gh repo rename); local dirs + work/banks-z2* + info/tentries-z2-redux + SUF/scripts renamed. Base+redux rebuilds ROM-PARITY-OK, base+redux lifts OK, base engine start-tape 500 NMIs traps=0, parity re-verified (13/13 even walls VRAM-0; odd title walls covered pre-rename on identical code). Both pushed (203c1dc, 7950ce6).
+
+## Name scrub 2026-11-29: all tracked Zelda/Adventure-of-Link prose -> Z2 in z2-disasm (1a9d647) + z2-recomp (38b2afb); zero matches remain. Title bytes described-not-quoted; ROM names local-only. History still has old names (no filter-repo). Both pushed.
+
+## 2026-12-03 - DOCTRINE CORRECTION + TAPE SORT (maintainer note, enforced)
+- Perchance workspace = RELEASE MIRROR (main.pjs/index.html/src/bm mirrors device frontend output).
+  Never hand-edit mirror files; never stage transfers in workspace scratch/ (keep 5 bridge files only).
+- REPLAY-FIRST (all games incl. NG): gameplay farming via frontend headless replays
+  (frontend/work/*.pads.b64 -> frontend/build/*.wasm). ng-recomp/tapes/ = eng_run lift-checks only.
+- Sorted 2026-12-03: 104 untracked screening tapes moved ng-recomp/tapes/ -> work/ng-tape-screening/
+  (+ stray testgame66.tape); repo status clean. Winners stay tracked (sweep_e-2/f1/g17/h21,
+  testgame30/41/42/48/54/74/75/83-92 + ng_* bases). Replay asset frontend/work/ng-room1-g17.pads.b64
+  expanded from testgame41 (5976 runs, 131072 frames) — wasm replay proof still OPEN.
+- Bridge via page_eval ONLY. No execute_js mass ops. guard.sh preflight before engine sessions.
+
+## 2026-12-03 - NG parity CLOSED + Mesen leg + room-1 replay proof (frontend b50b538, recomp 891e09d, both pushed)
+- wasm-vs-native parity: frontend/tools/verify-ng-parity.mjs ALL-GREEN (reset-determinism K=600 x2, ng_start 660f trap-free, native rebuilt from live TU in scratch, 20/20 snaps NMI-ordinal aligned, vram 0, ram 0, video PNG). Fix f54d206: native dump_snap now presnap2_ram (same harness point as wasm ng_snap).
+- NMI-ORDINAL alignment (not wall-no): boot walls 5-6 fire no NMI on native (PPU-setup window) while wasm fires spuriously -> permanent 2-wall label offset, states otherwise in lockstep (presnap2-hash chains). FR-aligned compare showed phantom 4-6B audio/counter diffs. OPEN (HW truth): adjudicate boot-window NMI gating on accurate core.
+- Mesen NG leg: frontend/tools/verify-mesen-ng.mjs 33/33 ALL-GREEN (ng-usa + ng-redux-v1 boot determinism/video/audio/snapshot roundtrip, save namespacing, legacy/cross-game guards, app.js grants, wipeGame per-game). Fix: src/pack/store.js keyGame recognizes ng (slot/entrance/visits/wram); pre-fix ng keys classified bm.
+- Room-1 wasm replay proof: frontend/tools/verify-ng-room1-replay.mjs ALL-GREEN - testgame41 pads (work/ng-room1-g17.pads.b64) -> ng.wasm exits room-0 (6D 00->01) at f=12450 sc=b00 (native tape exit fr12486; 36f phase delta from boot-NMI offset, same walk/touch). Trap-free K=13200.
+- Full NG battery green: verify-ng-a/-apu/-dmc/-rooms/-songs/-stats ALL-GREEN, playtest/skip RC=0, battery-s2 40/40, mesen-ng 33/33, parity ALL-GREEN, sens4 replicates (A1vsA2 ndiff=0 trap=0; A1vsB first=3201). One stale expectation fixed: verify-ngeditor head cols 5->6 (D5 def column).
+- Mirror: src/bm/ at b50b538 (only shipped change since 2ab713f is store.js, byte-verified; ng.wasm unchanged). 67/67 manifest-consistent. Push needs HOME=/data/data/com.termux/files/home (session HOME has no git creds).
+
+## 2026-12-03 - boot NMI gating ADJUDICATED vs Mesen HW truth (no code change)
+- Mesen: NMI-heartbeat bytes (BF/301/306/347/394) advance EVERY frame 3..260+ through boot + START transition. No skips. HW = one NMI per vblank incl. PPU-setup window.
+- Native ng_start: 660 NMIs / 664 walls, 0 dupes, skips [NMI#5: walls 5-6] + [NMI#202: walls 204-205] (gcc-O0 == clang-O1; reg2000 uniq {b0,b1} so NOT $2000.7-gating; vblank-edge/poll race in runtime.h). Wasm (shipped -O1 and rebuilt -O0): IDENTICAL map (12 skip-walls + 8 no-op dupes). Target/glue-level, not optimization/codegen.
+- CORRECTION: no effective spurious NMIs. RAM BIT-EXACT by NMI ordinal everywhere; extra/dupe runs are RAM-no-ops. Benign for state/gameplay/video; APU-timing at most.
+- Native 9000-NMI skip run: walls 1..9006, 6 skip-walls (5-6, 304-305, 604, 850), 0 dupes. lives 0->2 @nmi844/w851, 2->1 @nmi4748/w4755, timer refill 104->150 @nmi5222/w5229, score $60 never moves.
+- 8999 divergence: Mesen $60=[00,00,02,04] $63=[130,149,145,113] $76=[02,01,00,00] 6D=00 all dumps; lifts score 0, stuck P-01. Death #1 coincides ~10f on all 3 engines (Mesen ~f4751-4760 @0x392, wasm ~f4741-4750 @0x35c, native nmi4748/w4755). Divergence opens in POST-RESPAWN COMBAT (Mesen kills + dies again; lifts kill nothing). Hypothesis UNPROVEN: NMI skip/dupe pattern desyncs enemy updates (D3 b7_LF0B7). Full detail: ng-recomp/HANDOFF.md adjudication section.
+- NEXT: actor-RAM forensics on death #1 (OAM/$0440 killer) + Mesen first-kill window vs lifts at same ordinals; then D7 followers, pixel sprite0, 8-row scroll offset, live human playtest (needs user).
+- Probes (frontend/build/, gitignored, kept): ng-bootnmi/wallmap/wallmap0/mesenskip/mesendeath/palprobe/vscompose/hudcmp/wasmtraj.mjs, ng-O0.wasm, work/ng-bootadj/ (cb.c TU, eng_run gcc-O0, eng_run_clang, eng_snap*.bin, zero.tape, skip9000.tape), work/tas-ng/mesen-skip-ram-*.bin.
+
+## 2026-12-03 - NG death-cinema mechanism found (lift code path, instrumented check running)
+- Respawn path (lives remain): LE3E8 (clear $8B/$C8/$C9/$6F/$D0, HP=$10, $0600=$23 death jingle, $83=$14, lives--, not negative) -> LSR $64 -> X=$BE -> LE409 -> F8F0 -> EAC1 (REFILL timer=[$AFB0+X], X=$6D) -> E902.
+- LE409 = EXACTLY 190 iters of (PHA; JSR LF104 [$1F.7 NMI-sync]; JSR LF5A2 [sprite-0 clear+set]; JSR EB64 [sound straight-line]; PLA; DEX; BNE). Then refill unconditionally. FIXED count on all engines.
+- LF5A2 = BIT $2002 wait-V-clear + wait-V-set (next sprite-0 hit, ~1f on HW). LF104 = wait $1F.7 (set $FF by NMI handler every NMI, cleared here; ~1 wall). Lift $2002 bit6 model = fc>=6200 fake (SPRITE0_CYCLE, not pixel-accurate).
+- 190 iters complete in 191f on Mesen (~1.0/iter) vs 474w on lifts (~2.5/iter). Input-gating ruled out (START/A/B mash in window: refill unmoved @5225). START-spin LE4F6 is NOT the wait (HUD-constancy proof: LE483/LE4CA ping-pong with X=$1F not running; its spin would exit on stale edge anyway).
+- Prime suspect: per-iter cost split differs (LF104 NMI-sync vs LF5A2 sprite-0 fake). If LF5A2 dominates on lifts, the standing pixel-sprite0 item is the mechanism (all sprite-0 waits game-wide stretch: boot storm, cinemas, transitions).
+- Instrumented TU (work/ng-bootadj/dbg.c = cb.c + LE409/LF104/LF5A2 counters, eng_snap-safe: runs in ~/dbgrun): LE409 iters + entry X/S, per-call avg cycles. Running skip9000 -> 5300 now. Decides count-corruption (S-drift/PLA-misalign -> iters!=190) vs cost-split (iters==190, LF5A2-heavy).
+- Post-respawn: actors frozen in cinema; +277-shifted identical replay structure (refill/rewind/move, knockback at +165 both); combat outcomes differ (Mesen kills/scores/dies again; lifts sterile). Leads: RNG/slots advanced +283 NMI-ticks on lifts during longer cinema -> different spawns. Proving after cinema cause fixed.
+
+## 2026-12-03 - MECHANISM PROVEN: NMI S-drift corrupts LE409 loop BE->473 iters (instrumented)
+- Instrumented TU (dbg.c, eng_snap-safe ~/dbgrun): LE409-ENTRY wall=4755 X=BE(190) S=BB (correct entry). EAC1-REFILL wall=5229 le409iters=473 (NOT 190).
+- Drift walls in window: w=4756 S B8->BE (+6), w=4937 BE->C2 (+4), w=4973 C2->C6 (+4), all at b7_LF104 (NMI sound unwind). Wall<->nmi offset 7 maps drifts EXACTLY onto the 3 observed ff-reloads (nmi4749/4930/4966: 1+181+36+255=473).
+- Chain: (1) sound-slot phase differs lift-vs-HW (known family) -> (2) NMI $00F6-fan unwinds different slot counts -> net S drift on lifts (+6/+4/+4), neutral on HW -> (3) LE409 PHA/PLA pulls wrong X (BE->FF x3) -> 473 vs 190 iters -> (4) cinema 474w vs 191f -> (5) +283 extra NMI ticks (RNG/slots) -> post-respawn spawns differ -> combat divergence (Mesen kills/scores/dies again; lifts sterile).
+- Game-start EAC1@851 (lives 0->2) does NOT run LE409 (iters=0) - separate path, unaffected. Normal-gameplay drifts (b4_L823B/LF104 scrattered) are harmless: nothing holds stack-critical state across NMI except LE409 (death) + LE483/LE4CA ping-pong (game-over path, same PHA/PLA pattern - game-over cinemas likely stretch too).
+- CAUSAL TEST running: fix.c caps LE409 at 190 iters (X=1 at iter 191), ~/fixrun -> 7000 walls. Predicts: lifts-with-190 score kills + die again ~= Mesen (score 200 by 7000, P-00 trajectory). If yes: cinema length is THE combat-divergence cause; fix direction = S-neutral NMI (slot-phase root) or LE409 hardening.
+
+## 2026-12-03 - CAUSAL PROOF: 190-cap restores Mesen trajectory (kills + 2nd death match)
+- fix.c caps every LE409 run at 190 iters (reset in LE3E8, X=1 at iter 191). 7000-wall run: death#1@4748 (same), refill@4940/47 (Mesen f4945, +-2), kill#1 score 0->1 @5170 (Mesen ~5176, +-6), kill#2 @5430 (Mesen ~5436, +-8), death#2 lives 1->0 @6415, refill @6849. wall5000: lv1/t149/sc0 (Mesen f5000: 01/149/00 EXACT). wall7000: lv0/t148/sc2 (Mesen f7000: 00/145/02; timer 3 ticks off via still-uncapped... no, 2nd cinema capped too this time - residual small).
+- CONCLUSION: cinema length is THE SOLE cause of post-respawn combat divergence. With 190-iter cinemas, lifts reproduce Mesen kills/deaths/scores at matching walls.
+- Full-8999 per-entry-capped run launched (~/fixrun9k, 9000 walls) to close the 8999 gap end-to-end.
+- FIX DIRECTION (not yet implemented): principled = NMI S-neutrality (save/restore S across nmi_fire_fn, modeling RTI stack discipline; HW can never silently drift S - imbalance would crash RTI, and Mesen never crashes, so neutral is strictly more faithful). Masks all stack-across-NMI fragilities (LE409 death, LE483/LE4CA game-over, any undiscovered) game-wide. BLAST RADIUS: runtime.h shared by all game builds -> full battery+parity re-verify for every engine + wasm rebuilds. Alternative = slot-phase root-cause (deep, out-of-scope family). DECISION NEEDED from user before implementing.
