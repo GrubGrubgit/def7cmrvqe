@@ -768,3 +768,6 @@ Bridge class is now public in its own BMApkBridge.java (package-private was hidi
 ## 2026-12-07 - Push policy: push with every commit (user order)
 - Pushed: nes-core 23c4422, recomp 5ff4601, fq-recomp baea657, jts-recomp b274504, ng-recomp 35b8464 + journal 1cf2d2a; frontend/disasm already current. All 7 master...origin/master in sync (verified after fetch). No ROM bytes tracked anywhere.
 - Root docs repo (this file + CHANGELOG) has NO remote - unpushable until one is created. No release cut without asking.
+
+## 2026-12-07 - Correction: no auth gap ever existed (user)
+- The gh token was in the real home all along. The Dec 6 "no GitHub auth" claim was agent error (checked session home instead of real home). Record corrected; pushes now flow per push-with-every-commit policy.
