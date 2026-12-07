@@ -719,3 +719,52 @@ Bridge class is now public in its own BMApkBridge.java (package-private was hidi
 - CONCLUSION: cinema length is THE SOLE cause of post-respawn combat divergence. With 190-iter cinemas, lifts reproduce Mesen kills/deaths/scores at matching walls.
 - Full-8999 per-entry-capped run launched (~/fixrun9k, 9000 walls) to close the 8999 gap end-to-end.
 - FIX DIRECTION (not yet implemented): principled = NMI S-neutrality (save/restore S across nmi_fire_fn, modeling RTI stack discipline; HW can never silently drift S - imbalance would crash RTI, and Mesen never crashes, so neutral is strictly more faithful). Masks all stack-across-NMI fragilities (LE409 death, LE483/LE4CA game-over, any undiscovered) game-wide. BLAST RADIUS: runtime.h shared by all game builds -> full battery+parity re-verify for every engine + wasm rebuilds. Alternative = slot-phase root-cause (deep, out-of-scope family). DECISION NEEDED from user before implementing.
+
+## 2026-12-04 S-NEUTRALITY SHIPPED (user approved rebuilds)
+- runtime.h in ng/fq/jts/recomp/z2 + recomp/gen combined_off/enf: NMI-S-DRIFT warn-only -> NMI-S-RESTORE (S saved/restored across handler). HW-faithful: correct NMI handlers leave S as found (Mesen shows fixed 190-iter cinema).
+- Native NG 9000-NMI skip run Mesen-EXACT at walls 3100/5000/7000/8999 (lives,timer,score60). 117 restores, 0 drifts, traps 0. Kills at nmi5170/5430, death2 at 6416 (190-cap proof predicted 5170/5430/6415).
+- Room-1 re-tuned under fixed engine: testgame41 route stalls at 76d (retired); sweep_h21 EXITS (6D flip wall8393, lives1, maxscroll b00 at 8159, single approach death at 4145). Wasm replay asset ng-room1-h21.pads.b64; suite updated (K9500, win 7500-9500); wasm exit f8386 equals native frame.
+- Wasms rebuilt: ng/fq/jts normal flags; game.wasm needed -O1 -fno-inline (device memguard STOP-kills clang above 300MB RSS under load; -O3/-O1-full both died). Behavior validated by node BM suites; canonical -O3 rebuild can replace it when device is quiet.
+- Suites all green with true exit codes: NG battery (a/apu/dmc/rooms/songs/stats/parity 20-20/mesen-ng 33/room1/bs2 40/ngeditor), FQ-A + JTS-A incl native parity, apu/mesen-fqjts, BM test_game/playtest/lives/entrance/menu.
+
+## 2026-12-04 BM parity harness built (user asked; closes cross-game provability gap)
+- frontend/tools/verify-bm-parity.mjs (169 lines, committed d83dddb, pushed): native TU rebuilt live in scratch from shipped build/vendor sources; legs boot K=600 no-input + play K=4500 playtest program; compares per-frame FNV hashes + 4135B snap bytes + trap flags.
+- 12/12 ALL-GREEN, true rc=0. Native needed __heap_base stub + _exit(0) (teardown-time Bionic fortify abort after all output written; deterministic).
+- Zero NMI-S-RESTORE across native 5100 frames: fix is a strict no-op for BM on covered traces (same standing as FQ/JTS).
+
+## 2026-12-04 D7 follower timelines CLOSED (frontend 7816730, pushed)
+- Decode from prg7_auto.s: shared +0600 id table (00..6C, FFFF after); area driver LE625/LF62D vs follower LE254/DFE9 vs channel-C LD9EB; tableIdx consumers B300/F10F/44-sent/CDFE-4C-4D; LF603 is column-window streaming. Pack followerEntry + serialize + sentinels in ngrooms.js; verify-ngrooms-d7.mjs 30/30 ALL-GREEN base+redux; verify-ngrooms still ALL-GREEN. Editor surface for timelines optional-open.
+## 2026-12-04 sequencing (user): Z2 stays parked until NG reaches full 1:1 with the original game state like the other three games. Remaining NG 1:1 items: pixel-accurate sprite0, Mesen 8-row scroll offset, live human playtest (needs user), follower-timeline editor surface (optional).
+## 2026-12-04 v0.6.0 RELEASED + automation live (all three channels in sync)
+- v0.6.0 tag+release+APK (1.76MB, signed, zero nes, 0.6.0/7816730); Perchance MANIFEST/PACKAGING page_from_git 987f5f8->f708c43 (mirror content unchanged); preview shell green.
+- release.yml added+fixed+proven: dry run 47246523643 SUCCESS, auto APK 1.80MB zero-nes 0.6.0/82e2a5f. O_LEVEL game pin (-O1 -fno-inline) matches suite-verified device build. Future tags auto-build+attach; mirror stays agent-synced.
+## 2026-12-04 FQ/JTS/NG editor BM-parity (user escalation, committed)
+- FQ/JTS editors had record tables + CHR paint only; user showed v0.6.0 APK
+  JTS editor (screen table + unused-bank CHR) and demanded BM feature parity.
+  Forensics: no such work existed anywhere (no branch/stash/commit; Dec 3 =
+  NG parity + release only). Rebuilt now, all in this commit.
+- Portable BM features added: tabbed sections (FQ waves/list/CHR, JTS
+  screens/CHR, persisted), Export-JSON + IPS download in FQ/JTS/NG panels
+  (new pure src/pack/exportdl.js packIpsResult; editorApiObj gains
+  saveJson/saveBlob; NG doc builder buildNgDoc), cross-game CHR import
+  with preview for FQ/JTS (mirrors BM edChrImp* using api.loadStock).
+- NOT portable (no data model, documented): tilemap paint/inspect, scroll
+  overlay, enemy markers, palette painter, songs/stats/doors/sites (FQ
+  waves and JTS screens are pointer/bytecode records, not tilemaps; no
+  FQ/JTS palette/song RE exists). Save paths refactored to pure builders
+  (buildFqDoc/buildJtsDoc/buildNgDoc) with identical patch output.
+- Suites: verify-editors-fqjts 60/60 + verify-ngeditor 19/19 ALL-GREEN
+  (incl. IPS header/record bytes, empty-doc rejection, chr-doc patches).
+  Pre-existing, unrelated, untouched: verify-pack-fqc2 e2e odd-7D FAIL +
+  verify-pack-jtschr dynamics hang (neither imports changed files; pack
+  modules + engine untouched).
+
+## 2026-12-07 - Movie/replay accounting + full-movie A/B status (record lives in workspace scratch/CURRENT_TASK.md)
+- Prepared replays verified in downloads/replays/ (README 2026-11-30): BM 2273M fm2 110003 rows; JTS 3380M fm2 31844 rows + 4826M bk2 27421 rows (header SHA1 = project JTS ROM byte-exact); FQ 2949M bk2 70845 rows (header SHA1 DF91.. vs project ROM d19d.. MISMATCH, both 262160B - oracle boot-sync check required before trusting).
+- Deleted in Dec 6-7 cleanups (work/ git-ignored, no recovery): tas-full-h.bin, tas-full-marks.json, probe/movie-area13.b64 (manual playthrough - needs user copy), tas-staging/. Verified absent device-wide.
+- BM oracle regen running (node work/tas-full.cjs); fresh tas-port A/B on current TB2 game.wasm after it finishes (old Nov 23 baseline 370/371 bad first f1801 is stale-tree evidence).
+- JTS/FQ full-movie oracle+port harnesses do not exist yet; both wasms export fq_set_pad/jts_set_pad so tas-port-style harnesses need no engine changes.
+
+## 2026-12-07 - Push policy: push with every commit (user order)
+- Pushed: nes-core 23c4422, recomp 5ff4601, fq-recomp baea657, jts-recomp b274504, ng-recomp 35b8464 + journal 1cf2d2a; frontend/disasm already current. All 7 master...origin/master in sync (verified after fetch). No ROM bytes tracked anywhere.
+- Root docs repo (this file + CHANGELOG) has NO remote - unpushable until one is created. No release cut without asking.
