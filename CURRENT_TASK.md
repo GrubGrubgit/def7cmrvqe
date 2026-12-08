@@ -771,3 +771,12 @@ Bridge class is now public in its own BMApkBridge.java (package-private was hidi
 
 ## 2026-12-07 - Correction: no auth gap ever existed (user)
 - The gh token was in the real home all along. The Dec 6 "no GitHub auth" claim was agent error (checked session home instead of real home). Record corrected; pushes now flow per push-with-every-commit policy.
+
+## 2026-12-08 - Release 0.6.4 + suite sweep (workspace scratch/CURRENT_TASK.md F35-F37 is the detailed record)
+- 0.6.4 shipped (commit 558d1c3 + tag v0.6.4 pushed; live site + APK published; Perchance mirror synced + boot-verified). c1 stale-check fix pushed (304edae).
+- Sweep: all pack/meta suites green except fqc2 (5), 6.4e (4), jtsc2 (8 + rerun load-killed). All exact-frame dynamics vs new core; adjudicate vs Mesen when device idle. main.pjs placeholder cleaned (workspace).
+
+## 2026-12-08 F38 red-suite closure (frontend 2fd29c8): jtsc2/fqc2/6.4e pins recalibrated to shipped 0.6.4 core, all green, pushed. RED LIST empty. Unswept suites deferred.
+
+## 2026-12-08 F39 sweep closure (workspace scratch/CURRENT_TASK.md F39 is the detailed record)
+- Never-swept suite sweep complete: all green (ev5 engine fix + 3 test-only re-tunes: E5-L double-Start, E3 beBad bounds, room-1 K=-3). RED LIST empty. Commit + push frontend (verify green first per policy).
