@@ -1,3 +1,14 @@
+## DONE 2026-12-15 (a02r07 FARM CLOSED: 1 productive phase ever; lives-wall bounds yield ~4 orbs/run vs 31 for L2)
+
+- throw16 (hop-survival): entry -> jump-west (wall-clears to BF) -> walk to A0 -> grounded throw (AA, flame 9F) -> hop-hold [98,A8]: 2 KILLS +6 exp (0600->0900->1200, same-wall collect, no ORBCHG entity) cost 1 transit death + 18hp (30->12). Patrols seek Simon, linger-attack inside flame, die ~240w after overlap; Simon trades ~4 hits. FIRST kills in natural 06 room.
+- throw17 (throw-from-landing, hug east of flame): east-wandering patrol kills Simon (flame guards only the west side). 0 kills, 2 deaths.
+- throw18 (grounded-only throw + flame-X anchor + air-drift + throw-retry): grounded throws reliable (Y==BD required; mid-air Up+B never reaches D82F); approach costs a 6-hit (10->04) before the throw; hug at 04hp dies. 0 kills, 2 deaths. Found: pad 0x01 = jump in FACING direction (~38px E7->C1), not a vertical hop (explains all prior drift).
+- throw19 (sniper E9-hold, kill-phase hop + collect-after-empty): 6 visits via round-trip, 0 kills. Patrols cross the flame between 32-wall hit-tests unharmed; static Simon takes ~1 hit/100w. Post-refill visit: 1400w/2hp survived, DRAIN-EXIT + safe take-back, 0 orbs.
+- throw20 (stand, no drift + SLOTDIED/$2E forensics): 9 grounded throws at E7, flame stationary, patrols reach DC (11px from flame) and never die; 06-vacations on ODD $2E (0B/BD/13) with ZERO orb spawns over 26000w = DESPAWNS, not fade-kills. Sniper geometry cannot kill; only linger-attack overlap kills.
+- VERDICT: kills require Simon-adjacent linger (~200-300w) trading ~4 hits. Entry hp=10 cannot pay; refill hp=30 costs a life. 3 lives, no heal, no lives-gain (all proven) -> ~2 productive visits/run -> ~4 orbs/run max. L2 needs 31 (0600->0102). BLOCKED structurally (fade 50% halves expected yield on top). Pocket PJ27 cap ~0063 stands. West chain closed, town03 no-farm, (03,00) closed.
+- LIFTS 36-40 COMMITTED (PORTING.md stages 36-40; battery 17/17 green on final TU): disasm tentries += A185 A367 A37B A3A0 A3BE (+prg1_auto.info); recomp vec-cv7 0000-7 += ECC7 ED4A EE2A EF1E, 0000-1 += A185 A367 A37B A3A0 A3BE.
+- Device files: ap_throw16-20.c, mktakeT16-20.py, instr16-20.py, engThrow16-20(+_comb.c), throw16-20.log, build_throw16-20.log. jump_comb11.c force=(00,00).
+
 ## DONE 2026-12-14 (STAGE-34 CLOSED: 836C lift verified, battery 17/17, census 309->313, gates 313/312)
 - 836C lift verified (probe_west11 48000 walls traps=0) + full west-chain cascade (prg1 += A767 A785 A7B8 8425 8463 846C 847F 84B9 84EA 8E0E 8335 A7CA A7F2 836C; prg7 += DE7B; vecs updated). ROM-PARITY-OK. mkpilot census 309->313 (fresh lift; 312 after D96F drop).
 - Battery 17/17 green on new TU (eng_batt34) + det-x2 MATCH (modulo WATCH watchdog). PORTING stage-34 entry written.
