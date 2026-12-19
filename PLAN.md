@@ -4,6 +4,17 @@ Rule: phases run in order; a phase is DONE only when ALL its acceptance
 checks pass on the phone. Newest status goes in CURRENT_TASK.md, newest
 entry on top of CHANGELOG.md.
 
+## New game onboarding
+
+A game name is enough to start. Use the device bridge and canonical
+checkouts, not the Perchance generator or its release mirror. Reuse a
+shipped game as the baseline for engine integration, controls, saves,
+replay, editor support where applicable, and release checks. Run the
+verification on-device as maintainer; do not hand the user the test steps.
+For replay parity, validate the original-ROM reference route before using
+its trace as an oracle. Record verified gates and remaining divergences
+in CURRENT_TASK.md; a run reaching the end of its input is not a pass.
+
 ## P0 — Toolchain + host spikes (decision phase, no game code)
 Goal: answer the unknowns with measurements, record decisions in SPEC.md.
 - S1: can the recomp C plus a thin platform adapter build to wasm on
