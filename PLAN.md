@@ -1,4 +1,4 @@
-# PLAN — play-frontend build order (SPEC.md is authority on any conflict)
+# PLAN — Sunsoft MMC1 trio play-frontend build order (SPEC.md is authority on any conflict)
 
 Rule: phases run in order; a phase is DONE only when ALL its acceptance
 checks pass on the phone. Newest status goes in CURRENT_TASK.md, newest

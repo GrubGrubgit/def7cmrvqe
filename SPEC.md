@@ -1,4 +1,4 @@
-# SPEC — Blaster Master play-frontend (JavaScript)
+# SPEC — Sunsoft MMC1 WASM Engine play-frontend (Blaster Master · Fester's Quest · Journey to Silius)
 
 ## 1. Goal
 Play the statically recompiled Blaster Master C code on the phone through a
