@@ -1,3 +1,15 @@
+## OWNER RESTRUCTURE 2026-12-19 — trio-only scope (supersedes queues below)
+
+Owner decision: this session owns ONLY the three Sunsoft games — Blaster Master, Journey to Silius, Fester's Quest (repos disasm/, recomp/, fq-disasm/, fq-recomp/, jts-disasm/, jts-recomp/, release targets, and def7/frontend as the trio frontend). SPEC/PLAN acceptance gates (playable on the phone) are the direction again. SPEC non-goals apply again: no TAS tooling / accuracy-research grinds.
+
+- PARKED: Castlevania II (cv2-disasm/, cv2-recomp/, work/cv2-ab/) and Zelda II (z2-disasm/, z2-recomp/) — no work, no grinds, trees untouched until owner reactivates. The CV2 room80 beam grind is ENDED (beam55/56/57 dead ends recorded in work/cv2-ab/REPLAY-STATUS.md and session notes; do not relaunch).
+- RELINQUISHED: Ninja Gaiden — ng-disasm/, ng-recomp/ and NG frontend integration belong to the new 'ninja' session. Do not edit ng-* trees. Coordinator forked frontend source to ~/ninja-gaiden-frontend and checkpoint-committed def7 tracked state (486c10b).
+- DONE 2026-12-19: frontend strip commit 54a2ec5 — NG + CV2 removed from def7/frontend (registry, hosts, editors, pack modules, adapters, tooling, packaging lists). Verified: zero ng/cv2 refs in code, all JS parses, wasm-smoke PASS x3, make-www OK (trio wasms only), headless READY + L2 gates PASS. Z2 was never in frontend.
+- Shared tooling (nes-core/, tools/) stays shared; read-only for other games' trees.
+- No new game onboarding without explicit owner approval.
+
+## Active — CV2 full-run replay and cross-engine parity (PARKED 2026-12-19, see above)
+
 ## Active — CV2 full-run replay and cross-engine parity
 
 **Replay repair follow-up:** bundled Mesen confirmed a three-byte local retiming restores the lost jump and later Up+B through f3111, but the original first misses a heart at f2146 even with matching pad and position; a separate one-byte input edit restores that pickup in bundled Mesen but not subsequent combat. Prior Ninja Gaiden DMA work fixed port-vs-Mesen; Blaster Master documentation distinguishes its unfinished FCEUX tail desync from its port timing fix. Continue from work/cv2-ab/REPLAY-STATUS.md; no completed Mesen fixture or downstream full-run parity yet.

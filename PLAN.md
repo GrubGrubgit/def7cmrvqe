@@ -4,6 +4,10 @@ Rule: phases run in order; a phase is DONE only when ALL its acceptance
 checks pass on the phone. Newest status goes in CURRENT_TASK.md, newest
 entry on top of CHANGELOG.md.
 
+## Scope (owner restructure 2026-12-19)
+
+Product = three Sunsoft games only: Blaster Master, Journey to Silius, Fester's Quest. Castlevania II and Zelda II are PARKED (trees untouched, no grinds) until owner reactivates. Ninja Gaiden transferred to the 'ninja' session (ng-* trees and its frontend fork are theirs; do not edit). SPEC non-goals apply again: no TAS tooling / accuracy-research grinds — acceptance = SPEC/PLAN phone-playable gates. No new game onboarding without explicit owner approval.
+
 ## New game onboarding
 
 A game name is enough to start. Use the device bridge and canonical
